@@ -1784,6 +1784,85 @@ header.top { position: fixed; z-index: 50; }
   .skill-row { padding: 5px 10px; }
   details.more summary { margin-top: 5px; padding: 3px 0; }
 }
+
+/* ==========================================================================
+   SCENE TEXT POLISH v3 · единая ширина текста сцены, крупный кегль,
+   без буквицы и без нативного скроллбара со стрелками в #reader.
+   Блок идёт последним — перекрывает ранние max-width/::first-letter правила.
+   ========================================================================== */
+
+/* 1) Текст сцены и врезки занимают всю ширину колонки: правый край совпадает
+      с .chapter-head и карточками .opt. Комфортную длину строки держит
+      сама колонка .feed-col, а не max-width в ch. */
+.feed-col .entry.entry-scene > p,
+.feed-col .entry.entry-scene p,
+.feed-col .entry-scene > p,
+.entry-scene > p,
+.entry-scene p {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 2) Основной кегль повествования. */
+.feed-col .entry.entry-scene p,
+.feed-col .entry.entry-scene > p,
+.entry-scene > p,
+.entry-scene p {
+  font-size: 18px;
+  line-height: 1.7;
+}
+/* Прошлые сцены чуть мельче — текущая остаётся главной. */
+.feed-col .entry.entry-scene.past p,
+.entry-scene.past p { font-size: 17px; line-height: 1.68; }
+
+/* 3) Врезка наблюдения — та же ширина, ровный воздух по вертикали. */
+.feed-col .entry-scene p.n-passive,
+.entry-scene p.n-passive {
+  width: 100%; max-width: 100%; box-sizing: border-box;
+  padding: 12px 16px;
+  margin: 14px 0;
+  font-size: 16.5px; line-height: 1.64;
+}
+/* Улика, мистика и плашка [НАБЛЮДЕНИЕ] — тоже на всю ширину колонки.
+   Внутренние padding-left не трогаем: они держат маркер ◆ и рамку. */
+.feed-col .entry-scene p.n-clue,
+.feed-col .entry-scene p.n-mystic,
+.feed-col .entry-scene .observation,
+.entry-scene p.n-clue,
+.entry-scene p.n-mystic,
+.entry-scene .observation {
+  width: 100%; max-width: 100%; box-sizing: border-box;
+}
+
+/* 4) Буквица отключена полностью: первое слово больше не рвётся на «Т   ы»
+      и вертикальный ритм сцены не ломается. */
+.feed-col .entry.entry-scene p::first-letter,
+.feed-col .entry.entry-scene p:first-of-type::first-letter,
+.entry.entry-scene p::first-letter,
+.entry.entry-scene p:first-of-type::first-letter,
+.entry-scene p:first-of-type::first-letter {
+  float: none; font-size: inherit; line-height: inherit; font-weight: inherit;
+  padding: 0; margin: 0;
+  color: inherit; font-family: inherit;
+}
+
+/* 5) Скроллбар #reader: тонкий, без стрелок-кнопок и без трека. */
+#reader {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,168,106,0.28) transparent;
+  /* Правый padding убран: правый край текста сцены теперь совпадает
+     с .chapter-head и карточками .opt (тонкий скроллбар занимает 4px
+     только при реальном переполнении ленты). */
+  padding-right: 0;
+}
+#reader::-webkit-scrollbar { width: 4px; height: 4px; }
+#reader::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+#reader::-webkit-scrollbar-track { background: transparent; }
+#reader::-webkit-scrollbar-thumb {
+  background: rgba(201,168,106,0.28); border: 0; border-radius: 2px;
+}
+#reader::-webkit-scrollbar-thumb:hover { background: rgba(201,168,106,0.45); }
 </style>
 </head>
 <body>
