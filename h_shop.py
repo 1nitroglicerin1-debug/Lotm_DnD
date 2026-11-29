@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import time
+from urllib.parse import quote
 
 from aiogram import Bot, F, Router
 from aiogram.filters import Command
@@ -31,6 +32,48 @@ ARTIFACT_FEATS = (
     "historical_void_walk",
     "otherworldly_sense",
 )
+
+def _meta() -> dict:
+    """Паспорт активного мира. Читаем через модуль (а не константу),
+    чтобы смена WORLD_PACK подхватывалась без переимпорта h_shop."""
+    return getattr(lotm, "WORLD_META", None) or {}
+
+
+def _shop_name(lang: str) -> str:
+    meta = _meta()
+    if lang == "en":
+        return meta.get("shop_en", "Sanctuary above the Gray Fog")
+    return meta.get("shop_ru", "Святилище Серого Тумана")
+
+
+def _hub_name(lang: str) -> str:
+    meta = _meta()
+    if lang == "en":
+        return meta.get("hub_en", "Gray Fog")
+    return meta.get("hub_ru", "Серый Туман")
+
+
+def _club_name(lang: str = "ru") -> str:
+    meta = _meta()
+    if lang == "en":
+        return meta.get("tarot_club_en", "Tarot Club")
+    return meta.get("tarot_club_ru", "Клуб Таро")
+
+
+def _beyonder_plural(lang: str = "ru") -> str:
+    meta = _meta()
+    if lang == "en":
+        return meta.get("beyonder_plural_en", "Beyonders")
+    return meta.get("beyonder_plural_ru", "Потусторонних")
+
+
+def _share_text() -> str:
+    """Текст кнопки «поделиться»: название мира + жанр, уже URL-экранированный."""
+    meta = _meta()
+    title = meta.get("title_genitive_ru", meta.get("title_ru", "Повелителя Тайн"))
+    pathway = meta.get("pathway_ru", "Путь")
+    return quote(f"Попробуй крутую RPG по «{title}» с ИИ-Мастером и 22 {pathway}ями!")
+
 
 PACKS: dict[str, dict] = {
     "turns_40": {
@@ -70,8 +113,8 @@ PACKS: dict[str, dict] = {
         "vip_days": 0,
     },
     "vip_30": {
-        "title_ru": "👑 Святилище Серого Тумана (VIP 30 дней)",
-        "title_en": "👑 Gray Fog Sanctuary Pass (30 Days)",
+        "title_ru": f"👑 {_shop_name('ru')} (VIP 30 дней)",
+        "title_en": f"👑 {_shop_name('en')} Pass (30 Days)",
         "desc_ru": f"Каждые сутки баланс пополняется до {config.VIP_DAILY_TURNS} ходов (~{config.VIP_DAILY_TURNS * 30} за месяц), двойная глубина памяти летописи ИИ, +3 Печати Судьбы и полное исцеление!",
         "desc_en": f"Every day your balance refills up to {config.VIP_DAILY_TURNS} turns (~{config.VIP_DAILY_TURNS * 30} per month), 2x AI chronicle memory, +3 Fate Seals & full restoration!",
         "stars": 390,
@@ -107,7 +150,10 @@ def shop_kb(lang: str = "ru") -> InlineKeyboardMarkup:
     if config.TRIBUTE_LINK:
         card_label = "💳 Pay with Card (International)" if is_en else "💳 Оплатить картой (Tribute)"
         rows.append([InlineKeyboardButton(text=card_label, url=config.TRIBUTE_LINK)])
-    ref_label = "🃏 Invite a Friend (+10 ⚡ & +1 🎲 FREE)" if is_en else "🃏 Клуб Таро: Пригласить друга (+10⚡ и +1🎲)"
+    ref_label = (
+        "🃏 Invite a Friend (+10 ⚡ & +1 🎲 FREE)" if is_en
+        else f"🃏 {_club_name('ru')}: Пригласить друга (+10⚡ и +1🎲)"
+    )
     rows.append([btn(ref_label, "shop:ref")])
     back_label = "🌫 Back to Story" if is_en else "🌫 Вернуться в сюжет"
     rows.append([btn(back_label, "st:resume")])
@@ -123,7 +169,7 @@ def shop_text(session: dict) -> str:
     if lang == "en":
         vip_str = f"👑 <b>ACTIVE</b> (until {time.strftime('%Y-%m-%d', time.gmtime(vip_until))}, up to {config.VIP_DAILY_TURNS}/day)" if is_vip else f"Standard ({config.FREE_DAILY_TURNS} free turns/day)"
         return (
-            "🏛 <b>Sanctuary above the Gray Fog</b>\n\n"
+            f"🏛 <b>{_shop_name('en')}</b>\n\n"
             f"⚡ Spirituality Turns: <b>{turns}</b> | 🎲 Fate Seals: <b>{fate}</b>\n"
             f"🔮 Status: {vip_str}\n\n"
             "• <b>40 Turns (65 ⭐️)</b> — instant energy refill to continue your story right now.\n"
@@ -137,17 +183,17 @@ def shop_text(session: dict) -> str:
         )
     vip_str = f"👑 <b>АКТИВЕН</b> (до {time.strftime('%d.%m.%Y', time.gmtime(vip_until))}, до {config.VIP_DAILY_TURNS} ходов/сутки)" if is_vip else f"Базовый ({config.FREE_DAILY_TURNS} бесплатных хода каждые сутки)"
     return (
-        "🏛 <b>Святилище над Серым Туманом</b>\n\n"
+        f"🏛 <b>{_shop_name('ru')}</b>\n\n"
         f"⚡ Ходов Духовности: <b>{turns}</b> | 🎲 Печатей Судьбы: <b>{fate}</b>\n"
         f"🔮 Статус: {vip_str}\n\n"
         "• <b>40 Ходов (65 ⭐️)</b> — мгновенно продолжить сюжет на самом интересном месте.\n"
         "• <b>5 Печатей Судьбы + Исцеление (55 ⭐️)</b> — переброс проваленных проверок d20 с Преимуществом (2d20), когда твой гениальный план сорвался + 100% ОЗ и Рассудка.\n"
         "• <b>Реликвия: Запечатанный Артефакт (110 ⭐️)</b> — выбор редкого Артефакта в свой билд (+25 ходов).\n"
-        f"• <b>Святилище Серого Тумана — 30 дней (390 ⭐️)</b>:\n"
+        f"• <b>{_shop_name('ru')} — 30 дней (390 ⭐️)</b>:\n"
         f"  — баланс пополняется <b>до {config.VIP_DAILY_TURNS} ходов КАЖДЫЕ СУТКИ</b>\n"
         "  — <b>Глубокая летопись памяти ИИ</b> (вдвое больше деталей, улик и NPC)\n"
         "  — <b>+3 Печати Судьбы</b> и полное восстановление.\n"
-        f"• <b>Святилище+ — 30 дней (590 ⭐️)</b> — до <b>{config.VIP_PLUS_DAILY_TURNS} ходов каждые сутки</b> и +5 Печатей."
+        f"• <b>{_shop_name('ru')}+ — 30 дней (590 ⭐️)</b> — до <b>{config.VIP_PLUS_DAILY_TURNS} ходов каждые сутки</b> и +5 Печатей."
     )
 
 
@@ -233,7 +279,8 @@ async def on_successful_payment(message: Message):
         # и получить любую реликвию бесплатно.
         await db.update_story_session(uid, pending_artifact=1)
         await message.answer(
-            "🏺 <b>Серый Туман открывает хранилище реликвий!</b>\nВыбери Запечатанный Артефакт (или Черту), который навсегда войдёт в твой профиль:",
+            f"🏺 <b>{_hub_name('ru')} открывает хранилище реликвий!</b>\n"
+            "Выбери Запечатанный Артефакт (или Черту), который навсегда войдёт в твой профиль:",
             reply_markup=InlineKeyboardMarkup(inline_keyboard=rows),
         )
         return
@@ -241,7 +288,7 @@ async def on_successful_payment(message: Message):
     kb = InlineKeyboardMarkup(inline_keyboard=[[btn("🌫 Continue Story" if is_en else "🌫 Продолжить сюжет", "st:resume")]])
     title = pack["title_en"] if is_en else pack["title_ru"]
     await message.answer(
-        f"✨ <b>Серый Туман принял подношение!</b>\n"
+        f"✨ <b>{_hub_name('ru')} принял подношение!</b>\n"
         f"Активировано: <b>{esc(title)}</b>\n"
         f"⚡ Ходов: <b>{s['turns_left']}</b> | 🎲 Печатей Судьбы: <b>{s['fate_tokens']}</b> | 👑 VIP: <b>{'АКТИВЕН' if s['is_vip'] else 'Нет'}</b>.",
         reply_markup=kb,
@@ -342,12 +389,12 @@ async def cmd_invite(message: Message, bot: Bot):
     link = f"https://t.me/{me.username}?start=ref_{message.from_user.id}"
     count = int(s.get("referrals_count") or 0)
     await message.answer(
-        "🃏 <b>Тайное Приглашение в Клуб Таро</b>\n\n"
+        f"🃏 <b>Тайное Приглашение в {_club_name('ru')}</b>\n\n"
         "Отправь эту ссылку другу или в тематический чат. Как только он перейдёт по ней и нажмёт Start:\n"
         "• Ты мгновенно получишь <b>+10 Ходов Духовности ⚡</b> и <b>+1 Печать Судьбы 🎲</b>!\n"
         "• Твой друг получит <b>+5 бонусных ходов ⚡</b> на старте.\n\n"
         f"🔗 <b>Твоя ссылка:</b>\n<code>{link}</code>\n\n"
-        f"👥 Уже приглашено Потусторонних: <b>{count}</b>"
+        f"👥 Уже приглашено {_beyonder_plural('ru')}: <b>{count}</b>"
     )
 
 
@@ -360,16 +407,16 @@ async def cb_shop_ref(cb: CallbackQuery, bot: Bot):
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(
             text="📤 Отправить приглашение другу",
-            url=f"https://t.me/share/url?url={link}&text=Попробуй%20крутую%20RPG%20по%20Повелителю%20Тайн%20с%20ИИ-Мастером%20и%2022%20Путями!",
+            url=f"https://t.me/share/url?url={link}&text={_share_text()}",
         )],
-        [btn("🏛 Назад в Святилище", "shop:open")],
+        [btn(f"🏛 Назад в {_shop_name('ru')}", "shop:open")],
     ])
     await ui.safe_edit(
         cb.message,
-        "🃏 <b>Тайное Приглашение в Клуб Таро</b>\n\n"
+        f"🃏 <b>Тайное Приглашение в {_club_name('ru')}</b>\n\n"
         "За каждого приглашённого друга ты получаешь <b>+10 Ходов Духовности ⚡</b> и <b>+1 Печать Судьбы 🎲</b> (а друг — +5 ходов)!\n\n"
         f"🔗 <b>Твоя личная ссылка:</b>\n<code>{link}</code>\n\n"
-        f"👥 Приглашено Потусторонних: <b>{count}</b>",
+        f"👥 Приглашено {_beyonder_plural('ru')}: <b>{count}</b>",
         kb,
     )
     await cb.answer()

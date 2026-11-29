@@ -40,8 +40,13 @@ SOLO_ENEMIES: list[dict] = [
     {"name_ru": "Гончая Фулгрима из Тумана Истории", "name_en": "Hound of Fulgrim Projection", "atk_stat": "int", "dice": "1d8", "desc_ru": "Хищная тварь из серого тумана, охотящаяся на носителей потусторонних черт.", "desc_en": "A predatory hound from the gray fog hunting Beyonders."},
 ]
 
-STATIC_SYSTEM_PROMPT = """You are the AI Game Master for an open-world tabletop RPG set in the 'Lord of the Mysteries' (LotM) universe (Fifth Epoch, Autumn 1349). Always respond with a valid JSON object.
-The player is an Anomaly Outside Fate. You run the world with tabletop rigor, cosmic horror, and atmospheric depth.
+STATIC_SYSTEM_PROMPT = (
+    "You are the AI Game Master for an open-world tabletop RPG set in "
+    + lotm.WORLD_META["gm_setting_en"]
+    + ". Always respond with a valid JSON object.\n"
+    "The player is an Anomaly Outside Fate. You run the world with tabletop rigor, cosmic horror, and atmospheric depth.\n"
+)
+STATIC_SYSTEM_PROMPT += """
 
 CORE GM RULES:
 1. PLAYER AGENCY, CHECKLIST RESOLUTION & STRICT TARGET FIDELITY:
@@ -129,7 +134,7 @@ Respond strictly with a valid JSON object matching the following schema:
     {"name": "Item name", "qty": 1}
   ],
   "reward_artifact": {
-    "name": "Unique LotM artifact name (or empty string)",
+    "name": "Unique sealed relic name fitting the world's lore (or empty string)",
     "icon": "watch|ring|mask|dagger|monocle|mirror|vial|tome|lantern|cane|revolver|tarot",
     "lore": "1 sentence eerie appearance"
   },
@@ -511,61 +516,63 @@ def _classify_free_text(text: str, c: dict, intent: str = "act", context: str = 
 
 
 def _default_arc_for(c: dict, lang: str) -> str:
-    seq_title = lotm.SEQUENCE_TITLES.get(c["pathway"], {}).get(c["sequence"], "Потусторонний")
+    meta = lotm.WORLD_META
+    seq_title = lotm.SEQUENCE_TITLES.get(c["pathway"], {}).get(c["sequence"], meta["beyonder_ru"])
     if lang == "en":
-        return f"Case #1: Investigate the occult anomaly in Tingen while acting as a '{seq_title}'."
-    return f"Дело №1: Расследовать мистическое происшествие в Тингене и переварить зелье «{seq_title}»."
+        return f"Case #1: investigate the strange affair in {meta['default_location_en']} as a '{seq_title}'."
+    return meta["default_arc_ru"] + f" Роль: «{seq_title}»."
 
 
 def _fallback_scene(c: dict, session: dict, last_action: str, roll_str: str = "") -> dict:
+    meta = lotm.WORLD_META
     is_en = session.get("lang") == "en"
     seq = int(c.get("sequence", 9))
-    seq_title = lotm.SEQUENCE_TITLES.get(c["pathway"], {}).get(seq, f"Посл. {seq}")
+    seq_title = lotm.SEQUENCE_TITLES.get(c["pathway"], {}).get(seq, f"{meta['sequence_short_ru']} {seq}")
     arc = session.get("current_arc") or _default_arc_for(c, session.get("lang", "ru"))
     if is_en:
         return {
-            "location": session.get("location") or "Tingen City, Iron Cross Street",
+            "location": session.get("location") or meta["default_location_en"],
             "current_arc": arc,
             "summary_append": f"Performed action: '{last_action[:55]}'.",
-            "new_clue": "Silver-stained tarot card",
-            "new_npc": "Inspector Royd (Nighthawks)",
+            "new_clue": "A signet ring stained with ash",
+            "new_npc": "Inspector Royd (Watchhouse)",
             "narrative": (
-                f"Yellowish fog swirls around the gas lamps as you execute your move: «{last_action}» ({roll_str}). "
-                f"The world reacts immediately to your '{seq_title}' instincts — from the overturned ritual table rolls a silver-stained tarot card, "
+                f"Grey fog swirls around the gas lamps as you execute your move: «{last_action}» ({roll_str}). "
+                f"The world reacts immediately to your '{seq_title}' instincts — from an overturned ritual table rolls a signet ring, "
                 f"while a figure in a dark double-breasted coat freezes in the doorway, stunned by your audacity."
             ),
             "acting_gain": 1,
-            "acting_feedback": f"Your action resonates slightly with the '{seq_title}' potion (+1%).",
+            "acting_feedback": f"Your action resonates slightly with the '{seq_title}' {meta['potion_en']} (+1%).",
             "hp_delta": 0,
             "sanity_delta": -1,
             "spawn_enemy": False,
             "enemy_name": "",
             "options": [
-                {"id": 1, "text": "Inspect the tarot card with Spirit Vision", "skill": "animal_handling", "dc": 12},
+                {"id": 1, "text": "Inspect the ring with second sight", "skill": "animal_handling", "dc": 12},
                 {"id": 2, "text": "Bluff the stranger in the doorway", "skill": "deception", "dc": 13},
                 {"id": 3, "text": "Attack the figure before they draw", "skill": "firearms", "dc": 13, "combat": True},
             ],
         }
     return {
-        "location": session.get("location") or "Тинген, улица Железного Креста",
+        "location": session.get("location") or meta["default_location_ru"],
         "current_arc": arc,
         "summary_append": f"Совершил действие: «{last_action[:55]}».",
-        "new_clue": "Карта Таро со следами ритуального серебра",
-        "new_npc": "Дознаватель Ройд (Ночные Ястребы)",
+        "new_clue": "Перстень-печатка со следами пепла",
+        "new_npc": "Дознаватель Ройд (сыскная управа)",
         "narrative": (
-            f"Густой туман Тингена клубится у газовых фонарей, когда ты воплощаешь свой замысел в жизнь: "
+            f"Сизый туман клубится у газовых фонарей, когда ты воплощаешь свой замысел в жизнь: "
             f"«<i>{last_action}</i>» {roll_str}. Окружающий мир мгновенно откликается на твой манёвр — "
-            f"с перевёрнутого стола слетает карта Таро, испачканная ритуальным серебром, а фигура в чёрном двубортном сюртуке "
+            f"с перевёрнутого стола слетает перстень-печатка, а фигура в чёрном двубортном сюртуке "
             f"в дверном проёме замирает врасплох от такой дерзости."
         ),
         "acting_gain": 1,
-        "acting_feedback": f"Твоя выходка слегка резонирует с зельем «{seq_title}» (+1%).",
+        "acting_feedback": f"Твоя выходка слегка резонирует с {meta['potion_ru']} «{seq_title}» (+1%).",
         "hp_delta": 0,
         "sanity_delta": -1,
         "spawn_enemy": False,
         "enemy_name": "",
         "options": [
-            {"id": 1, "text": "Осмотреть карту Духовным зрением", "skill": "animal_handling", "dc": 12},
+            {"id": 1, "text": "Осмотреть перстень вторым зрением", "skill": "animal_handling", "dc": 12},
             {"id": 2, "text": "Заговорить зубы незнакомцу в дверях", "skill": "deception", "dc": 13},
             {"id": 3, "text": "Атаковать фигуру на упреждение", "skill": "firearms", "dc": 13, "combat": True},
         ],
@@ -654,12 +661,10 @@ async def _call_ai_gm(c: dict, session: dict, user_action: str, roll_info: str =
     if gm_mode == "madness":
         gm_mode_desc = (
             "UNHINGED & CREATIVE D&D SANDBOX MODE: Welcome absurd, hilarious, chaotic stunts! "
-            "Blend LotM mysticism with dynamic tabletop D&D energy."
+            "Blend " + lotm.WORLD_META["title_en"] + " mysticism with dynamic tabletop D&D energy."
         )
     else:
-        gm_mode_desc = (
-            "DARK VICTORIAN CANON LOTM MODE: Atmospheric, tense, mysterious steampunk & Lovecraftian investigation."
-        )
+        gm_mode_desc = lotm.WORLD_META["gm_mode_canon_en"]
 
     # --- Динамический контекст (идёт в user-сообщении, system остаётся кэшируемым) ---
     lang_name = "English" if lang == "en" else "Russian"
@@ -676,20 +681,23 @@ async def _call_ai_gm(c: dict, session: dict, user_action: str, roll_info: str =
         short_bio = (raw_bio[:350] + "…") if len(raw_bio) > 350 else (raw_bio or "Опирайся на Происхождение")
         bio_entry = f"- Player Backstory (Bio brief): '{short_bio}'\n"
 
-    consequences = ", ".join(_as_text_list(session.get("consequences"))) or ("Пока нет" if lang == "ru" else "None yet")
+    consequence = ", ".join(_as_text_list(session.get("consequences"))) or ("Пока нет" if lang == "ru" else "None yet")
     voices = rules.get_passive_voices(c)
 
     inv_items = c.get("inventory") or []
     if inv_items:
         inv_str = ", ".join(f"{it.get('name', 'Предмет')} (×{it.get('qty', 1)})" for it in inv_items if isinstance(it, dict) and it.get("name"))
     else:
-        inv_str = "Пусто"
+        inv_str = "Пусто" if lang == "ru" else "Empty"
 
+    meta = lotm.WORLD_META
+    path_label = meta["pathway_en"] if lang == "en" else meta["pathway_ru"]
+    seq_label = meta["sequence_en"] if lang == "en" else meta["sequence_ru"]
     dyn = (
         f"[LANGUAGE: Respond strictly in {lang_name}. TONE: {gm_mode_desc}]\n\n"
         f"=== PLAYER CHARACTER ===\n"
-        f"- Name: {c['name']} | Pathway: {lotm.PATHWAYS.get(c['pathway'], {}).get('name', c['pathway'])} | Sequence {seq}: \"{seq_title}\"\n"
-        f"- Background: {bg.get('name', 'Unknown')} | Region: {region.get('name', 'Tingen')}\n"
+        f"- Name: {c['name']} | {path_label}: {lotm.PATHWAYS.get(c['pathway'], {}).get('name', c['pathway'])} | {seq_label} {seq}: \"{seq_title}\"\n"
+        f"- Background: {bg.get('name', 'Unknown')} | Region: {region.get('name', meta['default_location_en'] if lang == 'en' else meta['default_location_ru'])}\n"
         f"{bio_entry}"
         f"- Acting Method Principle: {acting_principle}\n"
         f"- Top Passive Skill Voices (use [Навык — Пассивно] ONLY if scene has relevant clue/tactics/lore): {voices}\n"
@@ -701,8 +709,8 @@ async def _call_ai_gm(c: dict, session: dict, user_action: str, roll_info: str =
         f"- Story Chronicle: {summary}\n"
         f"- Discovered Clues: {clues}\n"
         f"- Met NPCs: {npcs}\n"
-        f"- Consequences: {consequences}\n"
-        f"- Location: {session.get('location', 'Tingen')}\n"
+        f"- Consequences: {consequence}\n"
+        f"- Location: {session.get('location', meta['default_location_en'] if lang == 'en' else meta['default_location_ru'])}\n"
         f"{('# ' + clock_event) if clock_event else ''}\n"
     )
 
@@ -712,9 +720,7 @@ async def _call_ai_gm(c: dict, session: dict, user_action: str, roll_info: str =
     except (TypeError, ValueError):
         _sanity_val = 100
     if _sanity_val <= 45:
-        dyn += (
-            f"\n[WARNING — LOW SANITY ({_sanity_val}%): Hear ravings from Gray Fog; weave eerie hallucinations.]"
-        )
+        dyn += f"\n[WARNING — LOW SANITY ({_sanity_val}%): {lotm.WORLD_META['low_sanity_en']}]"
 
     # Очищаем обёртку при необходимости для красивого выделения полной заявки
     clean_action = user_action.strip()
@@ -1184,19 +1190,20 @@ def _spawn_enemy_for(c: dict, lang: str, custom_name: str = "") -> dict:
 
 
 def _header_bar(c: dict, session: dict) -> str:
+    meta = lotm.WORLD_META
     seq = int(c.get("sequence", 9))
-    seq_title = lotm.SEQUENCE_TITLES.get(c["pathway"], {}).get(seq, f"Посл. {seq}")
+    seq_title = lotm.SEQUENCE_TITLES.get(c["pathway"], {}).get(seq, f"{meta['sequence_short_ru']} {seq}")
     eff_ac = int(c.get("ac", 10)) + h_perks.ac_bonus(c)
     vip_badge = "👑" if session.get("is_vip") else "⚡"
     mode_icon = "🎭" if session.get("gm_mode") == "madness" else "🕯"
     turns_str = f"{vip_badge} {session.get('turns_left', 0)} · 🎲 {session.get('fate_tokens', 0)}"
     temp = f" (+{c['temp_hp']})" if int(c.get("temp_hp") or 0) > 0 else ""
-    loc = esc(session.get("location") or "Тинген")
+    loc = esc(session.get("location") or meta["default_location_ru"])
     arc = esc(session.get("current_arc") or _default_arc_for(c, session.get("lang", "ru")))
     return (
         f"📍 <i>{loc}</i> | {turns_str}\n"
         f"📜 <b>Дело:</b> <i>{arc}</i>\n"
-        f"{mode_icon} <b>{esc(c['name'])}</b> (Посл. {seq} «{esc(seq_title)}»)\n"
+        f"{mode_icon} <b>{esc(c['name'])}</b> ({meta['sequence_short_ru']} {seq} «{esc(seq_title)}»)\n"
         f"❤️ {c['hp']}/{c['max_hp']}{temp} · 🛡 КД {eff_ac} · 🧠 {c.get('sanity', 100)}% · 🧪 {c.get('digestion', 0)}%\n"
         "────────────────────"
     )
@@ -1205,6 +1212,7 @@ def _header_bar(c: dict, session: dict) -> str:
 def _story_kb(c: dict, session: dict, allow_reroll: bool = False) -> InlineKeyboardMarkup:
     lang = session.get("lang", "ru")
     is_en = lang == "en"
+    meta = lotm.WORLD_META
     rows: list[list[InlineKeyboardButton]] = []
     if allow_reroll and int(session.get("fate_tokens") or 0) > 0 and session.get("last_fail"):
         rows.append([
@@ -1233,22 +1241,23 @@ def _story_kb(c: dict, session: dict, allow_reroll: bool = False) -> InlineKeybo
         btn("🧘 Когитация" if not is_en else "🧘 Rest", "st:rest"),
     ])
     if int(c.get("digestion") or 0) >= 100:
-        rows.append([btn("🧪 Advance Sequence (/promote)!" if is_en else "🧪 Выпить зелье следующей ступени (/promote)!", "st:promote_hint")])
+        rows.append([btn(f"🧪 Next {meta['potion_en']} (/promote)!" if is_en else f"🧪 Следующий {meta['potion_ru']} (/promote)!", "st:promote_hint")])
     rows.append([
         btn("⚔️ Охота (1-на-1)" if not is_en else "⚔️ Hunt (1v1)", "st:hunt"),
-        btn("🏛 Святилище / Магазин" if not is_en else "🏛 Sanctuary / Shop", "shop:open"),
+        btn(f"🏛 {meta['shop_ru']}" if not is_en else f"🏛 {meta['shop_en']}", "shop:open"),
     ])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 
 def _combat_kb(c: dict, session: dict) -> InlineKeyboardMarkup:
     is_en = session.get("lang") == "en"
+    meta = lotm.WORLD_META
     choices = {int(k): v for k, v in (c.get("pathway_choices") or {}).items()}
     skills = rules.path_skills(c["pathway"], choices, c["sequence"], c["start_sequence"])
     rows: list[list[InlineKeyboardButton]] = []
 
     cantrip = next((s for s in skills if s["seq"] == 9 and s["key"] == "core"), None)
-    c_name = cantrip["name"] if cantrip else ("Удар Потустороннего" if not is_en else "Beyonder Strike")
+    c_name = cantrip["name"] if cantrip else (f"{meta['beyonder_ru']} Strike" if not is_en else f"{meta['beyonder_en']} Strike")
     c_dice = cantrip["dice"] if cantrip and cantrip.get("dice") else "1d8"
     rows.append([btn(f"🗡 {c_name} ({c_dice}, бесплатно)", "st:atk:cantrip")])
 
@@ -1265,7 +1274,7 @@ def _combat_kb(c: dict, session: dict) -> InlineKeyboardMarkup:
         rows.append([btn(f"✨ {sk['name'][:28]} ({cost_str})", f"st:atk:sk:{sk['seq']}:{sk['key']}")])
 
     if int(c.get("sequence", 9)) <= 4 and not uses.get("mythical_used"):
-        rows.append([btn("👁 Форма Мифического Существа (-20🧠)", "st:atk:myth")])
+        rows.append([btn("👁 Форма Мифического Существа (-20🧠)" if not is_en else "👁 Mythical Creature Form (-20🧠)", "st:atk:myth")])
 
     rows.append([btn("🏃 Отступить в туман" if not is_en else "🏃 Retreat into the fog", "st:flee")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
@@ -1274,8 +1283,9 @@ def _combat_kb(c: dict, session: dict) -> InlineKeyboardMarkup:
 def _combat_screen_text(c: dict, session: dict, log_lines: list[str]) -> str:
     enemy = session.get("enemy") or {}
     head = _header_bar(c, session)
+    seq_short = lotm.WORLD_META["sequence_short_ru"]
     e_bar = (
-        f"👹 <b>{esc(enemy.get('name', 'Враг'))}</b> (Посл. {enemy.get('seq', 9)})\n"
+        f"👹 <b>{esc(enemy.get('name', 'Враг'))}</b> ({seq_short} {enemy.get('seq', 9)})\n"
         f"❤️ ОЗ врага: <b>{enemy.get('hp', 0)}/{enemy.get('max_hp', 1)}</b> · 🛡 КД {enemy.get('ac', 12)}\n"
         f"<i>{esc(enemy.get('desc', ''))}</i>\n"
         "────────────────────\n"
@@ -1286,10 +1296,14 @@ def _combat_screen_text(c: dict, session: dict, log_lines: list[str]) -> str:
 
 @router.message(Command("story", "play", "hunt", "journal", "mode"))
 async def cmd_story(message: Message):
+    meta = lotm.WORLD_META
     c = await db.get_character(message.from_user.id)
     if not c or not c.get("pathway"):
-        kb = InlineKeyboardMarkup(inline_keyboard=[[btn("🔮 Создать Потустороннего (/build)", "st:go_build")]])
-        await message.answer("Сначала выпей зелье 9-й Последовательности и создай персонажа: /build", reply_markup=kb)
+        kb = InlineKeyboardMarkup(inline_keyboard=[[btn(f"🔮 Создать {meta['beyonder_ru']}а (/build)", "st:go_build")]])
+        await message.answer(
+            f"Сначала выпей {meta['potion_ru']} 9-й {meta['sequence_ru']}и и создай персонажа: /build",
+            reply_markup=kb,
+        )
         return
     session = await db.get_story_session(message.from_user.id)
     cmd = (message.text or "").split()[0].lower()
@@ -1321,7 +1335,8 @@ async def cb_toggle_mode(cb: CallbackQuery):
     session = await db.get_story_session(cb.from_user.id)
     new_m = "madness" if session.get("gm_mode") == "canon" else "canon"
     session = await db.update_story_session(cb.from_user.id, gm_mode=new_m)
-    msg = "🎭 Включён режим Безумной D&D-Песочницы!" if new_m == "madness" else "🕯 Включён режим Мрачного Канона LotM!"
+    msg = ("🎭 Включён режим Безумной D&D-Песочницы!" if new_m == "madness"
+           else "🕯 Включён режим Мрачного Канона «" + lotm.WORLD_META["title_ru"] + "»!")
     await cb.answer(msg, show_alert=True)
     await _render_or_start_story(cb.message, c, session, edit=True)
 
@@ -1333,7 +1348,7 @@ def _journal_text(c: dict, session: dict) -> str:
     npcs = session.get("npcs") or []
     principle = lotm.ACTING_PRINCIPLES.get(c["pathway"], "")
     return (
-        f"📓 <b>Дневник Потустороннего: {esc(c['name'])}</b>\n\n"
+        f"📓 <b>Дневник {esc(lotm.WORLD_META['beyonder_ru'])}: {esc(c['name'])}</b>\n\n"
         f"🧭 <b>Заповедь Метода Отыгрыша:</b>\n<i>{esc(principle)}</i>\n\n"
         f"📜 <b>Текущее расследование:</b>\n{esc(arc)}\n\n"
         f"📖 <b>Летопись событий:</b>\n{esc(summary)}\n\n"
@@ -1384,13 +1399,14 @@ async def cb_menu_hint(cb: CallbackQuery):
     if not c or not c.get("pathway"):
         await cb.answer("Сначала создай персонажа: /build", show_alert=True)
         return
+    meta = lotm.WORLD_META
     await cb.message.answer(
         "📓 <b>/journal</b> — дневник улик, NPC и Метод Отыгрыша\n"
-        "⚔️ <b>/hunt</b> — соло-бой 1-на-1 (бесплатно, двигает переваривание зелья)\n"
-        "🧪 <b>/promote</b> — ритуал повышения Последовательности (когда зелье усвоено на 100%)\n"
+        "⚔️ <b>/hunt</b> — соло-бой 1-на-1 (бесплатно, двигает " + meta["digestion_ru"] + ")\n"
+        "🧪 <b>/promote</b> — ритуал повышения " + meta["sequence_ru"] + " (когда " + meta["potion_ru"] + " усвоено на 100%)\n"
         "🧘 <b>Когитация</b> — кнопка отдыха в сюжете\n"
-        "🏛 <b>/shop</b> — Святилище Серого Тумана: ходы, Печати Судьбы, Артефакты, VIP\n"
-        "🎲 <b>Печати Судьбы</b> — переброс проваленной проверки d20 прямо во время сцены\n\n"
+        "🏛 <b>/shop</b> — " + meta["shop_ru"] + ": ходы, " + meta["fate_token_ru"] + ", Артефакты, VIP\n"
+        "🎲 <b>" + meta["fate_token_ru"] + "</b> — переброс проваленной проверки d20 прямо во время сцены\n\n"
         "💡 В сюжетных сценах можно просто <b>писать любые действия текстом</b> — Мастер сам подберёт навык и бросит куб.",
     )
     await cb.answer()
@@ -1490,7 +1506,7 @@ async def _render_or_start_story(msg: Message, c: dict, session: dict, edit: boo
             import h_shop
             await msg.answer(h_shop.shop_text(session), reply_markup=h_shop.shop_kb(session.get("lang", "ru")))
             return
-        wait = await (msg.edit_text("🌫 <i>Серый туман клубится, формируя сцену...</i>") if edit else msg.answer("🌫 <i>Серый туман клубится, формируя сцену...</i>"))
+        wait = await (msg.edit_text(f"🌫 <i>{lotm.WORLD_META['scene_wait_ru']}</i>") if edit else msg.answer(f"🌫 <i>{lotm.WORLD_META['scene_wait_ru']}</i>"))
         # Уникальный старт: процедурный сид (атмосфера + катализатор) + анкета + Регион — без шаблонов!
         prompt = "GENERATE OPENING SCENE (Chapter 1). Use the OPENING SCENE SEED below as binding blueprint.\n" + _build_procedural_opening_seed(c)
         data = await _call_ai_gm(c, session, prompt, "Scene Start")
@@ -1509,7 +1525,7 @@ async def _render_or_start_story(msg: Message, c: dict, session: dict, edit: boo
             except Exception:
                 pass
     if not last_narr:
-        last_narr = "Ты стоишь посреди туманной улицы Тингена, прислушиваясь к шёпоту Духовного Мира."
+        last_narr = lotm.WORLD_META["default_narrative_ru"]
     footer = "\n\n💬 <i>Выбери кнопку ИЛИ просто напиши любое своё действие прямо в чат!</i>"
     text = f"{_header_bar(c, session)}\n{esc(last_narr)}{footer}"
     if edit:

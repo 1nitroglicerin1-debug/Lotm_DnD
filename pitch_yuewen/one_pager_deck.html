@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lord of the Mysteries: AI Text RPG Pilot Licence</title>
+<style>
+  :root {
+    --ink: #f0ece4;
+    --ink-dim: #d6cfc2;
+    --ink-mute: #b6aea2;
+    --bg: #0e0f12;
+    --panel: #15171b;
+    --panel-2: #1a1d22;
+    --line: rgba(240, 236, 228, 0.16);
+    --line-soft: rgba(240, 236, 228, 0.09);
+    --accent: #d9b552;
+    --accent-soft: rgba(217, 181, 82, 0.13);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    font-size: 15px;
+    line-height: 1.62;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sheet {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 64px 56px 72px;
+  }
+
+  /* ---------- Header ---------- */
+  header.head { border-bottom: 1px solid var(--line); padding-bottom: 34px; }
+
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--ink-dim);
+    margin: 0 0 26px;
+    max-width: 62ch;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 28px;
+    margin-top: 6px;
+  }
+
+  .meta-item .label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .meta-item .value { font-size: 14px; color: var(--ink); }
+  .meta-item .value a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(201,162,39,.35); }
+
+  /* ---------- Sections ---------- */
+  section { padding: 46px 0; border-bottom: 1px solid var(--line-soft); }
+  section:last-of-type { border-bottom: none; }
+
+  .sec-head { margin-bottom: 26px; }
+  .sec-head .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin: 0;
+    line-height: 1.28;
+  }
+
+  p { margin: 0 0 14px; color: var(--ink-dim); }
+  p strong, li strong { color: var(--ink); font-weight: 600; }
+  .lede { font-size: 16px; color: var(--ink); }
+
+  /* ---------- Tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin: 6px 0 8px;
+    font-size: 14px;
+  }
+  caption {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-bottom: 10px;
+  }
+  th, td {
+    text-align: left;
+    padding: 12px 22px 12px 0;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+    color: var(--ink-dim);
+  }
+  th:last-child, td:last-child { padding-right: 0; }
+  th {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+  }
+  th:first-child { width: 44%; }
+  td:first-child { color: var(--ink); }
+  td a { color: var(--accent); text-decoration: none; }
+  .table-footnote {
+    margin: 20px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-dim);
+  }
+
+  /* ---------- Pillars ---------- */
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .pillar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px 24px;
+  }
+  .pillar h3 {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 9px;
+    letter-spacing: 0.01em;
+  }
+  .pillar p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+  /* ---------- Two options ---------- */
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
+  .option {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+    border-radius: 5px;
+    padding: 18px 20px;
+  }
+  .option .tag {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+  .option .split {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .option p { font-size: 13.5px; margin: 0; }
+
+  /* ---------- Risk list ---------- */
+  ul.risks { list-style: none; margin: 0; padding: 0; }
+  ul.risks li {
+    position: relative;
+    padding: 9px 0 9px 22px;
+    border-bottom: 1px solid var(--line-soft);
+    color: var(--ink-dim);
+    font-size: 14px;
+  }
+  ul.risks li:last-child { border-bottom: none; }
+  ul.risks li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 17px;
+    width: 5px;
+    height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  ul.risks li strong { color: var(--ink); }
+
+  /* ---------- Ask block ---------- */
+  .ask {
+    background: var(--accent-soft);
+    border: 1px solid rgba(201, 162, 39, 0.3);
+    border-radius: 6px;
+    padding: 22px 24px;
+    margin-top: 6px;
+  }
+  .ask p { color: var(--ink); margin: 0 0 10px; font-size: 14.5px; }
+  .ask ol { margin: 0; padding-left: 20px; color: var(--ink-dim); font-size: 14px; }
+  .ask ol li { padding: 3px 0; }
+
+  /* ---------- Spec rows (proposal) ---------- */
+  .spec-row {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 22px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .spec-row:last-of-type { border-bottom: none; }
+  .spec-label {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 3px;
+  }
+  .spec-value { margin: 0; color: var(--ink-dim); }
+
+  /* ---------- Footer ---------- */
+  footer.foot {
+    margin-top: 34px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 12.5px;
+    color: var(--ink-mute);
+  }
+  footer.foot .name { color: var(--ink); }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Print / PDF ---------- */
+  @page { size: A4; margin: 14mm 13mm; }
+
+  @media print {
+    html, body { background: #fff; color: #14161a; }
+    body { font-size: 10.4pt; line-height: 1.45; }
+    .sheet { max-width: none; padding: 0; }
+    h1 { font-size: 25pt; }
+    .subtitle { font-size: 11.5pt; color: #3d4249; }
+    .kicker, .meta-item .label, .sec-head .eyebrow, th, caption { color: #6b7078; }
+    .sec-head .eyebrow { color: #8a6a0d; }
+    h2 { font-size: 14.5pt; }
+    p, td, ul.risks li, .ask ol { color: #2b3038; }
+    p strong, li strong, td:first-child, .pillar h3, .option .split { color: #14161a; }
+    section { padding: 16px 0; border-bottom: 1px solid #dfe1e5; page-break-inside: avoid; }
+    header.head { border-bottom: 1px solid #c9ccd1; padding-bottom: 16px; }
+    .pillar, .option { background: #f6f7f8; border: 1px solid #d8dbe0; }
+    .option { border-left: 2px solid #8a6a0d; }
+    .option .tag, .meta-item .value a, td a { color: #8a6a0d; }
+    .ask { background: #fbf6e6; border: 1px solid #e3d3a3; }
+    .ask p { color: #14161a; }
+    ul.risks li::before { background: #8a6a0d; }
+    table { font-size: 9.6pt; page-break-inside: avoid; }
+    footer.foot { color: #6b7078; border-top: 1px solid #c9ccd1; }
+    footer.foot .name { color: #14161a; }
+    .no-print { display: none !important; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 760px) {
+    .sheet { padding: 40px 22px 48px; }
+    h1 { font-size: 30px; }
+    .meta-grid { grid-template-columns: 1fr; gap: 14px; }
+    .pillars, .options { grid-template-columns: 1fr; }
+    footer.foot { flex-direction: column; gap: 8px; }
+    table { font-size: 13px; }
+    th, td { padding: 9px 10px 9px 0; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header class="head">
+    <p class="kicker">Pilot licence proposal · Interactive fiction</p>
+    <h1>Lord of the Mysteries: AI Text RPG</h1>
+    <p class="subtitle">
+      A rules-driven AI Game Master that turns the novel into a playable tabletop campaign.
+      The model narrates; deterministic code resolves every dice roll, so the world holds together
+      for dozens of sessions instead of drifting after ten messages.
+    </p>
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="label">Prepared for</span>
+        <span class="value">Yuewen, interactive licensing</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Submitted by</span>
+        <span class="value">[Your name], Founder, [Studio name]</span>
+      </div>
+      <div class="meta-item">
+        <span class="label">Contact</span>
+        <span class="value"><a href="mailto:[email]">[email]</a> · [telegram]</span>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 01</span>
+      <h2>The failure mode of AI fiction, and what replaces it</h2>
+    </div>
+    <p class="lede">Most AI story apps impress for five minutes and are abandoned by day two. Retention is a systems problem, not a prompt problem.</p>
+    <table>
+      <caption>Where current products lose the player</caption>
+      <thead>
+        <tr><th>Typical AI story app</th><th>Consequence</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The model decides whether you succeed</td>
+          <td>Stakes vanish. Every plan works if it is phrased politely enough.</td>
+        </tr>
+        <tr>
+          <td>No persistent state</td>
+          <td>Clues, NPCs and consequences are forgotten within a few turns</td>
+        </tr>
+        <tr>
+          <td>Canon drifts</td>
+          <td>Ranks, rules and place names get invented mid-scene</td>
+        </tr>
+        <tr>
+          <td>No failure, no cost</td>
+          <td>Nothing to lose, therefore nothing to care about</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 02</span>
+      <h2>Our answer: the AI narrates, the code plays the game</h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Deterministic resolution</h3>
+        <p>Every action is a d20 check against a difficulty class, computed in code. The model describes the outcome it is handed; it cannot award success.</p>
+      </div>
+      <div class="pillar">
+        <h3>Canon as data, not prompts</h3>
+        <p>22 Pathways, 10 Sequences from 9 to 0, acting principles, artefacts and curses live in a swappable content pack.</p>
+      </div>
+      <div class="pillar">
+        <h3>Real progression</h3>
+        <p>Potion digestion through the Acting Method, Sanity, Sequence advancement, and Sealed Artifacts that carry genuine drawbacks.</p>
+      </div>
+      <div class="pillar">
+        <h3>Three-layer memory</h3>
+        <p>Immediate scene history, a rolling chronicle of discoveries, and long-lived consequences that resurface later as threats.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 03</span>
+      <h2>What already exists</h2>
+    </div>
+    <table>
+      <caption>Build status at time of writing</caption>
+      <thead>
+        <tr><th>Component</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Engine, rules, combat, economy</td><td>Shipped and running</td></tr>
+        <tr>
+          <td>Character creation: 22 Pathways, point-buy</td>
+          <td>Shipped</td>
+        </tr>
+        <tr><td>Telegram Mini App and companion bot</td><td>Live on a staging deployment</td></tr>
+        <tr><td>Bilingual English and Russian</td><td>Shipped</td></tr>
+        <tr><td>Second original world on the same engine</td><td>Shipped, proof of portability</td></tr>
+        <tr><td>Automated test suites: content contract, parity, economy</td><td>Green on both worlds</td></tr>
+        <tr><td>Chinese-language content pack</td><td>Not started. This is what a pilot would fund.</td></tr>
+      </tbody>
+    </table>
+    <p class="table-footnote">The second world is the commercially relevant fact: on-boarding a new IP is a content and translation task, not new engineering.</p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 04</span>
+      <h2>The proposal</h2>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Structure</span>
+      <p class="spec-value">A 90-day non-exclusive pilot, English-language distribution only, with an option to extend to Chinese on conversion. No minimum guarantee and no upfront fee are requested.</p>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Economics</span>
+      <p class="spec-value">Revenue share on net revenue after platform fees, in either of two shapes:</p>
+    </div>
+    <div class="options">
+      <div class="option">
+        <span class="tag">Option A · flat pilot</span>
+        <div class="split">50 / 50</div>
+        <p>Licensor share steps up once revenue passes an agreed threshold. Simplest to administer during a trial period.</p>
+      </div>
+      <div class="option">
+        <span class="tag">Option B · licensor-weighted</span>
+        <div class="split">60 / 40</div>
+        <p>Weighted toward the licensor from the first unit, in exchange for a longer exclusivity window after the pilot converts.</p>
+      </div>
+    </div>
+    <div class="spec-row">
+      <span class="spec-label">Approval</span>
+      <p class="spec-value">Every user-facing string and prompt template is submitted for review, with a gate that prevents unpublished world text from reaching players. All characters, names, terminology and story content remain the licensor's.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 05</span>
+      <h2>Why the downside is small</h2>
+    </div>
+    <ul class="risks">
+      <li><strong>Non-exclusive.</strong> No opportunity cost against other interactive partners.</li>
+      <li><strong>No upfront payment.</strong> Development cost is carried by the studio.</li>
+      <li><strong>Reversible.</strong> If the pilot lapses, the build comes down; the IP is unaffected.</li>
+      <li><strong>Approval-gated.</strong> No unreviewed canon reaches a player.</li>
+      <li><strong>Private by default.</strong> No public marketing of the licensed build without written consent.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 06</span>
+      <h2>The ask</h2>
+    </div>
+    <div class="ask">
+      <p>Thirty minutes with the colleague who owns interactive licensing, and permission to send two private items beforehand:</p>
+      <ol>
+        <li>A <strong>90-second watermarked screen recording</strong> of an actual session: character creation, opening scene, a free-text action resolved by a d20 roll, a passive skill firing, inventory.</li>
+        <li>A <strong>72-hour single-use demo access</strong> to a staging build.</li>
+      </ol>
+    </div>
+    <p style="margin-top:14px;">Neither item is published, indexed or linked from a public page, and the recording is watermarked with the recipient's name. Neither will be shared with anyone else without written consent.</p>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <span class="name">[Your name]</span> · Founder, [Studio name]<br>
+      [email] · [telegram]
+    </div>
+    <div>
+      [Studio legal entity, country]<br>
+      [website]
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>

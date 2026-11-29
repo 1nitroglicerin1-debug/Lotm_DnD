@@ -22,8 +22,9 @@ FILES = [
     "config.py", "db.py", "web_app.py", "main.py",
     "h_profile.py", "h_shop.py", "h_story.py",
     "combat_engine.py", "rules.py", "ui.py", "lotm_data.py",
+    "worlds/__init__.py", "worlds/lotm_pack.py", "worlds/original_pack.py",
     "requirements.txt", "static/index.html",
-    "test_economy.py",
+    "test_economy.py", "test_world_packs.py",
 ]
 BLOCK = (".env", "data/", "__pycache__/", ".db")
 
@@ -94,7 +95,7 @@ def main():
         # загрузка через временный файл + атомарная подмена
         tmp = f"/tmp/up_{os.path.basename(local)}"
         sftp.put(local, tmp)
-        _run(cli, f"cp {tmp} {REMOTE_DIR}/{rel} && rm -f {tmp}")
+        _run(cli, f"mkdir -p $(dirname {REMOTE_DIR}/{rel}) && cp {tmp} {REMOTE_DIR}/{rel} && rm -f {tmp}")
         chk = _out(cli, f"md5sum {REMOTE_DIR}/{rel} | cut -c1-32").strip()
         print(f"  {'OK ' if chk == lh else 'FAIL'} {rel}  {chk[:8]}")
 

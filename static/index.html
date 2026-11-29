@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Повелитель Тайн · Нейросетевая RPG</title>
+<title>Архив дел · Нейросетевая RPG</title>
+<meta name="description" id="page-desc" content="Нейросетевая текстовая RPG: расследования, проверки навыков и пошаговые схватки.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Spectral:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -724,7 +725,10 @@ body { background: radial-gradient(ellipse at 50% -10%, #19140b 0%, var(--ink) 6
   #reader::-webkit-scrollbar { width: 6px; }
   #reader::-webkit-scrollbar-track { background: transparent; }
   #reader::-webkit-scrollbar-thumb { background: rgba(200,164,93,0.3); border-radius: 3px; }
-  .feed-actions { margin-top: auto; }
+  /* Док решений прижат к низу только когда лента длинная: при короткой сцене
+     он идёт сразу за текстом, без провала в пол-экрана пустоты. */
+  .feed-actions { margin-top: 0; }
+  .feed-col > .feed-actions { margin-top: 12px; }
   #feed {
     display: flex;
     flex-direction: column;
@@ -763,7 +767,7 @@ body { background: radial-gradient(ellipse at 50% -10%, #19140b 0%, var(--ink) 6
 <div class="reg reg-vital"><small>Рассудок</small><div class="reg-val" id="r-san">—</div><div class="reg-bar"><i id="b-san"></i></div></div>
 <div class="reg reg-vital"><small>Усвоение</small><div class="reg-val" id="r-dig">—</div><div class="reg-bar"><i id="b-dig"></i></div></div>
 <div class="reg"><small>Ходы</small><div class="reg-val num" id="r-turns">—</div></div>
-<div class="reg"><small>Печати<span class="long"> Судьбы</span></small><div class="reg-val num" id="r-fate">—</div></div>
+<div class="reg"><small id="lbl-fate">Жетоны</small><div class="reg-val num" id="r-fate">—</div></div>
 </div>
 <div class="top-actions">
 <button class="btn btn-ghost btn-sm" id="shop-btn" type="button">Лавка</button>
@@ -882,13 +886,13 @@ body { background: radial-gradient(ellipse at 50% -10%, #19140b 0%, var(--ink) 6
 <footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="turns_40">Оплатить</button></footer>
 </div>
 <div class="pack">
-<h3>Набор Печатей Судьбы</h3>
-<p>Печати позволяют перебросить проваленную проверку.</p>
+<h3>Набор жетонов</h3>
+<p>Жетоны позволяют перебросить проваленную проверку.</p>
 <footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="fate_pack">Оплатить</button></footer>
 </div>
 <div class="pack">
 <h3>Шкатулка Артефактов</h3>
-<p>Случайный запечатанный Артефакт со своим бонусом и проклятием.</p>
+<p>Случайная реликвия со своим бонусом и проклятием.</p>
 <footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="artifact_box">Оплатить</button></footer>
 </div>
 <div class="pack">
@@ -1066,6 +1070,42 @@ const USER_ID = resolveUserId();
 
 /* ================= Глобальный STATE ================= */
 const STATE = { meta: null, data: null, tab: 'hero', intent: 'act', busy: false, journalOpen: false, booted: false, serverConnected: false, demo: location.protocol === 'file:' };
+
+
+/* ================= Паспорт мира ================= */
+/* Названия и термины приходят из WORLD_META через /api/meta.
+   FALLBACK_* работают только когда сервер молчит (демо-режим file://). */
+const FALLBACK_WORLD = {
+  key: 'demo', title_ru: 'Архив дел', title_en: 'Case Archive',
+  tagline_ru: 'Демонстрация без сервера: один город, одно дело и один кубик.',
+  default_region: 'tingen', default_location_ru: 'Вестбридж, улица Фонарщиков'
+};
+const FALLBACK_TERMS = {
+  title_ru: 'Архив дел', title_genitive_ru: 'Архива дел',
+  beyonder_ru: 'Искатель', beyonder_plural_ru: 'Искатели',
+  pathway_ru: 'Путь', pathway_plural_ru: 'Пути',
+  sequence_ru: 'Ступень', sequence_plural_ru: 'Ступени', sequence_short_ru: 'Ступ.',
+  potion_ru: 'зелье', spirit_world_ru: 'Изнанка', hub_ru: 'Туман',
+  wanderer_ru: 'Безымянный путник',
+  welcome_ru: 'Добро пожаловать в Архив дел!',
+  artifact_ru: 'Реликвия', fate_token_ru: 'Жетоны', digestion_ru: 'усвоение'
+};
+const W = () => Object.assign({}, FALLBACK_WORLD, (STATE.meta && STATE.meta.world) || {});
+const T = k => {
+  const terms = (STATE.meta && STATE.meta.terms) || {};
+  const v = terms[k];
+  return (typeof v === 'string' && v.trim()) ? v : (FALLBACK_TERMS[k] || String(k));
+};
+
+/* Заголовок вкладки и описание страницы — из паспорта мира, не из кода. */
+function applyWorldCopy() {
+  const w = W();
+  document.title = w.title_ru ? w.title_ru + ' · Нейросетевая RPG' : 'Нейросетевая RPG';
+  const desc = document.getElementById('page-desc');
+  if (desc && w.tagline_ru) desc.setAttribute('content', w.tagline_ru);
+  const fate = document.getElementById('lbl-fate');
+  if (fate) fate.textContent = T('fate_token_ru');
+}
 const CH = () => (STATE.data && STATE.data.character) || null;
 const SS = () => {
   const s = (STATE.data && STATE.data.session) || {};
@@ -1293,7 +1333,7 @@ function renderHero(c) {
   const rest = sb.filter(([, v]) => !(v.mult > 0)).sort((a, b) => a[1].name.localeCompare(b[1].name, 'ru'));
   const row = ([, v]) => `<div class="skill-row ${v.mult >= 2 ? 'exp' : ''}"><span>${esc(v.name)}${v.mult >= 2 ? ' ★' : ''}</span><span class="num">${sgn(v.total)}</span></div>`;
   const slots = Object.entries(c.spell_slots || {}).map(([r, v]) => `<div class="slot-row"><b>Ранг ${ROMAN(r)}</b>${pips(v.left, v.total)}<span class="num">${v.left}/${v.total}</span></div>`).join('');
-  return `<div class="hero-head"><div class="sigil">${esc((c.name || '?')[0])}</div><div><h2>${esc(c.name)}</h2><p>${esc(c.pathway_name)} · Посл. <span class="num">${c.sequence}</span> · ${esc(c.seq_title)}</p></div></div>
+  return `<div class="hero-head"><div class="sigil">${esc((c.name || '?')[0])}</div><div><h2>${esc(c.name)}</h2><p>${esc(c.pathway_name)} · ${T('sequence_short_ru')} <span class="num">${c.sequence}</span> · ${esc(c.seq_title)}</p></div></div>
   <div class="vitals">
     <div class="vital"><small>ХП</small><span class="num">${c.hp}/${c.max_hp}</span><div class="vital-bar"><i id="hero-b-hp" class="vital-bar-hp" style="width:${hpPct}%"></i></div></div>
     <div class="vital"><small>Рассудок</small><span class="num">${c.sanity}</span><div class="vital-bar"><i id="hero-b-san" class="vital-bar-san" style="width:${sanPct}%"></i></div></div>
@@ -1320,15 +1360,15 @@ function renderMystic(c) {
   }
   const abil = (c.abilities || []).slice().sort((a, b) => b.seq - a.seq);
   const open = abil.filter(a => a.seq >= c.sequence), locked = abil.filter(a => a.seq < c.sequence);
-  const card = (a, lk) => `<div class="block ${lk ? 'locked' : ''}"><div class="eyebrow">Посл. <span class="num">${a.seq}</span> · ${esc(ACTION_RU[a.action] || a.action || '')}</div>
+  const card = (a, lk) => `<div class="block ${lk ? 'locked' : ''}"><div class="eyebrow">${T('sequence_short_ru')} <span class="num">${a.seq}</span> · ${esc(ACTION_RU[a.action] || a.action || '')}</div>
     <h4 style="margin-top:6px">${esc(a.name)}</h4><p>${esc(a.desc)}</p>
     <div class="meta">${a.dice ? `<span>Кость <span class="num">${esc(a.dice)}</span></span>` : ''}${a.slot_cost ? `<span>Цена: <span class="num">${a.slot_cost}</span> яч. ранга <span class="num">${ROMAN(a.slot_rank)}</span></span>` : '<span>Без ячеек</span>'}</div></div>`;
-  return `<div class="block"><div class="eyebrow">Путь</div><h3 style="margin:6px 0">${esc(c.pathway_name)}</h3><p>${esc(c.seq_title)}, Последовательность <span class="num">${c.sequence}</span></p></div>
+  return `<div class="block"><div class="eyebrow">Путь</div><h3 style="margin:6px 0">${esc(c.pathway_name)}</h3><p>${esc(c.seq_title)}, ${T('sequence_ru')} <span class="num">${c.sequence}</span></p></div>
   ${c.acting_principle ? `<div class="block"><div class="eyebrow">Принцип отыгрыша</div><p style="margin-top:6px;font-style:italic">${esc(c.acting_principle)}</p></div>` : ''}
   ${m ? `<div class="block"><div class="eyebrow">Механика пути</div><h4 style="margin-top:6px">${esc(m.name)}</h4><p>${esc(mechEffect)}</p>
     <div class="slot-row" style="margin-top:10px"><b>${esc(m.resource)}</b>${pips(m.left, m.max_base)}<span class="num">${m.left}/${m.max_base}</span></div>${m.dice ? `<div class="meta"><span>Кость <span class="num">${esc(m.dice)}</span></span></div>` : ''}</div>` : ''}
   <h3>Способности</h3>${open.map(a => card(a, false)).join('') || '<p class="empty">Способности не открыты</p>'}
-  ${locked.length ? `<details class="more"><summary>Следующие Последовательности (${locked.length})</summary><div style="margin-top:10px">${locked.map(a => card(a, true)).join('')}</div></details>` : ''}`;
+  ${locked.length ? `<details class="more"><summary>Следующие ${T('sequence_plural_ru')} (${locked.length})</summary><div style="margin-top:10px">${locked.map(a => card(a, true)).join('')}</div></details>` : ''}`;
 }
 function renderRelics(c) {
   const arts = c.artifacts || [];
@@ -1532,7 +1572,7 @@ async function makeMove({ option_id = null, free_text = null, intent = 'act', la
     while (true) {
       const choice = await Ritual.run(roll, { canReroll: !roll.success && fate > 0, fate });
       if (choice !== 'reroll') break;
-      Ritual.pending('Печать Судьбы ломается…');
+      Ritual.pending(T('fate_token_ru') + ' ломается…');
       try {
         const rr = await api('/api/story/reroll', {
           user_id: USER_ID,
@@ -1548,7 +1588,7 @@ async function makeMove({ option_id = null, free_text = null, intent = 'act', la
         if (STATE.data && STATE.data.session) STATE.data.session.fate_tokens = fate;
         if (s) s.fate_tokens = fate;
       } catch (err) {
-        toast(err.message || 'Сбой использования Печати Судьбы');
+        toast(err.message || 'Сбой использования жетона');
         break;
       }
     }
@@ -1700,94 +1740,94 @@ const DemoApi = (() => {
   const COST = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
   const P = (key, name, t9, stat, bone, core, a, b, principle, mech, next) => ({ key, name, seq9_title: t9, stat, bone, core_9: core, choice_a: a, choice_b: b, principle, mech, next });
   const PATHS = [
-    P('fool', 'Шут', 'Провидец', 'wis', 'd8',
-      { name: 'Духовное зрение', desc: 'Видеть ауры, эмоции и следы потустороннего вмешательства.' },
-      { name: 'Маятник', desc: 'Задать вопрос «да или нет» и получить подсказку от Мастера.' },
+    P('fool', 'Провидец', 'Озарённый', 'wis', 'd8',
+      { name: 'Чтение ауры', desc: 'Видеть настроение, ложь и след чужого воздействия.' },
+      { name: 'Тихий вопрос', desc: 'Задать вопрос «да или нет» и получить подсказку от Мастера.' },
       { name: 'Сон-откровение', desc: 'После отдыха увидеть во сне ближайшую угрозу.' },
       'Провидец не говорит прямо. Он намекает, выжидает и даёт другим самим прийти к выводу.',
       { name: 'Предвидение', effect: 'Перебросить проваленную проверку Внимательности или Проницательности.', resource: 'Озарения', max_base: 3, dice: 'd6' },
       [['Клоун', 'Гибкость тела и бумажные фигурки-заменители.'], ['Фокусник', 'Огненный прыжок и подмена себя бумажной куклой.']]),
-    P('door', 'Дверь', 'Ученик', 'int', 'd6',
+    P('door', 'Стеклодув', 'Огранщик', 'int', 'd6',
       { name: 'Открытие', desc: 'Отпирать замки и проходить сквозь тонкие стены.' },
-      { name: 'Запись заклинаний', desc: 'Запомнить чужое заклинание и повторить его один раз.' },
+      { name: 'Запись формул', desc: 'Запомнить чужую формулу и повторить её один раз.' },
       { name: 'Шаг в сторону', desc: 'Короткий телепорт на 3 метра реакцией.' },
-      'Ученик всегда ищет новые двери. Он не задерживается там, где всё уже понял.',
-      { name: 'Ключ Двери', effect: 'Мгновенно открыть любой немагический замок или проход.', resource: 'Ключи', max_base: 2, dice: null },
-      [['Мастер трюков', 'Мелкие заклинания стихий без подготовки.'], ['Астролог', 'Чтение судьбы по звёздам и знакам.']]),
-    P('visionary', 'Визионер', 'Зритель', 'wis', 'd8',
+      'Огранщик всегда ищет новые двери. Он не задерживается там, где всё уже понял.',
+      { name: 'Ключ Огранщика', effect: 'Мгновенно открыть любой немагический замок или проход.', resource: 'Ключи', max_base: 2, dice: null },
+      [['Мастер трюков', 'Мелкие фокусы со стеклом без подготовки.'], ['Астролог', 'Чтение судьбы по звёздам и знакам.']]),
+    P('visionary', 'Лицедей', 'Носчик', 'wis', 'd8',
       { name: 'Чтение лиц', desc: 'По мимике понять, лжёт ли собеседник и чего он боится.' },
       { name: 'Незаметность', desc: 'Остаться в стороне, пока на вас не обратят внимание.' },
       { name: 'Успокоение', desc: 'Снять страх или ярость у одного существа.' },
-      'Зритель наблюдает. Он не вмешивается, пока не поймёт пьесу целиком.',
+      'Носчик наблюдает. Он не вмешивается, пока не поймёт пьесу целиком.',
       { name: 'Взгляд со стороны', effect: 'Преимущество на одну проверку Проницательности.', resource: 'Наблюдения', max_base: 3, dice: null },
       [['Телепат', 'Слышать поверхностные мысли.'], ['Психиатр', 'Лечить и ломать рассудок словом.']]),
-    P('sun', 'Солнце', 'Бард', 'cha', 'd8',
-      { name: 'Священный гимн', desc: 'Песня придаёт союзникам храбрости и снимает страх.' },
-      { name: 'Свет надежды', desc: 'Короткая вспышка, ослепляющая нежить.' },
+    P('sun', 'Викарий', 'Проповедник', 'cha', 'd8',
+      { name: 'Светлый гимн', desc: 'Песня придаёт союзникам храбрости и снимает страх.' },
+      { name: 'Луч надежды', desc: 'Короткая вспышка, ослепляющая нежить.' },
       { name: 'Благословение', desc: 'Союзник получает +1d4 к следующей проверке.' },
-      'Бард поёт для других. Его сила растёт, когда рядом есть те, кого он поддерживает.',
+      'Проповедник поёт для других. Его сила растёт, когда рядом есть те, кого он поддерживает.',
       { name: 'Гимн', effect: 'Союзники получают временные ХП, равные кости гимна.', resource: 'Гимны', max_base: 3, dice: 'd6' },
       [['Податель света', 'Призыв солнечного луча.'], ['Жрец Солнца', 'Изгнание зла и нежити.']]),
-    P('tyrant', 'Тиран', 'Моряк', 'con', 'd10',
+    P('tyrant', 'Смотритель Маяка', 'Шкипер', 'con', 'd10',
       { name: 'Дитя моря', desc: 'Дышать под водой и не бояться качки и шторма.' },
       { name: 'Ярость волны', desc: 'Удар кулаком с силой прибоя.' },
       { name: 'Чутьё погоды', desc: 'Знать о буре за сутки до её прихода.' },
-      'Моряк прям и груб. Он принимает вызов, не торгуясь.',
+      'Шкипер прям и груб. Он принимает вызов, не торгуясь.',
       { name: 'Шквал', effect: 'Добавить кость шквала к урону ближней атаки.', resource: 'Шквалы', max_base: 2, dice: 'd8' },
       [['Буйный', 'Ярость, удваивающая силу удара.'], ['Певец ветра', 'Песня, поднимающая шторм.']]),
-    P('darkness', 'Тьма', 'Неспящий', 'wis', 'd8',
+    P('darkness', 'Ночной Дозор', 'Неспящий', 'wis', 'd8',
       { name: 'Ночное зрение', desc: 'Видеть в полной темноте и не нуждаться в долгом сне.' },
       { name: 'Шёпот тьмы', desc: 'Узнать, что видела ночь в этом месте.' },
       { name: 'Усыпление', desc: 'Наслать дремоту на одного человека.' },
       'Неспящий хранит чужой покой. Он бдит, когда остальные спят.',
       { name: 'Бдение', effect: 'Вас нельзя застать врасплох до конца сцены.', resource: 'Бдения', max_base: 3, dice: null },
       [['Полуночный поэт', 'Стихи, вызывающие сон и страх.'], ['Кошмар', 'Вход в чужие сны.']]),
-    P('death', 'Смерть', 'Собиратель трупов', 'con', 'd8',
+    P('death', 'Гробовщик', 'Собиратель', 'con', 'd8',
       { name: 'Голос мёртвых', desc: 'Задать телу три вопроса о последних минутах жизни.' },
       { name: 'Холод склепа', desc: 'Касание замедляет врага.' },
       { name: 'Иммунитет к ядам', desc: 'Трупный яд и болезни не действуют.' },
       'Собиратель не боится мёртвых. Он уважает их и помнит, что все придут к нему.',
       { name: 'Дыхание могилы', effect: 'Нежить не атакует вас первой в этой сцене.', resource: 'Дыхания', max_base: 2, dice: null },
-      [['Гробовщик', 'Подъём простой нежити.'], ['Говорящий с духами', 'Призыв духа-помощника.']]),
-    P('error', 'Ошибка', 'Вор', 'dex', 'd8',
+      [['Погребальщик', 'Подъём простой нежити.'], ['Говорящий с духами', 'Призыв духа-помощника.']]),
+    P('error', 'Дымная Рука', 'Карманник', 'dex', 'd8',
       { name: 'Ловкие пальцы', desc: 'Украсть предмет на глазах у владельца.' },
       { name: 'Кража мысли', desc: 'Вытащить из головы собеседника одно слово.' },
       { name: 'Ускользание', desc: 'Выйти из захвата без проверки.' },
-      'Вор берёт то, что плохо лежит. Он не оставляет следов и долгов.',
-      { name: 'Кража', effect: 'Отнять у врага оружие или артефакт.', resource: 'Кражи', max_base: 3, dice: null },
+      'Карманник берёт то, что плохо лежит. Он не оставляет следов и долгов.',
+      { name: 'Кража', effect: 'Отнять у врага оружие или реликвию.', resource: 'Кражи', max_base: 3, dice: null },
       [['Мошенник', 'Ложь, в которую верит сам мир.'], ['Криптолог', 'Взлом шифров и печатей.']])
   ];
   const BGS = [
-    { key: 'detective', name: 'Частный сыщик', desc: 'Вы брались за дела, от которых отказалась полиция Тингена.', stat_bonus: { int: 1 }, free_skill: 'investigation', gold: 25, gear: 'Револьвер, блокнот и лупа' },
-    { key: 'docker', name: 'Докер', desc: 'Десять лет в порту научили вас таскать грузы и молчать.', stat_bonus: { str: 1 }, free_skill: 'athletics', gold: 10, gear: 'Крюк грузчика и бушлат' },
-    { key: 'scholar', name: 'Студент Хой', desc: 'Университет Хой, факультет истории. Вы слишком много читали о Четвёртой эпохе.', stat_bonus: { int: 1 }, free_skill: 'history', gold: 18, gear: 'Пенсне и записи профессора' },
+    { key: 'detective', name: 'Частный дознаватель', desc: 'Вы брались за дела, от которых отказалась управа.', stat_bonus: { int: 1 }, free_skill: 'investigation', gold: 25, gear: 'Револьвер, блокнот и лупа' },
+    { key: 'docker', name: 'Портовый грузчик', desc: 'Десять лет в порту научили вас таскать грузы и молчать.', stat_bonus: { str: 1 }, free_skill: 'athletics', gold: 10, gear: 'Крюк грузчика и бушлат' },
+    { key: 'scholar', name: 'Академик-архивист', desc: 'Университет, факультет истории. Вы слишком много читали о прошлых эпохах.', stat_bonus: { int: 1 }, free_skill: 'history', gold: 18, gear: 'Пенсне и записи профессора' },
     { key: 'noble', name: 'Обедневший дворянин', desc: 'Титул остался, состояние нет. Зато манеры открывают любые двери.', stat_bonus: { cha: 1 }, free_skill: 'persuasion', gold: 40, gear: 'Трость с серебряным набалдашником' },
-    { key: 'nurse', name: 'Сестра милосердия', desc: 'Вы видели смерть в больничных палатах и не отводите взгляд.', stat_bonus: { wis: 1 }, free_skill: 'medicine', gold: 15, gear: 'Саквояж с бинтами и лауданумом' }
+    { key: 'surgeon', name: 'Подпольный хирург', desc: 'Вы видели смерть в больничных палатах и не отводите взгляд.', stat_bonus: { wis: 1 }, free_skill: 'medicine', gold: 15, gear: 'Саквояж с бинтами и лауданумом' }
   ];
   const REGIONS = [
-    { key: 'tingen', name: 'Тинген', location: 'Тинген, улица Железного Креста', arc_ru: 'Туман над Железным Крестом', desc: 'Тихий университетский город, где по ночам дежурят Ночные Ястребы.' },
-    { key: 'backlund', name: 'Бэклунд', location: 'Бэклунд, Восточный район', arc_ru: 'Дым над Восточным районом', desc: 'Столица Лоэна. Фабрики, смог и слишком много тайных обществ.' },
-    { key: 'trier', name: 'Трир (Республика Интис)', location: 'Трир, набережная Сран', arc_ru: 'Маски Трира', desc: 'Город искусства и салонов, где за каждой улыбкой прячется сделка.' },
-    { key: 'bayam', name: 'Баям', location: 'Баям, гавань Мелкой Рыбы', arc_ru: 'Соль и порох', desc: 'Колониальный порт на архипелаге Рорстед. Пираты, специи и восстания.' }
+    { key: 'tingen', name: 'Вестбридж', location: 'Вестбридж, улица Фонарщиков', arc_ru: 'Туман над Фонарщиками', desc: 'Графство Мерроу: тихий город с портом и ночными патрулями.' },
+    { key: 'backlund', name: 'Кэнонбери', location: 'Кэнонбери, квартал Мостов', arc_ru: 'Дым над кварталом Мостов', desc: 'Столица: фабрики, смог и слишком много тайных обществ.' },
+    { key: 'trier', name: 'Альтград', location: 'Альтград, университетский квартал', arc_ru: 'Маски Альтграда', desc: 'Вольный город искусства и салонов, где за каждой улыбкой прячется сделка.' },
+    { key: 'bayam', name: 'Порт Морнсайд', location: 'Архипелаг Сосен, порт Морнсайд', arc_ru: 'Соль и порох', desc: 'Колониальный порт на архипелаге. Пираты, специи и восстания.' }
   ];
   const SCENES = [
-    { arc: 'Туман над Железным Крестом', loc: 'Тинген, улица Железного Креста',
-      narrative: 'Газовые фонари на улице Железного Креста горят вполсилы, и туман глотает их свет в двух шагах. У дверей ломбарда «Хэнсон и сыновья» лежит перевёрнутая тележка угольщика, а по мокрой брусчатке тянется след, будто кто-то волок мешок с песком.\n\nВ окне второго этажа дрожит свеча. Хозяин ломбарда пропал три дня назад, и полиция записала дело в «бытовые». Между лопатками пробегает холодок: так бывает, когда рядом прошло что-то не из этого мира.',
+    { arc: 'Туман над Фонарщиками', loc: 'Вестбридж, улица Фонарщиков',
+      narrative: 'Газовые фонари на улице Фонарщиков горят вполсилы, и туман глотает их свет в двух шагах. У дверей ломбарда «Хэнсон и сыновья» лежит перевёрнутая тележка угольщика, а по мокрой брусчатке тянется след, будто кто-то волок мешок с песком.\n\nВ окне второго этажа дрожит свеча. Хозяин ломбарда пропал три дня назад, и полиция записала дело в «бытовые». Между лопатками пробегает холодок: так бывает, когда рядом прошло что-то не из этого мира.',
       hint: 'Ломбард по-прежнему молчит, свеча на втором этаже не гаснет.',
       options: [
         { id: 1, text: 'Осмотреть след на брусчатке', skill: 'investigation', dc: 12, clue: 'След волочения ведёт к чёрному ходу ломбарда', ok: 'Вы присаживаетесь у следа. Это не песок: в бороздах блестит мелкая стеклянная крошка, как от разбитого зеркала.', bad: 'Дождь размыл след, и вы теряете его у сточной канавы. Зато находите дверь чёрного хода приоткрытой.' },
         { id: 2, text: 'Постучать и заговорить с тем, кто держит свечу', skill: 'persuasion', dc: 13, npc: 'Клерк Бенсон, напуганный до дрожи', ok: 'Засов скрипит. Худой клерк в нарукавниках впускает вас и шепчет, что хозяин ушёл «в зеркало».', bad: 'Свеча гаснет. Вы слышите, как наверху что-то тяжёлое двигают к двери. Пришлось войти через чёрный ход.' },
         { id: 3, text: 'Вскрыть замок чёрного хода отмычкой', skill: 'sleight', dc: 15, ok: 'Замок щёлкает с первой попытки. Вы входите бесшумно, как свой.', bad: 'Отмычка ломается, и звон слышен на всю улицу. Дверь всё же поддаётся плечу.' }
       ] },
-    { arc: 'Туман над Железным Крестом', loc: 'Ломбард «Хэнсон и сыновья»',
+    { arc: 'Туман над Фонарщиками', loc: 'Ломбард «Хэнсон и сыновья»',
       narrative: 'Внутри пахнет воском и пылью. На полках лежат чужие часы, обручальные кольца, ордена давно забытых войн. Каждая вещь подписана аккуратной квитанцией, кроме одной: высокого зеркала в чёрной раме, завешенного простынёй.\n\nНа прилавке открыта книга учёта. Последняя запись сделана три дня назад и обрывается на полуслове: «Принято от господина без имени. Залог — отражение».',
       hint: 'Зеркало под простынёй будто прислушивается к вашим шагам.',
       options: [
-        { id: 1, text: 'Приподнять простыню и изучить зеркало', skill: 'occult', dc: 14, clue: 'Рама зеркала исписана символами Четвёртой эпохи', ok: 'Под простынёй рама, покрытая мелкими знаками. Вы узнаёте символы запечатывания. Печать треснула.', bad: 'Вы ловите в стекле своё отражение. Оно моргает на долю секунды позже вас.' },
+        { id: 1, text: 'Приподнять простыню и изучить зеркало', skill: 'occult', dc: 14, clue: 'Рама зеркала исписана символами прошлой эпохи', ok: 'Под простынёй рама, покрытая мелкими знаками. Вы узнаёте символы запечатывания. Печать треснула.', bad: 'Вы ловите в стекле своё отражение. Оно моргает на долю секунды позже вас.' },
         { id: 2, text: 'Расспросить клерка о «господине без имени»', skill: 'insight', dc: 12, npc: 'Господин без имени, заложивший зеркало', ok: 'Клерк сбивается и признаётся: гость заплатил золотом и велел не снимать простыню до полнолуния.', bad: 'Клерк твердит одно и то же. Он не врёт, ему просто стёрли память.' },
         { id: 3, text: 'Обыскать прилавок и книгу учёта', skill: 'perception', dc: 11, clue: 'Квитанция с адресом на Нижней улице', ok: 'Между страницами лежит квитанция с адресом на Нижней улице и пятном воска с оттиском совы.', bad: 'Вы листаете книгу слишком быстро и режете палец о край страницы. Кровь капает на пол у зеркала.' }
       ] },
-    { arc: 'Туман над Железным Крестом', loc: 'Ломбард, торговый зал',
+    { arc: 'Туман над Фонарщиками', loc: 'Ломбард, торговый зал',
       narrative: 'Простыня соскальзывает сама. В зеркале нет торгового зала: там узкий коридор с обоями в цветочек и человек в сюртуке, который стучит в стекло изнутри. Это Хэнсон, хозяин ломбарда. Его губы шевелятся, но звук приходит с опозданием, будто из-под воды.\n\nПо поверхности стекла ползёт иней. Что-то в коридоре за спиной Хэнсона медленно поворачивает голову.',
       hint: 'Хэнсон всё ещё стучит в стекло изнутри.',
       options: [
@@ -1795,17 +1835,17 @@ const DemoApi = (() => {
         { id: 2, text: 'Спуститься в подвал и найти источник холода', skill: 'stealth', dc: 13, clue: 'В подвале стоит второе зеркало, обращённое к первому', ok: 'В подвале стоит второе зеркало, повёрнутое к потолку. Вы разворачиваете его к стене, и иней наверху тает.', bad: 'Ступенька скрипит. Наверху стекло трескается, и Хэнсон исчезает в глубине коридора.' },
         { id: 3, text: 'Ударить по зеркалу тростью', skill: 'athletics', dc: 12, combat: true, ok: 'Стекло лопается паутиной трещин. Из них выползает тень с лицом Хэнсона, но без глаз.', bad: 'Трость отскакивает, как от камня. Тень выходит из зеркала сама и смотрит прямо на вас.' }
       ] },
-    { arc: 'Туман над Железным Крестом', loc: 'Ломбард, кабинет хозяина',
-      narrative: 'В кабинете Хэнсона камин давно погас, но пепел ещё тёплый. Среди углей виден край обгоревшего письма с печатью совы. На столе остывает чашка, и рядом лежит визитка Ночных Ястребов, сложенная пополам.\n\nТуман за окном светлеет. Тинген просыпается и не знает, как близко к нему подошла чужая тень.',
+    { arc: 'Туман над Фонарщиками', loc: 'Ломбард, кабинет хозяина',
+      narrative: 'В кабинете Хэнсона камин давно погас, но пепел ещё тёплый. Среди углей виден край обгоревшего письма с печатью совы. На столе остывает чашка, и рядом лежит визитка городской стражи, сложенная пополам.\n\nТуман за окном светлеет. Город просыпается и не знает, как близко к нему подошла чужая тень.',
       hint: 'Пепел в камине ещё хранит тепло.',
       options: [
-        { id: 1, text: 'Восстановить текст сгоревшего письма', skill: 'history', dc: 12, clue: 'Письмо от «Ордена Авроры»: «Зеркало должно уйти в Бэклунд»', ok: 'Вы узнаёте старую орфографию и складываете обрывки: «Зеркало должно уйти в Бэклунд до полнолуния. Аврора».', bad: 'Пепел рассыпается от дыхания. Уцелела лишь печать совы.' },
-        { id: 2, text: 'Отнести находки Ночным Ястребам', skill: 'persuasion', dc: 14, npc: 'Капитан Ночных Ястребов Данн Смит', ok: 'Данн Смит слушает молча, потом протягивает вам руку: «Нам нужны люди с вашим зрением».', bad: 'Дежурный записывает показания и вежливо просит не покидать город.' },
+        { id: 1, text: 'Восстановить текст сгоревшего письма', skill: 'history', dc: 12, clue: 'Письмо от «Ордена Авроры»: «Зеркало должно уйти в столицу»', ok: 'Вы узнаёте старую орфографию и складываете обрывки: «Зеркало должно уйти в столицу до полнолуния. Аврора».', bad: 'Пепел рассыпается от дыхания. Уцелела лишь печать совы.' },
+        { id: 2, text: 'Отнести находки городской страже', skill: 'persuasion', dc: 14, npc: 'Капитан городской стражи Данн Смит', ok: 'Данн Смит слушает молча, потом протягивает вам руку: «Нам нужны люди с вашим зрением».', bad: 'Дежурный записывает показания и вежливо просит не покидать город.' },
         { id: 3, text: 'Найти, куда ведёт печать совы', skill: 'investigation', dc: 13, clue: 'Печать совы принадлежит переплётной мастерской на Нижней улице', ok: 'Такие оттиски ставит переплётная мастерская на Нижней улице. Следующая глава начинается там.', bad: 'Печать слишком распространена. Придётся обойти полгорода.' }
       ] }
   ];
   const ENEMY = { name: 'Отражение Хэнсона', desc: 'Тень из старого зеркала. Двигается рывками и боится прямого света.', seq: 9, ac: 12, hp: 18, max_hp: 18, round: 1 };
-  const HUNT = { name: 'Бродячий упырь', desc: 'Голодная тварь из канализации Тингена. Пахнет мокрой землёй.', seq: 9, ac: 11, hp: 14, max_hp: 14, round: 1 };
+  const HUNT = { name: 'Бродячий упырь', desc: 'Голодная тварь из городской канализации. Пахнет мокрой землёй.', seq: 9, ac: 11, hp: 14, max_hp: 14, round: 1 };
   const INTENT_SK = { act: 'athletics', talk: 'persuasion', inspect: 'investigation', skill: 'occult' };
 
   const D = { c: null, s: null, last: null, pick: null, intro: '' };
@@ -1813,7 +1853,7 @@ const DemoApi = (() => {
   function freshSession(rg, bg) {
     return {
       chapter: 1, current_arc: rg.arc_ru, location: rg.location, idx: 0, opened: false, last_narrative: '',
-      summary: 'Начал путь как Потусторонний Последовательности 9.',
+      summary: `Начал путь как ${T('beyonder_ru')} ${T('sequence_ru')} 9.`,
       clues: [`Капитал: ${bg.gold} золотых фунтов`, bg.gear], npcs: [],
       consequences: [{ target: 'Ломбард «Хэнсон и сыновья»', event: 'Клерк может сбежать из города', threat: 2, trigger: 'если медлить' }],
       turns_left: 12, is_vip: false, fate_tokens: 2,
@@ -1836,12 +1876,12 @@ const DemoApi = (() => {
     if (b.expertise && skills[b.expertise]) skills[b.expertise] = 2;
     const hp = 8 + modOf(stats.con) + (p.bone === 'd10' ? 2 : 0);
     D.c = {
-      name: String(b.name || '').trim().slice(0, 40) || 'Путник Тумана', bio: String(b.bio || '').trim().slice(0, 5000),
+      name: String(b.name || '').trim().slice(0, 40) || T('wanderer_ru'), bio: String(b.bio || '').trim().slice(0, 5000),
       pathway: p.key, branch: b.branch_9 === 'b' ? 'b' : 'a', sequence: 9, stats, skills,
       hp, max_hp: hp, temp_hp: 0, sanity: 100, digestion: 0, ac: 10 + modOf(stats.dex),
       spell_slots: { 1: { total: 2, left: 2 } }, mech_left: p.mech.max_base, artifacts: [],
       inventory: [
-        { id: 'demo_gold', name: `${bg.gold || 25} золотых фунтов`, qty: bg.gold || 25, category: 'currency', description: 'Золотые монеты Королевства Лоэн.' },
+        { id: 'demo_gold', name: `${bg.gold || 25} золотых фунтов`, qty: bg.gold || 25, category: 'currency', description: 'Золотые монеты королевства.' },
         { id: 'demo_gun', name: 'Револьвер .38 калибра', qty: 1, category: 'gear', description: 'Шестизарядный барабанный револьвер.' },
         { id: 'demo_salt', name: 'Мешочек духовной соли', qty: 2, category: 'consumable', description: 'Очищенная ритуальная соль.' },
         { id: 'demo_notes', name: 'Записная книжка и карандаш', qty: 1, category: 'clue', description: 'Блокнот для фиксации наблюдений.' }
@@ -1865,7 +1905,7 @@ const DemoApi = (() => {
       name: c.name, bio: c.bio, pathway: c.pathway, sequence: c.sequence, stats: clone(c.stats),
       hp: c.hp, max_hp: c.max_hp, temp_hp: c.temp_hp, sanity: c.sanity, digestion: c.digestion,
       spell_slots: clone(c.spell_slots), artifacts: clone(c.artifacts), inventory: clone(c.inventory || []),
-      pathway_name: p.name, seq_title: c.sequence === 9 ? p.seq9_title : `Посл. ${c.sequence}`,
+      pathway_name: p.name, seq_title: c.sequence === 9 ? p.seq9_title : `${T('sequence_short_ru')} ${c.sequence}`,
       acting_principle: p.principle, effective_ac: acOf(), prof_bonus: 2,
       pathway_mechanic: { ...p.mech, left: c.mech_left },
       abilities: [
@@ -1895,7 +1935,8 @@ const DemoApi = (() => {
     return {
       pathways: PATHS.map(({ mech, next, ...p }) => p), backgrounds: clone(BGS), regions: clone(REGIONS),
       skills_catalog: Object.entries(SK).map(([key, [name, ab]]) => ({ key, name, ability: STAT_SH[ab], ability_key: ab })),
-      stat_cost: COST, point_buy_budget: 27, tribute_link: ''
+      stat_cost: COST, point_buy_budget: 27, tribute_link: '',
+      world: Object.assign({}, FALLBACK_WORLD), terms: Object.assign({}, FALLBACK_TERMS)
     };
   }
   function mkRoll(skill, dc, text, mode) {
@@ -1948,7 +1989,7 @@ const DemoApi = (() => {
     if (!D.c) throw new ApiError('Сначала создайте героя', 400);
     if (b.reroll) {
       if (!D.last) throw new ApiError('Нечего перебрасывать', 400);
-      if (D.last.snap.s.fate_tokens <= 0) throw new ApiError('Печати Судьбы закончились', 400);
+      if (D.last.snap.s.fate_tokens <= 0) throw new ApiError('Жетоны закончились', 400);
       const { snap, pick, mode } = D.last;
       D.c = clone(snap.c); D.s = clone(snap.s); D.s.fate_tokens -= 1;
       D.last = { snap: clone({ c: D.c, s: D.s }), pick, mode };
@@ -2060,10 +2101,10 @@ const DemoApi = (() => {
     return { state: state() };
   }
   function init() {
-    build({ name: 'Эдгар Лоуренс', pathway: 'fool', background: 'detective', region: 'tingen', branch_9: 'a', stats_pb: { str: 8, dex: 14, con: 13, int: 15, wis: 12, cha: 10 }, skills: ['perception', 'occult', 'insight'], expertise: 'perception', bio: 'Бывший помощник сыщика из Тингена. После смерти наставника начал видеть то, чего не видят другие.' });
+    build({ name: 'Эдгар Лоуренс', pathway: 'fool', background: 'detective', region: 'tingen', branch_9: 'a', stats_pb: { str: 8, dex: 14, con: 13, int: 15, wis: 12, cha: 10 }, skills: ['perception', 'occult', 'insight'], expertise: 'perception', bio: 'Бывший помощник сыщика из Вестбриджа. После смерти наставника начал видеть то, чего не видят другие.' });
     D.c.artifacts = [
       { id: 'a1', name: 'Медный маятник', icon: '◈', skill: 'Внимательность', skill_key: 'perception', bonus: 2, equipped: true, curse: 'После использования вы слышите тиканье, которого нет.', lore: 'Принадлежал гадалке с Нижней улицы. Качается сам, когда рядом звучит ложь.' },
-      { id: 'a2', name: 'Перчатка Ночного Ястреба', icon: '◇', ac_bonus: 1, equipped: false, curse: null, lore: 'Выдана Ястребам Тингена. Кожа остаётся холодной даже у огня.' }
+      { id: 'a2', name: 'Перчатка городского патруля', icon: '◇', ac_bonus: 1, equipped: false, curse: null, lore: 'Выдана городской страже. Кожа остаётся холодной даже у огня.' }
     ];
     D.c.digestion = 12; D.c.sanity = 86;
     D.s.opened = true; D.s.location = SCENES[0].loc; D.s.last_narrative = SCENES[0].narrative; D.intro = '';
@@ -2381,7 +2422,7 @@ const Ritual = (() => {
     v.classList.remove('hidden');
     haptic('notify', roll.success ? 'success' : 'error');
     const acts = el('actions');
-    acts.innerHTML = (opts.canReroll ? `<button class="btn btn-ghost" type="button" data-rit="reroll">Сломать Печать Судьбы · <span class="num">${opts.fate}</span></button>` : '')
+    acts.innerHTML = (opts.canReroll ? `<button class="btn btn-ghost" type="button" data-rit="reroll">Потратить жетон · <span class="num">${opts.fate}</span></button>` : '')
       + `<button class="btn btn-brass" type="button" data-rit="accept">${roll.success ? 'Продолжить' : 'Принять исход'}</button>`;
     const first = acts.querySelector('[data-rit="accept"]');
     if (first) first.focus();
@@ -2437,7 +2478,7 @@ const Wizard = (() => {
     det.classList.toggle('hidden', !p);
     if (!p) return;
     const br = (k, x) => `<button type="button" class="wz-card ${S.branch === k ? 'sel' : ''}" data-wz-branch="${k}"><h4>${esc(x.name)}</h4><p>${esc(x.desc)}</p></button>`;
-    det.innerHTML = `<div class="eyebrow">Последовательность 9 · ${esc(p.seq9_title)}</div>
+    det.innerHTML = `<div class="eyebrow">${T('sequence_ru')} 9 · ${esc(p.seq9_title)}</div>
       <h4 style="margin:6px 0">${esc(p.core_9.name)}</h4><p style="font-size:14.5px">${esc(p.core_9.desc)}</p>
       ${p.principle ? `<p style="font-style:italic;font-size:14.5px;color:var(--paper2);margin-top:8px">${esc(p.principle)}</p>` : ''}
       <div class="eyebrow" style="margin-top:14px">Выберите ветвь способностей</div>
@@ -2528,7 +2569,7 @@ const Wizard = (() => {
         stats_pb: { ...S.stats }, skills: [...S.skills], expertise: S.exp, bio: ($('#wz-bio').value || '').trim()
       });
       closeModal('#wizard'); Journal.clear(); S = fresh(); busy = false;
-      haptic('notify', 'success'); toast('Контракт подписан. Добро пожаловать в Туман.');
+      haptic('notify', 'success'); toast('Контракт подписан. ' + T('welcome_ru'));
       applyState(st.state || st);
       await openScene();
     } catch (e) { toast(e.message); }
@@ -2684,6 +2725,7 @@ async function boot() {
   } catch (e) {
     STATE.meta = null;
   }
+  applyWorldCopy();
   STATE.booted = true;
   inkLoading(false);
   if (STATE.demo) toast('Демонстрационный режим: данные хранятся только на этой странице');

@@ -190,6 +190,9 @@ async def api_meta():
         {"key": k, "name": v[0], "ability": rules.SHORT_ABILITY[v[1]], "ability_key": v[1]}
         for k, v in rules.SKILLS.items()
     ]
+    # Паспорт мира: клиент берёт отсюда названия и термины вместо захардкоженных.
+    wm = getattr(lotm, "WORLD_META", {}) or {}
+    terms = {k: v for k, v in wm.items() if isinstance(v, str) and v.strip()}
     return {
         "pathways": pathways,
         "backgrounds": backgrounds,
@@ -198,6 +201,15 @@ async def api_meta():
         "stat_cost": rules.STAT_COST,
         "point_buy_budget": rules.POINT_BUY_BUDGET,
         "tribute_link": config.TRIBUTE_LINK,
+        "world": {
+            "key": wm.get("key", ""),
+            "title_ru": wm.get("title_ru", ""),
+            "title_en": wm.get("title_en", ""),
+            "tagline_ru": wm.get("tagline_ru", ""),
+            "default_region": wm.get("default_region", ""),
+            "default_location_ru": wm.get("default_location_ru", ""),
+        },
+        "terms": terms,
     }
 
 
@@ -208,7 +220,7 @@ def _daily_case_view(session: dict) -> dict:
     return {
         "done": claimed,
         "turns": int(config.DAILY_CASE_TURNS),
-        "text": "Газета Тингена: на окраине найден труп без тени — за информацию платят медью, за молчание свинцом.",
+        "text": lotm.WORLD_META["daily_case_ru"],
     }
 
 
@@ -443,7 +455,9 @@ async def api_quick_build(req: QuickBuildPayload, request: Request = None):
 
     bgs = getattr(lotm, "BACKGROUNDS", {})
     bg = bgs.get(req.background, {})
+    meta = getattr(lotm, "WORLD_META", {})
     for stat, bonus in bg.get("stat_bonus", {}).items():
+        stats[stat] = min(30, stats.get(stat, 10) + int(bonus))
         stats[stat] = min(30, stats.get(stat, 10) + int(bonus))
 
     budget = rules.skill_pick_budget(path, stats)
@@ -465,8 +479,8 @@ async def api_quick_build(req: QuickBuildPayload, request: Request = None):
     bio_text = req.bio.strip()[:5000]
     await db.create_draft(uid, "web_player")
     char_data = dict(
-        name=req.name.strip()[:40] or "Путник Тумана",
-        bio=bio_text or f"Потусторонний пути {lotm.PATHWAYS[path]['name']}.",
+        name=req.name.strip()[:40] or meta.get("wanderer_ru", "Странник"),
+        bio=bio_text or f"{meta.get('beyonder_ru', 'Потусторонний')} пути {lotm.PATHWAYS[path]['name']}.",
         faction=req.background,
         faction_perk=req.region,
         pathway=path,
@@ -475,7 +489,7 @@ async def api_quick_build(req: QuickBuildPayload, request: Request = None):
         level=1,
         stats=stats,
         conditions=[],
-        race=bg.get("name", "Потусторонний"),
+        race=bg.get("name") or meta.get("beyonder_ru", "Потусторонний"),
         char_class=f"{lotm.PATHWAYS[path]['name']} — {seq_title}",
         pathway_choices=choices,
         feats=[],
@@ -497,16 +511,22 @@ async def api_quick_build(req: QuickBuildPayload, request: Request = None):
     await db.update_character(uid, **char_data)
 
     regs = getattr(lotm, "STARTING_REGIONS", {})
-    reg_info = regs.get(req.region, {"location": "Тинген, улица Железного Креста", "arc_ru": "Туман над Тингеном"})
+    reg_info = regs.get(req.region) or {
+        "location": meta.get("default_location_ru", "Тинген, улица Железного Креста"),
+        "arc_ru": meta.get("default_arc_ru", "Туман над Тингеном"),
+    }
     await db.get_story_session(uid)
     await db.update_story_session(
         uid,
         turns_left=config.WELCOME_TURNS,
         fate_tokens=2,
-        location=reg_info.get("location", "Тинген"),
+        location=reg_info.get("location") or meta.get("default_location_ru", "Тинген"),
         current_arc=reg_info.get("arc_ru", ""),
         summary=(f"Начал путь как {seq_title}. " + (f"Личная анкета игрока: {bio_text[:400]}." if bio_text else "")).strip(),
-        clues=[f"💰 Капитал: {bg.get('gold', 25)} золотых фунтов", f"🎒 {bg.get('gear', 'Револьвер и плащ')}"],
+        clues=[
+            f"💰 Капитал: {bg.get('gold', 25)} {meta.get('currency_ru', 'золотых фунтов')}",
+            f"🎒 {bg.get('gear') or meta.get('default_gear_ru', 'Револьвер и плащ')}",
+        ],
         npcs=[],
         history=[],
         options=[],

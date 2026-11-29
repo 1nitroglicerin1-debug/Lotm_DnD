@@ -34,6 +34,13 @@ def is_captain(user_id: int | None) -> bool:
     return False
 
 
+# --- СМЕННЫЙ СЛОЙ ЛОРА (world pack) -----------------------------------------
+# lotm     — «Повелитель Тайн» (канон, текущий прод)
+# original — авторский викторианско-оккультный мир «Хроники Пепельного Занавеса»
+# Пакет подхватывается lotm_data.py (прозрачный прокси), поэтому остальной код
+# (rules.py, combat_engine.py, хендлеры, БД) менять не нужно.
+WORLD_PACK: str = os.getenv("WORLD_PACK", "lotm").strip().lower()
+
 DB_PATH = os.getenv("DB_PATH", "data/bot.db").strip()
 FSM_DB_PATH = os.getenv("FSM_DB_PATH", "").strip()
 
