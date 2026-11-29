@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>Архив дел · Нейросетевая RPG</title>
+<title>Dicefolio</title>
 <meta name="description" id="page-desc" content="Нейросетевая текстовая RPG: расследования, проверки навыков и пошаговые схватки.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%282%202%29%20scale%280.875%29%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M16.00%208.70L16.00%205.74M16.00%208.70L22.71%209.62M16.00%208.70L20.15%2015.88M16.00%208.70L9.29%209.62M16.00%208.70L11.85%2015.88M16.00%205.74L22.71%209.62M16.00%205.74L9.29%209.62M22.71%209.62L22.71%2017.36M22.71%209.62L20.15%2015.88M22.71%2017.36L20.15%2015.88M22.71%2017.36L16.00%2021.24M20.15%2015.88L11.85%2015.88M20.15%2015.88L16.00%2021.24M9.29%209.62L11.85%2015.88M9.29%209.62L9.29%2017.36M11.85%2015.88L16.00%2021.24M11.85%2015.88L9.29%2017.36M16.00%2021.24L9.29%2017.36M4.97%2013.12L1.60%2021.18M27.03%2013.12L30.40%2021.18M1.60%2021.18L16.00%2026.26M30.40%2021.18L16.00%2026.26M6.64%2013.58L4.30%2020.45M25.36%2013.58L27.70%2020.45M4.30%2020.45L16.00%2026.26M27.70%2020.45L16.00%2026.26M4.97%2013.12L6.64%2013.58M27.03%2013.12L25.36%2013.58M16.00%2021.24L16.00%2026.26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%282%202%29%20scale%280.875%29%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22%3E%3Cpath%20d%3D%22M16.00%208.70L16.00%205.74M16.00%208.70L22.71%209.62M16.00%208.70L20.15%2015.88M16.00%208.70L9.29%209.62M16.00%208.70L11.85%2015.88M16.00%205.74L22.71%209.62M16.00%205.74L9.29%209.62M22.71%209.62L22.71%2017.36M22.71%209.62L20.15%2015.88M22.71%2017.36L20.15%2015.88M22.71%2017.36L16.00%2021.24M20.15%2015.88L11.85%2015.88M20.15%2015.88L16.00%2021.24M9.29%209.62L11.85%2015.88M9.29%209.62L9.29%2017.36M11.85%2015.88L16.00%2021.24M11.85%2015.88L9.29%2017.36M16.00%2021.24L9.29%2017.36M4.97%2013.12L1.60%2021.18M27.03%2013.12L30.40%2021.18M1.60%2021.18L16.00%2026.26M30.40%2021.18L16.00%2026.26M6.64%2013.58L4.30%2020.45M25.36%2013.58L27.70%2020.45M4.30%2020.45L16.00%2026.26M27.70%2020.45L16.00%2026.26M4.97%2013.12L6.64%2013.58M27.03%2013.12L25.36%2013.58M16.00%2021.24L16.00%2026.26%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#0a0b0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Spectral:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -1313,23 +1316,250 @@ header.top { position: fixed; z-index: 50; }
 #reader:focus-visible { outline-offset: -2px; }
 .opt:focus-visible, .tab:focus-visible, .cact:focus-visible { outline-offset: 1px; }
 
-@media (prefers-reduced-motion: reduce) {
-  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+/* Экран приватной демо-ссылки: истёк срок или исчерпан лимит ходов */
+.demo-block {
+  position: fixed; inset: 0; z-index: 200;
+  background: #0a0b0f;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 22px;
+}
+.demo-block-inner {
+  max-width: 480px; width: 100%;
+  background: #12141a;
+  border: 1px solid rgba(200,164,93,0.28);
+  border-radius: 8px;
+  padding: 38px 34px;
+}
+.demo-kicker {
+  margin: 0 0 12px;
+  font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: #e8cd8e;
+}
+.demo-block-inner h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px; line-height: 1.25; font-weight: 600;
+  color: #f7f2e7; margin: 0 0 16px;
+}
+.demo-block-inner p { color: #eae4d7; font-size: 15.5px; line-height: 1.62; margin: 0 0 14px; }
+.demo-block-inner .demo-note { font-size: 14.5px; color: #a9b2c0; margin: 0 0 26px; }
+.demo-block-inner .demo-cta {
+  display: block; text-align: center; padding: 12px 20px; font-size: 14.5px; font-weight: 600;
+  color: #14161a; background: #d9b552; border-radius: 6px; text-decoration: none;
+}
+.demo-block-inner .demo-cta:hover { background: #e6c76c; }
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .demo-block { padding: 32px 22px calc(32px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 560px) {
+  .demo-block-inner { padding: 28px 22px; }
+  .demo-block-inner h2 { font-size: 21px; }
+}
+
+/* ==========================================================================
+   DICEFOLIO · бренд в шапке, переключатель RU|EN, десктопная сетка
+   Без градиентов, свечений и hover-анимаций: только сетка, размеры и контраст.
+   ========================================================================== */
+.brand { display: flex; align-items: center; gap: 9px; flex: none; min-width: 0; }
+.brand-mark { flex: none; width: 20px; height: 20px; display: block; }
+.brand-name {
+  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 600;
+  letter-spacing: 0.17em; text-transform: uppercase; color: var(--brass2); white-space: nowrap;
+}
+.brand-sep { flex: none; color: rgba(200,164,93,0.38); font-size: 13px; line-height: 1; }
+.brand-world {
+  font-size: 12.5px; letter-spacing: 0.03em; color: #cbc2ad;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px;
+}
+
+.lang-switch {
+  display: inline-flex; align-items: center; flex: none;
+  border: 1px solid rgba(200,164,93,0.24); border-radius: 4px; overflow: hidden;
+}
+.lang-switch button {
+  min-height: 26px; padding: 0 9px; font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.07em; color: #b3a992; background: transparent;
+}
+.lang-switch button.on { color: #14100a; background: var(--brass); }
+.lang-switch i { width: 1px; height: 14px; background: rgba(200,164,93,0.24); }
+
+/* Поле ввода и кнопка хода — в одну строку */
+#composer footer.composer-send {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 10px;
+}
+#composer footer.composer-send #free-text { flex: 1 1 auto; width: auto; min-width: 0; }
+#composer footer.composer-send .btn {
+  flex: none; min-width: 0; width: auto; white-space: nowrap; align-self: flex-end;
+}
+
+/* Строка навыка — строго одна линия, бонус не переносится */
+.skill-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.skill-row > span:first-child { flex: 1 1 auto; min-width: 0; }
+.skill-row .sk-ab {
+  flex: none; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+  letter-spacing: 0.07em; color: #a99f88;
+}
+.skill-row .num { flex: none; white-space: nowrap; }
+
+/* Карточка истории и док решений — одна правая граница */
+.entry-scene > p { max-width: 72ch; }
+
+@media (min-width: 900px) {
+  :root { --top-h: 60px; }
+  .main { padding: 12px 20px; gap: 18px; }
+  .feed-col > .scene-head { padding-bottom: 8px; margin-bottom: 2px; }
+  .scene-arc { font-size: 24px; }
+  .feed-col > .feed-actions { margin-top: 8px; padding-top: 8px; }
+  #options { gap: 5px; max-height: 46vh; overflow-y: auto; }
+  .opt { padding: 6px 11px; gap: 10px; }
+  .opt-text { font-size: 0.9rem; line-height: 1.28; margin-bottom: 0; }
+  #composer { padding: 8px 10px; margin-top: 4px; }
+  #composer h3 { display: none; }
+  #composer .intent-tabs { margin-bottom: 5px; }
+  #composer .intent-tabs button { min-height: 26px; font-size: 12px; }
+  #composer footer.composer-send { margin-top: 6px; }
+  #free-text { height: 40px; min-height: 40px; max-height: 96px; }
+}
+
+/* --- Читаемость: мелкие подписи крупнее и контрастнее --- */
+.reg small { font-size: 12.5px; color: #b3a992; }
+.reg-val { font-size: 15px; }
+.tab { font-size: 13px; color: #c6bda4; }
+.eyebrow { font-size: 12.5px; color: #d2b06a; }
+.block .eyebrow { font-size: 12px; }
+.opt-tags { font-size: 13.5px; color: #bdb39a; }
+.chance small { font-size: 12px; color: #b3a992; }
+.skill-row { font-size: 14.5px; }
+.skill-row .num { font-size: 14px; color: #c5bba3; }
+.skill-row .sk-comp { font-size: 9.5px; }
+.intent-tabs button { font-size: 14px; color: #c1b8a2; }
+.dossier .tab-badge { font-size: 10.5px; }
+.muted { color: #b3aa96; }
+
+@media (max-width: 899px) {
+  .brand-name, .brand-sep, .brand-world { display: none; }
+  .lang-switch button { min-height: 24px; padding: 0 7px; font-size: 11px; }
+  .reg small { font-size: 10.5px; color: #b3a992; }
+  .tab { font-size: 12px; color: #c6bda4; }
+  .block .eyebrow { font-size: 11.5px; }
+  .opt-tags { font-size: 12px; }
+  .skill-row { font-size: 14px; }
+  .skill-row .num { font-size: 13.5px; }
+  #composer footer.composer-send { flex-wrap: nowrap; }
+  #composer footer.composer-send .btn { padding: 0 12px; font-size: 13px; }
+}
+
+
+/* ==========================================================================
+   DICEFOLIO · ДЕСКТОПНАЯ ВЁРСТКА И ЧИТАЕМОСТЬ
+   ========================================================================== */
+
+/* 1. Единая правая граница истории и дока решений.
+      Карточка сцены тянется на всю ширину колонки, а строка текста внутри
+      ограничена 72ch — так правый край #feed совпадает с .feed-actions. */
+.entry-scene,
+#feed > .entry,
+#feed > .entry-roll,
+#feed > .entry-combat,
+#feed > .entry-action { width: 100%; max-width: none; }
+.entry-scene > p { max-width: 72ch; }
+
+@media (min-width: 900px) {
+  .feed-col > .feed-actions,
+  .reader-wrap,
+  #reader,
+  #feed { width: 100%; }
+
+  /* 2. Кнопка хода в одну строку справа от поля ввода. */
+  #composer footer {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-top: 8px; flex-wrap: nowrap;
+  }
+  #composer footer .btn { min-width: 0; flex: none; white-space: nowrap; }
+  #composer .composer-hint { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+
+  /* 3. Поджимаем вертикальные отступы дока: #reader получает максимум высоты. */
+  .feed-actions { gap: 6px; padding-top: 8px; }
+  #composer { padding: 9px 11px; margin-top: 4px; }
+  #composer h3 { display: none; }
+  #composer .intent-tabs { margin-bottom: 6px; }
+  #free-text { min-height: 40px; height: 40px; padding: 8px 11px; }
+  .feed-col > .feed-actions { margin-top: 8px; }
+  #options { gap: 5px; }
+  .opt { padding: 7px 11px; }
+}
+
+/* 4. Навыки: каждая строка строго в одну линию, бонус не переносится. */
+.skill-row {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: nowrap;
+}
+.skill-row > span:first-child {
+  display: flex; align-items: center; gap: 7px;
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.skill-row .sk-ab {
+  flex: none; margin-left: auto; font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: #9b917e;
+}
+.skill-row .num { flex: none; white-space: nowrap; }
+
+/* 5. Мелкие подписи крупнее и контрастнее (Сл / Бонус, заголовки секций, вкладки). */
+.opt-tags { font-size: 13px; color: #cec4ab; }
+.opt-tags > span { letter-spacing: 0.01em; }
+.chance small { font-size: 12px; color: #c2b89f; letter-spacing: 0.06em; }
+.entry-roll .roll-meta { font-size: 13px; color: #cbc2ad; }
+.entry-roll .roll-skill { font-size: 13.5px; }
+.eyebrow, .block .eyebrow { font-size: 12px; letter-spacing: 0.12em; color: #dcbf7d; }
+.tab { font-size: 12.5px; color: #cec5ae; }
+.tab:not(.active) { color: #bdb39d; }
+.intent-tabs button { font-size: 13.5px; color: #c0b69f; }
+.reg small { font-size: 12px; color: #b6ad9b; }
+.sk-comp { font-size: 9.5px; }
+.inv-badge-cat { font-size: 11px; }
+.composer-hint { font-size: 12px; color: #a89f8c; }
+.scene-location { color: #cbc2ae; }
+
+/* 6. Бренд: на узких экранах текст скрыт, знак остаётся по свободному месту. */
+@media (max-width: 899px) {
+  .brand-name, .brand-sep, .brand-world { display: none; }
+  .brand-mark.is-hidden { display: none; }
 }
 </style>
 </head>
 <body>
 
+<div class="demo-block hidden" id="demo-block" hidden>
+  <div class="demo-block-inner">
+    <p class="demo-kicker">Private demo</p>
+    <h2>This link is no longer active</h2>
+    <p id="demo-block-text">This private demo link is invalid or has expired. Ask for a new link, or write to the address in your invitation.</p>
+    <p class="demo-note">The demo account is isolated and separate from the live campaign data.</p>
+    <a class="demo-cta" href="/">Back to the main page</a>
+  </div>
+</div>
+
 <header class="top">
-<div class="regs">
-<div class="reg reg-vital"><small>ХП</small><div class="reg-val" id="r-hp">—</div><div class="reg-bar"><i id="b-hp"></i></div></div>
-<div class="reg reg-vital"><small>Рассудок</small><div class="reg-val" id="r-san">—</div><div class="reg-bar"><i id="b-san"></i></div></div>
-<div class="reg reg-vital"><small>Усвоение</small><div class="reg-val" id="r-dig">—</div><div class="reg-bar"><i id="b-dig"></i></div></div>
-<div class="reg"><small>Ходы</small><div class="reg-val num" id="r-turns">—</div></div>
-<div class="reg"><small id="lbl-fate">Жетоны</small><div class="reg-val num" id="r-fate">—</div></div>
+<div class="brand" id="brand">
+<svg class="brand-mark" id="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="20" height="20" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M16.00 8.70L16.00 5.74M16.00 8.70L22.71 9.62M16.00 8.70L20.15 15.88M16.00 8.70L9.29 9.62M16.00 8.70L11.85 15.88M16.00 5.74L22.71 9.62M16.00 5.74L9.29 9.62M22.71 9.62L22.71 17.36M22.71 9.62L20.15 15.88M22.71 17.36L20.15 15.88M22.71 17.36L16.00 21.24M20.15 15.88L11.85 15.88M20.15 15.88L16.00 21.24M9.29 9.62L11.85 15.88M9.29 9.62L9.29 17.36M11.85 15.88L16.00 21.24M11.85 15.88L9.29 17.36M16.00 21.24L9.29 17.36M4.97 13.12L1.60 21.18M27.03 13.12L30.40 21.18M1.60 21.18L16.00 26.26M30.40 21.18L16.00 26.26M6.64 13.58L4.30 20.45M25.36 13.58L27.70 20.45M4.30 20.45L16.00 26.26M27.70 20.45L16.00 26.26M4.97 13.12L6.64 13.58M27.03 13.12L25.36 13.58M16.00 21.24L16.00 26.26"/></svg>
+<span class="brand-name" id="brand-name">DICEFOLIO</span>
+<span class="brand-sep" aria-hidden="true">|</span>
+<span class="brand-world" id="brand-world"></span>
+</div>
+<div class="regs" id="regs">
+<div class="reg reg-vital"><small data-i18n="hp">ХП</small><div class="reg-val" id="r-hp">—</div><div class="reg-bar"><i id="b-hp"></i></div></div>
+<div class="reg reg-vital"><small data-i18n="sanity">Рассудок</small><div class="reg-val" id="r-san">—</div><div class="reg-bar"><i id="b-san"></i></div></div>
+<div class="reg reg-vital"><small data-i18n="digestion">Усвоение</small><div class="reg-val" id="r-dig">—</div><div class="reg-bar"><i id="b-dig"></i></div></div>
+<div class="reg"><small data-i18n="turns">Ходы</small><div class="reg-val num" id="r-turns">—</div></div>
+<div class="reg"><small id="lbl-fate" data-i18n="fate">Жетоны</small><div class="reg-val num" id="r-fate">—</div></div>
 </div>
 <div class="top-actions">
-<button class="btn btn-ghost btn-sm" id="shop-btn" type="button">Лавка</button>
+<div class="lang-switch" id="lang-switch" role="group" aria-label="Interface language">
+<button type="button" data-lang="ru" class="on">RU</button><i aria-hidden="true"></i><button type="button" data-lang="en">EN</button>
+</div>
+<button class="btn btn-ghost btn-sm" id="shop-btn" type="button" data-i18n="shop">Лавка</button>
 <button class="btn btn-ghost btn-sm hidden" id="dev-btn" type="button" aria-label="Панель разработчика">⚙</button>
 </div>
 </header>
@@ -1352,41 +1582,43 @@ header.top { position: fixed; z-index: 50; }
 <div id="options"></div>
 
 <div id="composer">
-<h3>Свободный ход</h3>
+<h3 data-i18n="free_action">Свободный ход</h3>
 <div class="intent-tabs">
-<button class="active" data-intent="act">Действие</button>
-<button data-intent="talk">Реплика</button>
-<button data-intent="inspect">Осмотр</button>
-<button data-intent="skill">Магия</button>
+<button class="active" data-intent="act" data-i18n="intent_act">Действие</button>
+<button data-intent="talk" data-i18n="intent_talk">Реплика</button>
+<button data-intent="inspect" data-i18n="intent_inspect">Осмотр</button>
+<button data-intent="skill" data-i18n="intent_skill">Магия</button>
 </div>
-<textarea id="free-text" rows="1" placeholder="Опишите, что делает ваш герой…"></textarea>
-<footer><button class="btn btn-brass btn-sm" type="submit">Совершить ход</button></footer>
+<footer class="composer-send">
+<textarea id="free-text" rows="1" data-i18n-ph="free_ph" placeholder="Опишите, что делает ваш герой…"></textarea>
+<button class="btn btn-brass btn-sm" type="submit" data-i18n="submit_turn">Совершить ход</button>
+</footer>
 </div>
 
 <div id="combat" class="hidden">
-<h3>Схватка · <span id="e-round">1</span> раунд</h3>
+<h3><span data-i18n="clash">Схватка</span> · <span id="e-round">1</span> <span data-i18n="round">раунд</span></h3>
 <div class="enemy-card">
 <div>
 <h4 id="e-name">—</h4>
 <p id="e-desc" class="muted" style="font-size:14px;margin:0"></p>
 </div>
 <div class="enemy-stats">
-<div><small>Посл.</small><span class="num" id="e-seq">—</span></div>
-<div><small>КЗ</small><span class="num" id="e-ac">—</span></div>
-<div><small>ХП</small><span class="num" id="e-hp">—</span></div>
+<div><small data-i18n="seq">Посл.</small><span class="num" id="e-seq">—</span></div>
+<div><small data-i18n="ac">КЗ</small><span class="num" id="e-ac">—</span></div>
+<div><small data-i18n="hp">ХП</small><span class="num" id="e-hp">—</span></div>
 <div class="enemy-hp-bar"><i id="e-bar"></i></div>
 </div>
 </div>
 <div class="cact-grid">
-<button class="cact" data-combat="cantrip">Заговор<small>урон</small></button>
-<button class="cact" data-combat="mech" id="c-mech-btn">Механика<small id="c-mech">ресурс</small></button>
-<button class="cact" data-combat="myth">Способность<small>ячейка</small></button>
-<button class="cact" data-combat="stunt">Трюк<small>свободный</small></button>
-<button class="cact" data-combat="flee">Отступить<small>бегство</small></button>
+<button class="cact" data-combat="cantrip"><span data-i18n="cantrip">Заговор</span><small data-i18n="dmg">урон</small></button>
+<button class="cact" data-combat="mech" id="c-mech-btn"><span data-i18n="mechanic">Механика</span><small id="c-mech">ресурс</small></button>
+<button class="cact" data-combat="myth"><span data-i18n="ability">Способность</span><small data-i18n="slot">ячейка</small></button>
+<button class="cact" data-combat="stunt"><span data-i18n="stunt">Трюк</span><small data-i18n="freeone">свободный</small></button>
+<button class="cact" data-combat="flee"><span data-i18n="flee">Отступить</span><small data-i18n="flee_sub">бегство</small></button>
 </div>
 <div class="stunt-row hidden" id="stunt-row">
-<input id="stunt-text" maxlength="240" placeholder="Опрокинуть газовый фонарь на тварь…">
-<button class="btn btn-brass btn-sm" id="stunt-go" type="button">Выполнить</button>
+<input id="stunt-text" maxlength="240" data-i18n-ph="stunt_ph" placeholder="Опрокинуть газовый фонарь на тварь…">
+<button class="btn btn-brass btn-sm" id="stunt-go" type="button" data-i18n="do_it">Выполнить</button>
 </div>
 <div class="skillcast-row" id="skillcast"></div>
 </div>
@@ -1396,11 +1628,11 @@ header.top { position: fixed; z-index: 50; }
 <aside class="dossier" id="dossier">
 <div class="sheet-grip"></div>
 <div class="tabs">
-<button class="tab active" data-tab="hero">Герой</button>
-<button class="tab" data-tab="inventory">Инвентарь<span class="tab-badge" id="inv-badge" style="display:none">0</span></button>
-<button class="tab" data-tab="mystic">Мистика</button>
-<button class="tab" data-tab="relics">Реликвии</button>
-<button class="tab" data-tab="case">Дело</button>
+<button class="tab active" data-tab="hero" data-i18n="tab_hero">Герой</button>
+<button class="tab" data-tab="inventory" data-i18n="tab_inv">Инвентарь<span class="tab-badge" id="inv-badge" style="display:none">0</span></button>
+<button class="tab" data-tab="mystic" data-i18n="tab_mystic">Мистика</button>
+<button class="tab" data-tab="relics" data-i18n="tab_relics">Реликвии</button>
+<button class="tab" data-tab="case" data-i18n="tab_case">Дело</button>
 </div>
 <div id="panel"></div>
 </aside>
@@ -1441,26 +1673,26 @@ header.top { position: fixed; z-index: 50; }
 
 <div class="modal" id="shop">
 <div class="modal-body">
-<div class="modal-head"><h2>Лавка Ходов и Артефактов</h2><button aria-label="Закрыть">×</button></div>
+<div class="modal-head"><h2 data-i18n="shop_title">Лавка Ходов и Артефактов</h2><button aria-label="Закрыть" data-i18n-aria="close">×</button></div>
 <div class="pack">
 <h3>40 Ходов</h3>
 <p>Сорок дополнительных ходов сюжета для текущего и следующих дел.</p>
-<footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="turns_40">Оплатить</button></footer>
+<footer><span class="price-note" data-i18n="price_note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="turns_40">Оплатить</button></footer>
 </div>
 <div class="pack">
 <h3>Набор жетонов</h3>
 <p>Жетоны позволяют перебросить проваленную проверку.</p>
-<footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="fate_pack">Оплатить</button></footer>
+<footer><span class="price-note" data-i18n="price_note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="fate_pack">Оплатить</button></footer>
 </div>
 <div class="pack">
 <h3>Шкатулка Артефактов</h3>
 <p>Случайная реликвия со своим бонусом и проклятием.</p>
-<footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="artifact_box">Оплатить</button></footer>
+<footer><span class="price-note" data-i18n="price_note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="artifact_box">Оплатить</button></footer>
 </div>
 <div class="pack">
 <h3>VIP на 30 дней</h3>
 <p>Тридцать дней игры без ограничения ходов. Условия указаны в счёте.</p>
-<footer><span class="price-note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="vip_30">Оплатить</button></footer>
+<footer><span class="price-note" data-i18n="price_note">Цена в счёте Telegram</span><button class="btn btn-brass btn-sm" data-pack="vip_30">Оплатить</button></footer>
 </div>
 <a id="tribute" class="muted hidden" target="_blank" rel="noopener" style="display:block;margin-top:16px;font-size:13px">Поддержать автора напрямую</a>
 </div>
@@ -1468,52 +1700,52 @@ header.top { position: fixed; z-index: 50; }
 
 <div class="modal" id="wizard">
 <div class="modal-body wz-body">
-<div class="modal-head"><h2>Ритуал Посвящения</h2><button aria-label="Закрыть">×</button></div>
+<div class="modal-head"><h2 data-i18n="wz_title">Ритуал Посвящения</h2><button aria-label="Закрыть" data-i18n-aria="close">×</button></div>
 <div class="wz-progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wz-layout"><div class="wz-main">
 <div class="wz-step active" data-step="1">
-<h3>Выберите Путь</h3>
-<input type="search" id="wz-search" placeholder="Поиск по названию пути…" aria-label="Поиск пути" style="width:100%;min-height:40px;padding:0 12px;margin-bottom:12px;background:#0b0c10;color:#e6dec8;border:1px solid var(--line);border-radius:var(--r)">
+<h3 data-i18n="wz_s1">Выберите Путь</h3>
+<input type="search" id="wz-search" placeholder="Поиск по названию пути…" aria-label="Поиск пути" data-i18n-ph="wz_search" style="width:100%;min-height:40px;padding:0 12px;margin-bottom:12px;background:#0b0c10;color:#e6dec8;border:1px solid var(--line);border-radius:var(--r)">
 <div class="wz-grid" id="wz-paths"></div>
 <div id="wz-path-detail" class="wz-detail hidden"></div>
 </div>
 <div class="wz-step" data-step="2">
-<h3>Выберите Предысторию</h3>
+<h3 data-i18n="wz_s2">Выберите Предысторию</h3>
 <div class="wz-grid" id="wz-bgs"></div>
 <div id="wz-bg-detail" class="wz-detail hidden"></div>
 </div>
 <div class="wz-step" data-step="3">
-<h3>Выберите Регион старта</h3>
+<h3 data-i18n="wz_s3">Выберите Регион старта</h3>
 <div class="wz-grid" id="wz-regions"></div>
 <div id="wz-region-detail" class="wz-detail hidden"></div>
 </div>
 <div class="wz-step" data-step="4">
-<h3>Распределите характеристики (Point-Buy: 27 очков)</h3>
+<h3 data-i18n="wz_s4">Распределите характеристики (Point-Buy: 27 очков)</h3>
 <div id="wz-stats"></div>
-<div class="cost-sum">Потрачено: <b><span id="wz-cost-val">0</span> / 27</b></div>
-<button class="btn btn-ghost btn-sm" id="wz-preset" style="margin-top:12px">Рекомендуемый расклад</button>
+<div class="cost-sum" data-i18n="wz_spent">Потрачено: <b><span id="wz-cost-val">0</span> / 27</b></div>
+<button class="btn btn-ghost btn-sm" id="wz-preset" style="margin-top:12px" data-i18n="wz_preset">Рекомендуемый расклад</button>
 </div>
 <div class="wz-step" data-step="5">
-<h3>Выберите навыки</h3>
-<p class="muted" style="font-size:14px;margin-bottom:12px">Отметьте один навык звёздой — он получит Компетенцию (×2 к мастерству).</p>
+<h3 data-i18n="wz_s5">Выберите навыки</h3>
+<p class="muted" style="font-size:14px;margin-bottom:12px" data-i18n="wz_s5_hint">Отметьте один навык звёздой — он получит Компетенцию (×2 к мастерству).</p>
 <div id="wz-skills"></div>
 </div>
 <div class="wz-step" data-step="6">
-<h3>Имя и квента</h3>
-<label style="display:block;margin-bottom:10px;font-size:15px">Имя героя</label>
-<input id="wz-name" maxlength="40" placeholder="Например, Эдгар Лоуренс" style="width:100%;min-height:44px;padding:0 14px;margin-bottom:16px;background:var(--ink);border:1px solid var(--line);border-radius:var(--r)">
-<label style="display:block;margin-bottom:10px;font-size:15px">Квента (биография)</label>
-<textarea id="wz-bio" class="bio" maxlength="5000" style="min-height:160px" placeholder="Кто вы? Откуда пришли? Что вас привело на этот Путь?"></textarea>
+<h3 data-i18n="wz_s6">Имя и квента</h3>
+<label style="display:block;margin-bottom:10px;font-size:15px" data-i18n="wz_name">Имя героя</label>
+<input id="wz-name" maxlength="40" placeholder="Например, Эдгар Лоуренс" data-i18n-ph="wz_name_ph" style="width:100%;min-height:44px;padding:0 14px;margin-bottom:16px;background:var(--ink);border:1px solid var(--line);border-radius:var(--r)">
+<label style="display:block;margin-bottom:10px;font-size:15px" data-i18n="wz_bio">Квента (биография)</label>
+<textarea id="wz-bio" class="bio" maxlength="5000" style="min-height:160px" placeholder="Кто вы? Откуда пришли? Что вас привело на этот Путь?" data-i18n-ph="wz_bio_ph"></textarea>
 <div style="text-align:right;font-size:12.5px;color:var(--paper3);margin-top:4px"><span class="num" id="wz-bio-count">0 / 5000</span></div>
-<details style="margin-top:10px"><summary style="font-size:13px;color:var(--paper2);cursor:pointer">Подсказки</summary>
+<details style="margin-top:10px"><summary style="font-size:13px;color:var(--paper2);cursor:pointer" data-i18n="wz_hints">Подсказки</summary>
 <ul class="list" style="margin-top:8px;font-size:13.5px">
-<li>Какое событие изменило вашу жизнь?</li>
-<li>Кого вы потеряли или ищете?</li>
-<li>Какая тайна не даёт покоя?</li>
+<li data-i18n="wz_h1">Какое событие изменило вашу жизнь?</li>
+<li data-i18n="wz_h2">Кого вы потеряли или ищете?</li>
+<li data-i18n="wz_h3">Какая тайна не даёт покоя?</li>
 </ul>
 </details>
 <div class="contract" style="margin-top:20px">
-<h3>Контракт готов</h3>
+<h3 data-i18n="wz_contract">Контракт готов</h3>
 <p id="wz-summary">—</p>
 </div>
 </div>
@@ -1521,8 +1753,8 @@ header.top { position: fixed; z-index: 50; }
 <aside class="wz-side" id="wz-side"></aside>
 </div>
 <div class="wz-footer">
-<button class="btn btn-ghost" id="wz-back">Назад</button>
-<button class="btn btn-brass" id="wz-next">Далее</button>
+<button class="btn btn-ghost" id="wz-back" data-i18n="wz_back">Назад</button>
+<button class="btn btn-brass" id="wz-next" data-i18n="wz_next">Далее</button>
 </div>
 </div>
 </div>
@@ -1537,7 +1769,7 @@ header.top { position: fixed; z-index: 50; }
 </div>
 <div class="ritual-stage">
 <canvas id="d20-canvas" width="280" height="280"></canvas>
-<div class="ritual-hint" id="rit-hint">Нажмите на кость, чтобы совершить бросок</div>
+<div class="ritual-hint" id="rit-hint" data-i18n="rit_hint">Нажмите на кость, чтобы совершить бросок</div>
 <div class="ritual-nat hidden" id="rit-nat">20</div>
 </div>
 <div class="ritual-parts" id="rit-parts"></div>
@@ -1567,7 +1799,7 @@ header.top { position: fixed; z-index: 50; }
 </div>
 
 <div class="toast" id="toast"></div>
-<div id="ink-loading" class="hidden">Архив думает…</div>
+<div id="ink-loading" class="hidden" data-i18n="loading_think">Архив думает…</div>
 
 <script>
 'use strict';
@@ -1706,6 +1938,20 @@ function haptic(kind = 'impact', style = 'medium') {
   } catch (e) { }
 }
 
+/* ================= ПРИВАТНАЯ ДЕМО-ССЫЛКА (?demo_token=...) ================= */
+/* Партнёр открывает ссылку в обычном браузере: токен живёт в sessionStorage и уходит
+   заголовком X-Demo-Token. Сервер сам выдаёт изолированный demo_user_id, поэтому
+   клиент не подставляет чужой uid и НЕ переключается в локальный DemoApi. */
+const DEMO_TOKEN = (() => {
+  let t = '';
+  try { t = new URLSearchParams(location.search).get('demo_token') || ''; } catch (e) { }
+  if (t) {
+    try { sessionStorage.setItem('lotm_demo_token', t); } catch (e) { }
+    return t;
+  }
+  try { return sessionStorage.getItem('lotm_demo_token') || ''; } catch (e) { return ''; }
+})();
+
 /* ================= USER_ID ================= */
 function resolveUserId() {
   try { const u = TG && TG.initDataUnsafe && TG.initDataUnsafe.user; if (u && u.id) return Number(u.id); } catch (e) { }
@@ -1719,7 +1965,7 @@ function resolveUserId() {
 const USER_ID = resolveUserId();
 
 /* ================= Глобальный STATE ================= */
-const STATE = { meta: null, data: null, tab: 'hero', intent: 'act', busy: false, journalOpen: false, booted: false, serverConnected: false, demo: location.protocol === 'file:' };
+const STATE = { meta: null, data: null, tab: 'hero', intent: 'act', busy: false, journalOpen: false, booted: false, serverConnected: false, demo: location.protocol === 'file:' && !DEMO_TOKEN, authError: false };
 
 
 /* ================= Паспорт мира ================= */
@@ -1741,21 +1987,639 @@ const FALLBACK_TERMS = {
   artifact_ru: 'Реликвия', fate_token_ru: 'Жетоны', digestion_ru: 'усвоение'
 };
 const W = () => Object.assign({}, FALLBACK_WORLD, (STATE.meta && STATE.meta.world) || {});
+
+/* ==========================================================================
+   ЛОКАЛИЗАЦИЯ (RU | EN)
+   Язык берётся из ?lang=en (демо-ссылки партнёров) и запоминается в localStorage.
+   Всё, что приходит с сервера, приходит по-русски, поэтому словарь ниже —
+   это карта «русская строка -> английская», плюс статические ключи UI.
+   ========================================================================== */
+const LANG_KEY = 'dicefolio_lang';
+const I18N = (() => {
+  let v = '';
+  try { v = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) { }
+  if (v === 'en' || v === 'ru') { try { localStorage.setItem(LANG_KEY, v); } catch (e) { } return { lang: v }; }
+  try { v = (localStorage.getItem(LANG_KEY) || '').toLowerCase(); } catch (e) { }
+  return { lang: v === 'en' ? 'en' : 'ru' };
+})();
+const isEN = () => I18N.lang === 'en';
+const t = (ru, en) => (isEN() ? en : ru);
+
+/* Пары «Русский текст — English text» для статической разметки и подписей. */
+const DICT = {
+  /* --- шапка --- */
+  turns: ['Ходы', 'Turns'],
+  fate: ['Печати Судьбы', 'Fate Seals'],
+  shop: ['Лавка', 'Shop'],
+  shop_aria: ['Панель разработчика', 'Developer panel'],
+  /* --- вкладки досье --- */
+  tab_hero: ['Герой', 'Hero'],
+  tab_inv: ['Инвентарь', 'Inventory'],
+  tab_mystic: ['Мистика', 'Mysticism'],
+  tab_relics: ['Реликвии', 'Relics'],
+  tab_case: ['Дело', 'Case'],
+  /* --- регистры --- */
+  hp: ['ХП', 'HP'],
+  sanity: ['Рассудок', 'Sanity'],
+  digestion: ['Усвоение', 'Digestion'],
+  ac: ['КЗ', 'AC'],
+  /* --- док решений --- */
+  composer_title: ['Свободный ход', 'Free Action'],
+  intent_act: ['Действие', 'Action'],
+  intent_talk: ['Реплика', 'Dialogue'],
+  intent_inspect: ['Осмотр', 'Inspect'],
+  intent_skill: ['Магия', 'Occult'],
+  free_ph: ['Опишите, что делает ваш герой…', 'Describe what your hero does…'],
+  submit: ['Совершить ход', 'Take Action'],
+  submit_busy: ['Мастер пишет…', 'The Master is writing…'],
+  author_hint: ['Enter — новая строка · Ctrl+Enter — отправить', 'Enter — new line · Ctrl+Enter — send'],
+  /* --- лента --- */
+  chapter: ['Глава', 'Chapter'],
+  prologue: ['Пролог', 'Prologue'],
+  new_events: ['Новые события', 'New events'],
+  show_prev: ['Показать предыдущие записи', 'Show earlier entries'],
+  master_writes: ['Мастер пишет первую сцену…', 'The Master is writing the first scene…'],
+  start_case: ['Начать расследование', 'Open the case'],
+  retry_turn: ['Повторить запрос', 'Retry the request'],
+  your_move: ['Ваш ход.', 'Your move.'],
+  /* --- бой --- */
+  skirmish: ['Схватка', 'Skirmish'],
+  round: ['раунд', 'round'],
+  enemy_seq: ['Посл.', 'Seq.'],
+  enemy_ac: ['КЗ', 'AC'],
+  enemy_hp: ['ХП', 'HP'],
+  cact_cantrip: ['Заговор', 'Cantrip'],
+  cact_cantrip_s: ['урон', 'damage'],
+  cact_mech: ['Механика', 'Mechanic'],
+  cact_mech_s: ['ресурс', 'resource'],
+  cact_myth: ['Способность', 'Ability'],
+  cact_myth_s: ['ячейка', 'slot'],
+  cact_stunt: ['Трюк', 'Stunt'],
+  cact_stunt_s: ['свободный', 'freeform'],
+  cact_flee: ['Отступить', 'Retreat'],
+  cact_flee_s: ['бегство', 'escape'],
+  stunt_ph: ['Опрокинуть газовый фонарь на тварь…', 'Topple a gas lamp onto the creature…'],
+  stunt_go: ['Выполнить', 'Perform'],
+  /* --- модалки --- */
+  close: ['Закрыть', 'Close'],
+  shop_title: ['Лавка Ходов и Артефактов', 'Shop of Turns and Artifacts'],
+  price_note: ['Цена в счёте Telegram', 'Billed via Telegram invoice'],
+  pay: ['Оплатить', 'Pay'],
+  support: ['Поддержать автора напрямую', 'Support the author directly'],
+  /* --- конструктор персонажа --- */
+  wz_title: ['Ритуал Посвящения', 'Rite of Initiation'],
+  wz_back: ['Назад', 'Back'],
+  wz_next: ['Далее', 'Next'],
+  wz_sign: ['Подписать контракт', 'Sign the contract'],
+  wz_step1: ['Выберите Путь', 'Choose your Pathway'],
+  wz_search_ph: ['Поиск по названию пути…', 'Search by pathway name…'],
+  wz_step2: ['Выберите Предысторию', 'Choose your Background'],
+  wz_step3: ['Выберите Регион старта', 'Choose your starting Region'],
+  wz_step4: ['Распределите характеристики (Point-Buy: 27 очков)', 'Distribute your stats (Point-Buy: 27 points)'],
+  wz_step5: ['Выберите навыки', 'Choose your skills'],
+  wz_step5_hint: ['Отметьте один навык звёздой — он получит Компетенцию (×2 к мастерству).', 'Mark one skill with a star — it gains Expertise (×2 proficiency).'],
+  wz_step6: ['Имя и квента', 'Name and backstory'],
+  wz_name: ['Имя героя', 'Hero name'],
+  wz_name_ph: ['Например, Эдгар Лоуренс', 'For example, Edgar Lawrence'],
+  wz_bio: ['Квента (биография)', 'Backstory (biography)'],
+  wz_bio_ph: ['Кто вы? Откуда пришли? Что вас привело на этот Путь?', 'Who are you? Where do you come from? What brought you to this Pathway?'],
+  wz_hints: ['Подсказки', 'Prompts'],
+  wz_preset: ['Рекомендуемый расклад', 'Recommended spread'],
+  wz_spent: ['Потрачено:', 'Spent:'],
+  wz_contract_done: ['Контракт готов', 'Contract ready'],
+  wz_branch: ['Выберите ветвь способностей', 'Choose an ability branch'],
+  wz_side_title: ['Контракт', 'Contract'],
+  wz_side_path: ['Путь', 'Pathway'],
+  wz_side_branch: ['Ветвь', 'Branch'],
+  wz_side_bg: ['Предыстория', 'Background'],
+  wz_side_region: ['Регион', 'Region'],
+  wz_side_points: ['Очки характеристик', 'Stat points'],
+  wz_side_skills: ['Навыки', 'Skills'],
+  wz_first_case: ['Первое дело', 'First case'],
+  wz_bg_bonus: ['Что даёт предыстория', 'What the background grants'],
+  wz_pick_none: ['не выбрано', 'not selected'],
+  wz_selected: ['Выбрано:', 'Selected:'],
+  wz_from_bg: ['от предыстории', 'from background'],
+  wz_expertise: ['Компетенция (×2 к мастерству)', 'Expertise (×2 proficiency)'],
+  wz_pick_skills_first: ['Сначала выберите навыки', 'Pick skills first'],
+  wz_path: ['Путь', 'Pathway'],
+  wz_bone: ['кость', 'bone'],
+  wz_save: ['Чернила сохнут…', 'Ink is drying…'],
+  wz_free_skill: ['Бесплатный навык', 'Free skill'],
+  wz_capital: ['Капитал', 'Capital'],
+  wz_gear: ['Снаряжение', 'Gear'],
+  wz_stat_bonus: ['Характеристика', 'Ability'],
+  wz_deserted: ['Вернитесь к пропущенным шагам, чтобы контракт стал полным.', 'Return to the skipped steps to complete the contract.'],
+  wz_no_path: ['Путь с таким названием не найден', 'No pathway matches that name'],
+  /* --- ритуал d20 --- */
+  rit_hint: ['Нажмите на кость, чтобы совершить бросок', 'Tap the die to roll'],
+  rit_difficulty: ['Сложность', 'Difficulty'],
+  rit_rolling: ['Кость катится…', 'The die is rolling…'],
+  rit_adv: ['Проверка с преимуществом', 'Check with advantage'],
+  rit_check: ['Проверка навыка', 'Skill check'],
+  rit_skill: ['Навык', 'Skill'],
+  rit_roll_d20: ['Бросить d20', 'Roll d20'],
+  rit_die: ['Кость d20', 'd20 die'],
+  rit_advantage: ['Преимущество:', 'Advantage:'],
+  rit_spend: ['Потратить жетон ·', 'Spend a Fate Seal ·'],
+  rit_continue: ['Продолжить', 'Continue'],
+  rit_accept: ['Принять исход', 'Accept the outcome'],
+  rit_crit_ok: ['Критический успех', 'Critical success'],
+  rit_crit_fail: ['Критический провал', 'Critical failure'],
+  rit_ok: ['Успех', 'Success'],
+  rit_fail: ['Провал', 'Failure'],
+  /* --- дев-панель --- */
+  dev_title: ['Панель разработчика', 'Developer panel'],
+  dev_ph: ['value: Посл., ключ пути, золото', 'value: Seq., pathway key, gold'],
+  /* --- общие --- */
+  loading_archive: ['Архив открывает дело…', 'The archive opens the case…'],
+  loading_retry: ['Связываемся с Мастером…', 'Reaching the Master…'],
+  loading_think: ['Архив думает…', 'The archive is thinking…'],
+  loading_scene: ['Архив дописывает сцену…', 'The archive is writing the scene…'],
+  loading_first: ['Мастер пишет первую сцену…', 'The Master is writing the first scene…'],
+  /* --- продолжение словаря: док решений --- */
+  free_action: ['Свободный ход', 'Free Action'],
+  submit_turn: ['Совершить ход', 'Take Action'],
+  btn_make_turn: ['Совершить ход', 'Take Action'],
+  btn_writing: ['Мастер пишет…', 'The Master is writing…'],
+  btn_retry: ['Повторить запрос', 'Retry the request'],
+  btn_start_case: ['Начать расследование', 'Open the case'],
+  opts_lost: ['Связь с Мастером прервалась или варианты хода не загружены.', 'The link to the Master dropped or the options failed to load.'],
+  opts_ready: ['Мастер готов открыть первую сцену.', 'The Master is ready to open the first scene.'],
+  gm_writes: ['Мастер пишет первую сцену…', 'The Master is writing the first scene…'],
+  chapter_word: ['Глава', 'Chapter'],
+  /* --- лента и броски --- */
+  check_word: ['Проверка', 'Check'],
+  no_check: ['Без проверки', 'No check'],
+  dice_word: ['Кость', 'Die'],
+  total: ['Итог', 'Total'],
+  dc_short: ['Сл', 'DC'],
+  check_word_short: ['Сл', 'DC'],
+  bonus_word: ['Бонус', 'Bonus'],
+  chance_word: ['шанс', 'chance'],
+  chance_title: ['Вероятность успеха', 'Chance of success'],
+  risk_easy: ['легко', 'easy'],
+  risk_mid: ['рискованно', 'risky'],
+  risk_hard: ['опасно', 'dangerous'],
+  starts_fight: ['Начнёт схватку', 'Starts a fight'],
+  crit_ok: ['Крит. успех', 'Critical success'],
+  crit_fail: ['Крит. провал', 'Critical failure'],
+  success: ['Успех', 'Success'],
+  failure: ['Провал', 'Failure'],
+  /* --- герой --- */
+  unknown_enemy: ['Неизвестный противник', 'Unknown opponent'],
+  thief_title: ['Воровство Мародёра', "Marauder's theft"],
+  thief_tricks: ['Воровские уловки', 'Thieving tricks'],
+  resource: ['ресурс', 'resource'],
+  no_slots_short: ['беспл.', 'free'],
+  left_short: ['ост.', 'left'],
+  stat_block: ['Характеристики', 'Abilities'],
+  spirit_slots: ['Ячейки силы', 'Spirit slots'],
+  rank_word: ['Ранг', 'Rank'],
+  slot_of_rank: ['яч. ранга', 'slot of rank'],
+  cost_word: ['Цена:', 'Cost:'],
+  no_slots: ['Без ячеек', 'No slots'],
+  skills_mastery: ['Навыки · мастерство', 'Skills · proficiency'],
+  no_prof: ['Нет владений', 'No proficiencies'],
+  other_skills: ['Остальные навыки', 'Other skills'],
+  bio: ['Квента', 'Backstory'],
+  /* --- мистика / реликвии --- */
+  path_mechanic: ['Механика пути', 'Pathway mechanic'],
+  acting_principle: ['Принцип отыгрыша', 'Acting principle'],
+  abilities: ['Способности', 'Abilities'],
+  no_abilities: ['Способности не открыты', 'No abilities unlocked yet'],
+  next_seq: ['Следующие', 'Upcoming'],
+  damage_word: ['урон', 'damage'],
+  no_relics: ['Запечатанных Артефактов нет. Их можно найти в деле или получить в Лавке.', 'No Sealed Artifacts yet. Find them in a case or buy them in the Shop.'],
+  curse_word: ['Проклятие:', 'Curse:'],
+  lore_word: ['Предание', 'Lore'],
+  equipped: ['Экипирован', 'Equipped'],
+  equip: ['Экипировать', 'Equip'],
+  unequip: ['Снять', 'Unequip'],
+  /* --- дело --- */
+  untitled: ['Без названия', 'Untitled'],
+  clues: ['Улики', 'Clues'],
+  npcs: ['Лица по делу', 'Persons of interest'],
+  threats: ['Угрозы', 'Threats'],
+  threat_word: ['Угроза', 'Threat'],
+  no_clues: ['Улик пока нет', 'No clues yet'],
+  no_npcs: ['Никто не опрошен', 'Nobody interviewed yet'],
+  no_threats: ['Последствия не нависают. Пока.', 'No consequences loom. Yet.'],
+  chronicle: ['Хроника подвигов', 'Chronicle of deeds'],
+  rolls: ['Бросков', 'Rolls'],
+  nat20: ['Натуральных 20', 'Natural 20s'],
+  nat1: ['Провалов на 1', 'Nat 1 failures'],
+  successes: ['Успехов', 'Successes'],
+  best_roll: ['Лучший бросок:', 'Best roll:'],
+  checks_passed: ['проверок пройдено', 'checks passed'],
+  daily_case: ['Дело дня', 'Case of the day'],
+  take_daily: ['Взяться за дело (+1 ⚡)', 'Take the case (+1 ⚡)'],
+  rest: ['Передышка', 'Take a breather'],
+  hunt: ['Выйти на охоту', 'Go hunting'],
+  new_case: ['Новое дело', 'New case'],
+  not_in_combat: ['Недоступно во время схватки.', 'Unavailable during a skirmish.'],
+  /* --- инвентарь --- */
+  pockets: ['Карманы и саквояж', 'Pockets and satchel'],
+  inv_empty: ['Инвентарь пуст', 'Inventory is empty'],
+  inv_empty_note: ['Любые найденные, купленные, украденные или созданные предметы автоматически появятся здесь после хода.', 'Anything found, bought, stolen or crafted appears here automatically after a turn.'],
+  use_item: ['В ход', 'Use'],
+  use_hint: ['Нажмите «В ход» для заявки', 'Press "Use" to draft the action'],
+  items_total: ['Всего предметов:', 'Total items:'],
+  item_selected: ['Выбран предмет:', 'Item selected:'],
+  /* --- бой --- */
+  clash: ['Схватка', 'Skirmish'],
+  cantrip: ['Заговор', 'Cantrip'],
+  dmg: ['урон', 'damage'],
+  mechanic: ['Механика', 'Mechanic'],
+  ability: ['Способность', 'Ability'],
+  slot: ['ячейка', 'slot'],
+  stunt: ['Трюк', 'Stunt'],
+  freeone: ['свободный', 'freeform'],
+  flee: ['Отступить', 'Retreat'],
+  flee_sub: ['бегство', 'escape'],
+  do_it: ['Выполнить', 'Perform'],
+  seq: ['Посл.', 'Seq.'],
+  /* --- конструктор: шаги --- */
+  wz_h1: ['Выберите Путь', 'Choose your Pathway'],
+  wz_h2: ['Выберите Предысторию', 'Choose your Background'],
+  wz_h3: ['Выберите Регион старта', 'Choose your starting Region'],
+  wz_s1: ['Выберите Путь', 'Choose your Pathway'],
+  wz_s2: ['Выберите Предысторию', 'Choose your Background'],
+  wz_s3: ['Выберите Регион старта', 'Choose your starting Region'],
+  wz_s4: ['Распределите характеристики (Point-Buy: 27 очков)', 'Distribute your stats (Point-Buy: 27 points)'],
+  wz_s5: ['Выберите навыки', 'Choose your skills'],
+  wz_s5_hint: ['Отметьте один навык звёздой — он получит Компетенцию (×2 к мастерству).', 'Mark one skill with a star — it gains Expertise (×2 proficiency).'],
+  wz_s6: ['Имя и квента', 'Name and backstory'],
+  wz_contract: ['Контракт готов', 'Contract ready'],
+  /* --- лента: броски и опции --- */
+  die: ['Кость', 'Die'],
+  check_word: ['Проверка', 'Check'],
+  no_check: ['Без проверки', 'No check'],
+  crit_ok: ['Крит. успех', 'Critical success'],
+  crit_fail: ['Крит. провал', 'Critical failure'],
+  success: ['Успех', 'Success'],
+  failure: ['Провал', 'Failure'],
+  dc_short: ['Сл', 'DC'],
+  bonus_short: ['Бонус', 'Bonus'],
+  total: ['Итог', 'Total'],
+  chance_word: ['шанс', 'chance'],
+  chance_title: ['Вероятность успеха:', 'Chance of success:'],
+  risk_easy: ['легко', 'easy'],
+  risk_mid: ['рискованно', 'risky'],
+  risk_hard: ['опасно', 'dangerous'],
+  starts_fight: ['Начнёт схватку', 'Starts a fight'],
+  opts_lost: ['Связь с Мастером прервалась или варианты хода не загружены.', 'The link to the Master dropped or the options failed to load.'],
+  btn_retry: ['Повторить запрос', 'Retry the request'],
+  opts_ready: ['Мастер готов открыть первую сцену.', 'The Master is ready to open the first scene.'],
+  btn_start_case: ['Начать расследование', 'Open the case'],
+  btn_make_turn: ['Совершить ход', 'Take Action'],
+  btn_writing: ['Мастер пишет…', 'The Master is writing…'],
+  gm_writes: ['Мастер пишет первую сцену…', 'The Master is writing the first scene…'],
+  show_prev: ['Показать предыдущие записи', 'Show earlier entries'],
+  your_move: ['Ваш ход.', 'Your move.'],
+
+  /* --- словарь статов/боя --- */
+  unknown_enemy: ['Неизвестный противник', 'Unknown foe'],
+  resource: ['ресурс', 'resource'],
+  thief_tricks: ['Воровские уловки', 'Thieving tricks'],
+  thief_title: ['Воровство Мародёра', "Marauder's Theft"],
+  no_slots_short: ['беспл.', 'free'],
+  left_short: ['ост.', 'left'],
+  rank_word: ['Ранг', 'Rank'],
+
+  /* --- досье: герой --- */
+  stat_block: ['Характеристики', 'Ability scores'],
+  spirit_slots: ['Ячейки силы', 'Spirit slots'],
+  skills_mastery: ['Навыки · мастерство', 'Skills · proficiency'],
+  no_prof: ['Нет владений', 'No proficiencies'],
+  other_skills: ['Остальные навыки', 'Other skills'],
+  bio: ['Квента', 'Backstory'],
+  path_mechanic: ['Механика пути', 'Pathway mechanic'],
+  acting_principle: ['Принцип отыгрыша', 'Acting principle'],
+  abilities: ['Способности', 'Abilities'],
+  no_abilities: ['Способности не открыты', 'No abilities unlocked'],
+  next_seq: ['Следующие', 'Upcoming'],
+  dice_word: ['Кость', 'Die'],
+  cost_word: ['Цена:', 'Cost:'],
+  slot_of_rank: ['яч. ранга', 'slot(s) of rank'],
+  no_slots: ['Без ячеек', 'No slots'],
+
+  /* --- досье: реликвии --- */
+  no_relics: ['Запечатанных Артефактов нет. Их можно найти в деле или получить в Лавке.', 'No Sealed Artifacts yet. Find them in a case or buy them in the Shop.'],
+  bonus_word: ['Бонус', 'Bonus'],
+  equipped: ['Экипирован', 'Equipped'],
+  equip: ['Экипировать', 'Equip'],
+  unequip: ['Снять', 'Unequip'],
+  curse_word: ['Проклятие:', 'Curse:'],
+  lore_word: ['Предание', 'Lore'],
+
+  /* --- досье: дело --- */
+  untitled: ['Без названия', 'Untitled'],
+  clues: ['Улики', 'Clues'],
+  no_clues: ['Улик пока нет', 'No clues yet'],
+  npcs: ['Лица по делу', 'Persons of interest'],
+  no_npcs: ['Никто не опрошен', 'Nobody interviewed'],
+  threats: ['Угрозы', 'Threats'],
+  no_threats: ['Последствия не нависают. Пока.', 'No consequences loom. Yet.'],
+  threat_word: ['Угроза', 'Threat'],
+  chronicle: ['Хроника подвигов', 'Chronicle of deeds'],
+  rolls: ['Бросков', 'Rolls'],
+  nat20: ['Натуральных 20', 'Natural 20s'],
+  nat1: ['Провалов на 1', 'Natural 1s'],
+  successes: ['Успехов', 'Successes'],
+  best_roll: ['Лучший бросок:', 'Best roll:'],
+  checks_passed: ['проверок пройдено', 'checks passed'],
+  daily_case: ['Дело дня', 'Case of the day'],
+  take_daily: ['Взяться за дело (+1 ⚡)', 'Take the case (+1 ⚡)'],
+  rest: ['Передышка', 'Rest'],
+  hunt: ['Выйти на охоту', 'Go hunting'],
+  new_case: ['Новое дело', 'New case'],
+  not_in_combat: ['Недоступно во время схватки.', 'Unavailable during a skirmish.'],
+
+  /* --- инвентарь --- */
+  inv_empty_title: ['Инвентарь пуст', 'Inventory is empty'],
+  inv_empty_note: ['Любые найденные, купленные, украденные или созданные предметы автоматически появятся здесь после хода.', 'Anything found, bought, stolen or crafted appears here automatically after a turn.'],
+  pockets: ['Карманы и саквояж', 'Pockets and satchel'],
+  cat_gear: ['Снаряжение', 'Gear'],
+  cat_clue: ['Улика', 'Clue'],
+  cat_consumable: ['Расходник', 'Consumable'],
+  cat_currency: ['Ценности', 'Valuables'],
+  items_total: ['Всего предметов:', 'Items total:'],
+  use_hint: ['Нажмите «В ход» для заявки', 'Press “Use” to put it into your action'],
+  use_item: ['В ход', 'Use'],
+  item_selected: ['Выбран предмет:', 'Item selected:'],
+  use_prefix: ['Использую', 'I use'],
+  /* --- сообщения и тосты --- */
+  case_closed: ['Дело закрыто. Мастер готовит новую завязку…', 'The case is closed. The Master is preparing a new hook…'],
+  contract_signed: ['Контракт подписан.', 'The contract is signed.'],
+  demo_mode_toast: ['Демонстрационный режим: данные хранятся только на этой странице', 'Demo mode: data lives only on this page'],
+  describe_action: ['Опишите, что делает ваш герой', 'Describe what your hero does'],
+  describe_stunt: ['Опишите трюк', 'Describe the stunt'],
+  fate_fail: ['Сбой использования жетона', 'Spending the Fate Seal failed'],
+  finish_rite_first: ['Сначала завершите Ритуал Посвящения', 'Finish the Rite of Initiation first'],
+  foe_down: ['Враг повержен', 'The foe is down'],
+  ink_drying: ['Чернила сохнут…', 'Ink is drying…'],
+  no_turns_left: ['Ходы закончились. Загляните в Лавку или возьмите «Дело дня».', 'Out of turns. Visit the Shop or take the Case of the Day.'],
+  pay_failed: ['Платёж не прошёл', 'The payment failed'],
+  pay_ok: ['Оплата прошла. Архив пополнен.', 'Payment complete. The archive is replenished.'],
+  server_down_demo: ['Сервер недоступен: включён демонстрационный режим', 'Server unreachable: demo mode enabled'],
+  fate_breaking: ['ломается…', 'breaks…'],
+  ink_on_page: ['Чернила ложатся на страницу…', 'Ink settles onto the page…'],
+  request_timeout: ['Таймаут запроса к архиву (90 сек). Мастер пишет развернутый ответ, попробуйте повторить.', 'The archive request timed out (90s). The Master is writing a long reply — try again.'],
+  no_connection: ['Нет связи с архивом. Проверьте соединение.', 'No connection to the archive. Check your network.'],
+  error_server: ['Ошибка сервера', 'Server error'],
+};
+/* --- системные сообщения и подсказки --- */
+Object.assign(DICT, {
+  case_closed: ['Дело закрыто. Мастер готовит новую завязку…', 'Case closed. The Master is preparing a new hook…'],
+  foe_down: ['Враг повержен', 'Foe defeated'],
+  pay_failed: ['Платёж не прошёл', 'The payment failed'],
+  pay_ok: ['Оплата прошла. Архив пополнен.', 'Payment complete. The archive is restocked.'],
+  describe_action: ['Опишите, что делает ваш герой', 'Describe what your hero does'],
+  describe_stunt: ['Опишите трюк', 'Describe the stunt'],
+  finish_rite_first: ['Сначала завершите Ритуал Посвящения', 'Finish the Rite of Initiation first'],
+  demo_mode_toast: ['Демонстрационный режим: данные хранятся только на этой странице', 'Demo mode: data lives only on this page'],
+  server_down_demo: ['Сервер недоступен: включён демонстрационный режим', 'Server unreachable: demo mode enabled'],
+  no_turns_left: ['Ходы закончились. Загляните в Лавку или возьмите «Дело дня».', 'Out of turns. Visit the Shop or take the Case of the Day.'],
+  fate_fail: ['Сбой использования жетона', 'Using the Fate Seal failed'],
+  ink_drying: ['Чернила ложатся на страницу…', 'Ink settles onto the page…'],
+  contract_signed: ['Контракт подписан.', 'The contract is signed.']
+});
+const L = key => {
+  const p = DICT[key];
+  if (!p) return String(key);
+  return isEN() ? p[1] : p[0];
+};
+
+/* Карта «русское имя -> английское имя». Покрывает всё, что приходит из /api/meta:
+   пути, ступени, предыстории, регионы, навыки, способности и принципы отыгрыша. */
+const RU2EN = {
+  /* --- 22 пути --- */
+  'Путь Луны': 'Pathway of the Moon', 'Путь Матери': 'Pathway of the Mother',
+  'Путь Бездны': 'Pathway of the Abyss', 'Путь Узника': 'Pathway of the Prisoner',
+  'Путь Арбитра': 'Pathway of the Arbiter', 'Путь Чёрного Императора': 'Pathway of the Black Emperor',
+  'Путь Двери': 'Pathway of the Door', 'Путь Шута': 'Pathway of the Fool',
+  'Путь Ошибки': 'Pathway of Error', 'Путь Красного Жреца': 'Pathway of the Red Priest',
+  'Путь Демонессы': 'Pathway of the Demoness', 'Путь Солнца': 'Pathway of the Sun',
+  'Путь Провидца / Зрителя': 'Pathway of the Visionary', 'Путь Тирана': 'Pathway of the Tyrant',
+  'Путь Висельника': 'Pathway of the Hanged Man', 'Путь Ученика / Чтеца': 'Pathway of the White Tower',
+  'Путь Сумеречного Гиганта': 'Pathway of the Twilight Giant', 'Путь Тьмы': 'Pathway of Darkness',
+  'Путь Смерти': 'Pathway of Death', 'Путь Отшельника': 'Pathway of the Hermit',
+  'Путь Эталона / Эрудита': 'Pathway of the Paragon', 'Путь Колеса Фортуны': 'Pathway of the Wheel of Fortune',
+  /* --- ступени 9 --- */
+  'Аптекарь': 'Apothecary', 'Пахарь': 'Planter', 'Преступник': 'Criminal', 'Узник': 'Prisoner',
+  'Арбитр': 'Arbiter', 'Юрист': 'Lawyer', 'Подмастерье': 'Apprentice', 'Провидец': 'Seer',
+  'Мародёр': 'Marauder', 'Охотник': 'Hunter', 'Ассасин': 'Assassin', 'Бард': 'Bard',
+  'Зритель': 'Spectator', 'Моряк': 'Sailor', 'Хранитель Тайн': 'Secrets Suppliant',
+  'Чтец': 'Reader', 'Воин': 'Warrior', 'Полуночный Поэт': 'Midnight Poet',
+  'Сборщик Трупов': 'Corpse Collector', 'Тайновидец': 'Mystery Pryer',
+  'Эрудит': 'Savant', 'Монстр': 'Monster',
+  /* --- навыки --- */
+  'Атлетика': 'Athletics', 'Силовой напор': 'Brawling', 'Акробатика': 'Acrobatics',
+  'Ловкость рук': 'Sleight of Hand', 'Скрытность': 'Stealth',
+  'Стрельба и Механика боя': 'Firearms & Combat Mechanics', 'Оккультизм и Зелья': 'Occultism & Potions',
+  'История Эпох': 'History of Epochs', 'Криминалистика и Анализ': 'Forensics & Analysis',
+  'Паровая Инженерия и Алхимия': 'Steam Engineering & Alchemy', 'Ритуалистика и Астрология': 'Ritualism & Astrology',
+  'Духовное зрение': 'Spirit Vision', 'Проницательность и Психоанализ': 'Insight & Psychoanalysis',
+  'Медицина и Токсикология': 'Medicine & Toxicology', 'Восприятие': 'Perception',
+  'Выживание и Выслеживание': 'Survival & Tracking', 'Обман и Актёрство': 'Deception & Acting',
+  'Запугивание и Давление': 'Intimidation & Pressure', 'Светский Этикет и Бюрократия': 'Etiquette & Bureaucracy',
+  'Убеждение и Дипломатия': 'Persuasion & Diplomacy',
+  /* --- характеристики --- */
+  'Сила': 'Strength', 'Ловкость': 'Dexterity', 'Телосложение': 'Constitution',
+  'Интеллект': 'Intelligence', 'Мудрость': 'Wisdom', 'Харизма': 'Charisma',
+  /* --- способности 9-й ступени: ядро --- */
+  'Кислотный всплеск': 'Acid Splash', 'Ядовитые споры': 'Toxic Spores', 'Клинок жестокости': 'Blade of Cruelty',
+  'Взрывной удар кандалов': 'Shackle Burst', 'Клинок авторитета': 'Blade of Authority',
+  'Риторический пробой': 'Rhetorical Breakthrough', 'Пространственный сдвиг': 'Spatial Shift',
+  'Карта судьбы': 'Card of Fate', 'Сбой восприятия': 'Perception Glitch',
+  'Прицельный выстрел/выпад': 'Aimed Shot / Thrust', 'Удар пером из тени': 'Shadow Quill Strike',
+  'Гимн Света': 'Hymn of Light', 'Анализ микровыражений': 'Microexpression Analysis',
+  'Кулак шторма': 'Fist of the Storm', 'Шёпот скверны': 'Whisper of Corruption',
+  'Выверенный выпад': 'Measured Thrust', 'Тяжёлый рубящий удар': 'Heavy Cleaving Blow',
+  'Выстрел в полумраке': 'Shot in the Gloom', 'Касание могильного хлада': 'Touch of Grave Chill',
+  'Взгляд сквозь завесу': 'Gaze Beyond the Veil', 'Инженерный выстрел': 'Engineered Shot',
+  'Каприз вероятности': 'Whim of Probability',
+  /* --- способности: ветви --- */
+  'Укрепляющий тоник': 'Fortifying Tonic', 'Ночное зрение Полнолуния': 'Full Moon Night Vision',
+  'Целебный корень': 'Healing Root', 'Уличная грязь': 'Street Filth', 'Порочная стойкость': 'Vicious Endurance',
+  'Тихая поступь': 'Silent Tread', 'Пороховой выхлоп': 'Powder Blast',
+  'Давление власти': 'Weight of Authority', 'Законный страж': 'Lawful Warden',
+  'Поиск лазейки': 'Loophole Finding', 'Запутывание улик': 'Obscuring Evidence',
+  'Призрачный шаг': 'Phantom Step', 'Знание рун': 'Rune Lore',
+  'Взор в эфир': 'Aether Gaze', 'Опасный знак': 'Dangerous Sign',
+  'Карманная кража в бою': 'Combat Pickpocket', 'Оценка ценности': 'Value Appraisal',
+  'Знание повадок': 'Beast Lore', 'Растяжка': 'Stretch',
+  'Удар в спину': 'Backstab', 'Лёгкий шаг': 'Light Step',
+  'Песнь храбрости': 'Song of Courage', 'Благословение полудня': 'Noon Blessing',
+  'Слияние с толпой': 'Blend into the Crowd', 'Абсолютная эмпатия': 'Absolute Empathy',
+  'Фантомная рыбья чешуя': 'Phantom Fish Scale', 'Идеальное равновесие': 'Perfect Balance',
+  'Ритуальный разрез': 'Ritual Cut', 'Закалённый рассудок': 'Tempered Mind',
+  'Энциклопедическая память': 'Encyclopedic Memory', 'Тактический совет': 'Tactical Counsel',
+  'Мастер тяжёлой брони': 'Heavy Armour Master', 'Толчок эфесом': 'Pommel Shove',
+  'Благословение полуночи': 'Midnight Blessing', 'Бесшумный манёвр': 'Silent Manoeuvre',
+  'Знание нежити': 'Undead Lore', 'Маскировка под мертвеца': 'Corpse Disguise',
+  'Глаз тайновидца': 'Eye of the Mystery Pryer', 'Голос извне': 'Voice from Beyond',
+  'Абсолютный чертёж': 'Absolute Blueprint', 'Заводная граната': 'Clockwork Grenade',
+  'Шестое чувство': 'Sixth Sense', 'Внезапная случайность': 'Sudden Coincidence',
+  /* --- принципы отыгрыша --- */
+  'Готовь эликсиры, управляй духовными тварями и силой багровой луны.':
+    'Brew elixirs, command spirit creatures and wield the power of the crimson moon.',
+  'Исцеляй раны, управляй растениями и используй биологические мутации.':
+    'Heal wounds, command plants and use biological mutations.',
+  'Слушай инстинкты хищника, играй на тёмных страстях врагов и бей без жалости.':
+    'Follow the instincts of a predator, play on your enemies’ dark passions and strike without mercy.',
+  'Поддерживай порядок, выноси вердикты и карай нарушителей правил.':
+    'Uphold order, pass verdicts and punish those who break the rules.',
+  'Находи дыры в законах, используй подкуп, искажай правила и обращай чужой порядок в хаос.':
+    'Find holes in the law, use bribery, twist the rules and turn order into chaos.',
+  'Полагайся на гадания, мистические знаки, иллюзии и хитрую подготовку за кулисами; превраща':
+    'Rely on divination, mystic signs, illusions and cunning preparation behind the scenes.',
+  'Ищи лазейки в правилах, используй обман, дерзкие аферы и кражу чужих преимуществ.':
+    'Hunt for loopholes, use deception, daring scams and steal the advantages of others.',
+  'Устраивай засады, провоцируй врагов насмешками, командуй и разжигай пламя конфликта.':
+    'Set ambushes, provoke enemies with mockery, command and fan the flames of conflict.',
+  'Используй грацию, зеркала, подстрекательство, интриги и смертоносные удары из тени.':
+    'Use grace, mirrors, incitement, intrigue and deadly strikes from the shadows.',
+  'Неси свет, разгоняй страх и скверну, заверяй клятвы и выжигай порождения тьмы.':
+    'Carry the light, banish fear and corruption, seal oaths and burn away the spawn of darkness.',
+  'Встречай опасность лицом к лицу, подавляй врагов праведным гневом, напором и мощью шторма.':
+    'Meet danger head-on, overwhelm enemies with righteous wrath, momentum and the might of the storm.',
+  'Храни мрачные тайны, приноси жертвы ради цели и используй силу тени и плоти.':
+    'Keep grim secrets, make sacrifices for your goal and wield the power of shadow and flesh.',
+  'Анализируй каждую деталь, выстраивай дедукцию и предугадывай каждый шаг противника.':
+    'Analyse every detail, build deductions and anticipate every move of your opponent.',
+  'Будь несокрушимым щитом и клинком рассвета; сокрушай монстров в честном бою.':
+    'Be an unbreakable shield and the blade of dawn; crush monsters in honest combat.',
+  'Даруй покой среди ночи, действуй бесшумно и погружай врагов в сонный кошмар.':
+    'Bring peace in the night, act silently and plunge enemies into a drowsy nightmare.',
+  'Служи проводником между миром живых и мёртвых, черпая силу из могильного хлада и духов.':
+    'Serve as a guide between the living and the dead, drawing power from grave chill and spirits.',
+  'Изучай запретные тайны космоса, ритуалы и древние легенды.':
+    'Study the forbidden secrets of the cosmos, rituals and ancient legends.',
+  'Используй науку, алхимию, взрывчатку и паровые механизмы для решения любых проблем.':
+    'Use science, alchemy, explosives and steam machinery to solve any problem.',
+  'Доверяй интуиции и безумному везению, балансируй на грани хаоса и играй с вероятностями.':
+    'Trust intuition and mad luck, balance on the edge of chaos and play with probability.',
+  'Будь Зрителем: хладнокровно читай микровыражения, тайные страхи и слабости людей, манипули':
+    'Be the Spectator: coolly read microexpressions, secret fears and weaknesses, and manipulate.',
+  'Сдерживай внутреннее проклятие самоконтролем, чтобы в критический миг выпустить взрывную я':
+    'Hold your inner curse in check, so that in a critical moment you can unleash explosive fury.'
+};
+const tr = s => {
+  const v = String(s == null ? '' : s);
+  if (!isEN()) return v;
+  return RU2EN[v] || v;
+};
+/* Ключевые словари для сущностей, у которых есть стабильный ключ в /api/meta. */
+const PATH_EN = {
+  moon: 'Pathway of the Moon', mother: 'Pathway of the Mother', abyss: 'Pathway of the Abyss',
+  prisoner: 'Pathway of the Prisoner', arbiter: 'Pathway of the Arbiter',
+  black_emperor: 'Pathway of the Black Emperor', door: 'Pathway of the Door', fool: 'Pathway of the Fool',
+  error: 'Pathway of Error', red_priest: 'Pathway of the Red Priest', demoness: 'Pathway of the Demoness',
+  sun: 'Pathway of the Sun', visionary: 'Pathway of the Visionary', tyrant: 'Pathway of the Tyrant',
+  hanged_man: 'Pathway of the Hanged Man', white_tower: 'Pathway of the White Tower',
+  twilight_giant: 'Pathway of the Twilight Giant', darkness: 'Pathway of Darkness',
+  death: 'Pathway of Death', hermit: 'Pathway of the Hermit', paragon: 'Pathway of the Paragon',
+  wheel_of_fortune: 'Pathway of the Wheel of Fortune'
+};
+const BG_EN = {
+  detective: 'Private Detective', noble: 'Impoverished Noble', scholar: 'Scholar of Antiquity',
+  smuggler: 'Dock Smuggler', veteran: 'Colonial War Veteran', surgeon: 'Underground Surgeon',
+  acolyte: 'Acolyte of a Secret Order', watcher: 'Watcher of Darkness', broker: 'Stockbroker',
+  medium: 'Spiritualist Medium', illusionist: 'Travelling Illusionist', inquisitor_ex: 'Retired Inquisitor',
+  inventor: 'Steam Engineer', gambler: 'Riverboat Gambler', apothecary_bg: 'Nightquarter Herbalist',
+  pit_fighter: 'Underground Pit Fighter'
+};
+const REGION_EN = {
+  tingen: 'Tingen (Loën Kingdom)', backlund: 'Backlund (Loën Kingdom)', trier: 'Trier (Intis Republic)',
+  bayam: 'Bayam Port (Five Seas & Rorsted)', feysac: 'Saint Millon (Feysac Empire)',
+  forsaken: 'Silver City (Forsaken Land of the Gods)'
+};
+const pathName = (key, ru) => (isEN() && PATH_EN[key]) ? PATH_EN[key] : String(ru || key || '');
+const bgName = (key, ru) => (isEN() && BG_EN[key]) ? BG_EN[key] : String(ru || key || '');
+const regionName = (key, ru) => (isEN() && REGION_EN[key]) ? REGION_EN[key] : String(ru || key || '');
+const statName = k => (isEN() ? (DICT.__stat || {})[k] || k : STAT_RU[k]);
+const STAT_EN = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+const STAT_EN_SH = { str: 'STR', dex: 'DEX', con: 'CON', int: 'INT', wis: 'WIS', cha: 'CHA' };
+const statFull = k => (isEN() ? (STAT_EN[k] || k) : (STAT_RU[k] || k));
+const statShort = k => (isEN() ? (STAT_EN_SH[k] || String(k).toUpperCase()) : (STAT_SH[k] || k));
+const ACTION_EN = { action: 'Action', bonus: 'Bonus action', reaction: 'Reaction', passive: 'Passive', ritual: 'Ritual' };
+const actionName = a => (isEN() ? (ACTION_EN[a] || a || '') : (ACTION_RU[a] || a || ''));
+
+/* Применяет словарь к статической разметке (data-i18n / -ph / -aria). */
+function applyI18nDom() {
+  try { document.documentElement.setAttribute('lang', isEN() ? 'en' : 'ru'); } catch (e) { }
+  $$('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    const p = DICT[key];
+    if (p) el.textContent = isEN() ? p[1] : p[0];
+  });
+  $$('[data-i18n-ph]').forEach(el => {
+    const p = DICT[el.dataset.i18nPh];
+    if (p) el.setAttribute('placeholder', isEN() ? p[1] : p[0]);
+  });
+  $$('[data-i18n-aria]').forEach(el => {
+    const p = DICT[el.dataset.i18nAria];
+    if (p) el.setAttribute('aria-label', isEN() ? p[1] : p[0]);
+  });
+  $$('#lang-switch [data-lang]').forEach(b => {
+    b.classList.toggle('on', b.dataset.lang === I18N.lang);
+    b.setAttribute('aria-pressed', b.dataset.lang === I18N.lang ? 'true' : 'false');
+  });
+}
+
+/* Переключение языка: меняет разметку, документ и повторно рисует данные с сервера. */
+function setLang(next, opts) {
+  const lang = next === 'en' ? 'en' : 'ru';
+  if (I18N.lang !== lang) {
+    I18N.lang = lang;
+    try { localStorage.setItem(LANG_KEY, lang); } catch (e) { }
+  }
+  applyI18nDom();
+  applyWorldCopy();
+  if (STATE.meta) { try { renderAll({ force: false }); } catch (e) { } }
+  if (opts && opts.toastOff === false) haptic('select');
+}
+
 const T = k => {
   const terms = (STATE.meta && STATE.meta.terms) || {};
+  if (isEN() && typeof k === 'string' && k.endsWith('_ru')) {
+    const v = terms[k.slice(0, -3) + '_en'];
+    if (typeof v === 'string' && v.trim()) return v;
+  }
   const v = terms[k];
   return (typeof v === 'string' && v.trim()) ? v : (FALLBACK_TERMS[k] || String(k));
 };
 
-/* Заголовок вкладки и описание страницы — из паспорта мира, не из кода. */
+/* Заголовок вкладки и описание страницы — бренд Dicefolio + название мира. */
 function applyWorldCopy() {
   const w = W();
-  document.title = w.title_ru ? w.title_ru + ' · Нейросетевая RPG' : 'Нейросетевая RPG';
+  const worldTitle = isEN() ? (w.title_en || w.title_ru || '') : (w.title_ru || w.title_en || '');
+  document.title = worldTitle ? 'Dicefolio — ' + worldTitle : 'Dicefolio';
   const desc = document.getElementById('page-desc');
-  if (desc && w.tagline_ru) desc.setAttribute('content', w.tagline_ru);
+  if (desc && w.tagline_ru) desc.setAttribute('content', isEN() ? (w.tagline_en || w.tagline_ru) : w.tagline_ru);
   const fate = document.getElementById('lbl-fate');
   if (fate) fate.textContent = T('fate_token_ru');
+  const world = document.getElementById('brand-world');
+  if (world) world.textContent = worldTitle || '';
+  const brand = document.getElementById('brand-name');
+  if (brand) brand.textContent = 'Dicefolio';
+  syncBrandMark();
 }
+
+/* На экранах < 900px текст бренда скрыт; SVG-знак остаётся, только если
+   регистры не обрезаны (regs.scrollWidth <= regs.clientWidth) — иначе он
+   съедает место у счётчиков и мешает читать шапку. */
+function syncBrandMark() {
+  const mark = document.getElementById('brand-mark');
+  const regs = document.getElementById('regs');
+  if (!mark || !regs) return;
+  const narrow = window.matchMedia('(max-width: 899px)').matches;
+  if (!narrow) { mark.classList.remove('is-hidden'); return; }
+  mark.classList.toggle('is-hidden', regs.scrollWidth > regs.clientWidth);
+}
+window.addEventListener('resize', syncBrandMark, { passive: true });
 const CH = () => (STATE.data && STATE.data.character) || null;
 const SS = () => {
   const s = (STATE.data && STATE.data.session) || {};
@@ -1769,16 +2633,28 @@ const SS = () => {
 /* ================= API-клиент ================= */
 class ApiError extends Error { constructor(m, s) { super(m); this.status = s; } }
 async function api(path, body) {
-  if (STATE.demo) { await sleep(body ? 420 : 120); return DemoApi.handle(path, body); }
+  // Оффлайн DemoApi включается ТОЛЬКО для file:// и для явного ?demo=1.
+  // Приватная демо-ссылка (?demo_token=…) всегда ходит на живой сервер.
+  if (STATE.demo && !DEMO_TOKEN) { await sleep(body ? 420 : 120); return DemoApi.handle(path, body); }
   try {
-    const opt = body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {};
+    const headers = {};
+    if (body) headers['Content-Type'] = 'application/json';
+    if (DEMO_TOKEN) headers['X-Demo-Token'] = DEMO_TOKEN;
+    if (TG && TG.initData) headers['X-Telegram-Init-Data'] = TG.initData;
+    const opt = body ? { method: 'POST', headers, body: JSON.stringify(body) } : { headers };
     if (typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
       opt.signal = AbortSignal.timeout(90000);
     }
     const res = await fetch(path, opt);
     if (!res.ok) {
-      let msg = 'Ошибка сервера ' + res.status;
+      let msg = L('error_server') + ' ' + res.status;
       try { const j = await res.json(); const d = j.detail || j.error || j.message; if (d) msg = typeof d === 'string' ? d : JSON.stringify(d); } catch (e) { }
+      if (res.status === 403 && DEMO_TOKEN) {
+        demoSessionFailed('This private demo link is invalid or has expired.');
+      }
+      if (res.status === 429 && DEMO_TOKEN) {
+        demoSessionFailed('You have reached the turn limit for this demo link.', true);
+      }
       throw new ApiError(msg, res.status);
     }
     STATE.serverConnected = true;
@@ -1786,16 +2662,30 @@ async function api(path, body) {
   } catch (e) {
     if (e instanceof ApiError) throw e;
     if (e && (e.name === 'AbortError' || e.name === 'TimeoutError')) {
-      throw new ApiError('Таймаут запроса к архиву (90 сек). Мастер пишет развернутый ответ, попробуйте повторить.', 504);
+      throw new ApiError(L('request_timeout'), 504);
     }
     // Запрет переключения в демо-режим, если бэкенд уже успешно ответил на /api/meta или /api/state
-    if (!STATE.booted && !STATE.serverConnected && location.protocol === 'file:') {
+    if (!DEMO_TOKEN && !STATE.booted && !STATE.serverConnected && location.protocol === 'file:') {
       STATE.demo = true;
-      toast('Сервер недоступен: включён демонстрационный режим');
+      toast(L('server_down_demo'));
       return DemoApi.handle(path, body);
     }
-    throw new ApiError('Нет связи с архивом. Проверьте соединение.', 0);
+    throw new ApiError(L('no_connection'), 0);
   }
+}
+
+/* Экран отказа приватной демо-ссылки: истёк срок или исчерпан лимит ходов. */
+function demoSessionFailed(message, limitReached = false) {
+  const box = document.getElementById('demo-block');
+  const txt = document.getElementById('demo-block-text');
+  if (!box) { toast(message); return; }
+  if (txt) {
+    txt.textContent = message + (limitReached ? ' Ask for a fresh link to continue.' : ' Ask for a new link, or write to the address in your invitation.');
+  }
+  box.classList.remove('hidden');
+  box.hidden = false;
+  try { document.body.style.overflow = 'auto'; } catch (e) { }
+  try { if (limitReached) sessionStorage.removeItem('lotm_demo_token'); } catch (e) { }
 }
 
 /* ================= Журнал дела (localStorage) ================= */
@@ -1827,10 +2717,17 @@ function renderTop() {
   setBar('#hero-b-dig', c.digestion, 100);
   $('#r-turns').textContent = (s.turns_left ?? '—');
   $('#r-fate').textContent = s.fate_tokens ?? 0;
-  $('#dev-btn').classList.toggle('hidden', !STATE.data.is_dev);
+  // Демо-сессия не имеет доступа ни к чит-панели, ни к платной витрине.
+  const demoSession = !!DEMO_TOKEN || !!(STATE.data && STATE.data.is_demo);
+  $('#dev-btn').classList.toggle('hidden', !STATE.data.is_dev || demoSession);
+  $('#shop-btn').classList.toggle('hidden', demoSession);
+  const shopNavBtn = document.querySelector('#bottom-nav [data-nav="shop"]');
+  if (shopNavBtn) shopNavBtn.classList.toggle('hidden', demoSession);
   const ch = s.chapter;
-  $('#scene-chapter').textContent = typeof ch === 'number' || /^\d+$/.test(String(ch)) ? 'Глава ' + ROMAN(ch) : (ch || 'Пролог');
-  $('#scene-arc').textContent = s.current_arc || 'Новое дело';
+  const chNum = (typeof ch === 'number' || /^\d+$/.test(String(ch))) ? Number(ch) : 0;
+  const chLabel = chNum ? (isEN() ? 'Chapter ' + ROMAN(chNum) : 'Глава ' + ROMAN(chNum)) : (isEN() ? 'Prologue' : 'Пролог');
+  $('#scene-chapter').textContent = chNum ? chLabel : (ch ? T('chapter_word') + ' ' + ch : chLabel);
+  $('#scene-arc').textContent = s.current_arc || L('new_case');
   $('#scene-location').textContent = s.location || '';
 }
 
@@ -1841,19 +2738,19 @@ function renderFeed(force) {
   const items = J.slice(-LIMIT);
   const hidden = Math.max(0, J.length - items.length);
   let html = '';
-  if (hidden > 0) html += `<button class="journal-toggle" id="journal-toggle" type="button">Показать предыдущие записи · ${hidden}</button>`;
+  if (hidden > 0) html += `<button class="journal-toggle" id="journal-toggle" type="button">${L('show_prev')} · ${hidden}</button>`;
   for (const it of items) {
     if (it.t === 'scene') {
       html += `<article class="entry entry-scene past">${richText(it.text)}</article>`;
     } else if (it.t === 'action') {
-      html += `<div class="entry entry-action"><b>Ваш ход.</b> ${esc(it.text)}</div>`;
+      html += `<div class="entry entry-action"><b>${L('your_move')}</b> ${esc(it.text)}</div>`;
     } else if (it.t === 'roll') {
       const crit = Number(it.natural) === 20 ? ' crit-ok' : (Number(it.natural) === 1 ? ' crit-fail' : '');
       const cls = (it.success ? 'ok' : 'fail') + crit;
-      const verdict = Number(it.natural) === 20 ? 'Крит. успех' : (Number(it.natural) === 1 ? 'Крит. провал' : (it.success ? 'Успех' : 'Провал'));
+      const verdict = Number(it.natural) === 20 ? L('crit_ok') : (Number(it.natural) === 1 ? L('crit_fail') : (it.success ? L('success') : L('failure')));
       html += `<div class="entry entry-roll ${cls}">
-        <span class="roll-skill">${esc(it.skill || 'Проверка')}</span>
-        <span class="roll-meta"><span>Кость <span class="num">${it.natural}</span></span><span>Итог <span class="num">${it.total}</span></span><span>Сл <span class="num">${it.dc}</span></span></span>
+        <span class="roll-skill">${esc(it.skill || L('check_word'))}</span>
+        <span class="roll-meta"><span>${L('die')} <span class="num">${it.natural}</span></span><span>${L('total')} <span class="num">${it.total}</span></span><span>${L('dc_short')} <span class="num">${it.dc}</span></span></span>
         <span class="roll-verdict">${verdict}</span>
       </div>`;
     } else if (it.t === 'combat') {
@@ -1864,7 +2761,7 @@ function renderFeed(force) {
   if (items.length && narr) html += '<div class="scene-sep" aria-hidden="true">◆ ◆ ◆</div>';
   html += narr
     ? `<article class="entry entry-scene current">${richText(narr)}</article>`
-    : `<article class="entry"><p class="empty">Мастер пишет первую сцену…</p></article>`;
+    : `<article class="entry"><p class="empty">${L('gm_writes')}</p></article>`;
 
   Feed.beforeRender();
   feed.innerHTML = html;
@@ -1889,7 +2786,7 @@ function renderOptions() {
   if (sendBtn) {
     sendBtn.disabled = STATE.busy;
     sendBtn.classList.toggle('is-busy', STATE.busy);
-    sendBtn.textContent = STATE.busy ? 'Мастер пишет…' : 'Совершить ход';
+    sendBtn.textContent = STATE.busy ? L('btn_writing') : L('btn_make_turn');
   }
   const ft = $('#free-text'); if (ft) ft.disabled = STATE.busy;
 
@@ -1904,16 +2801,16 @@ function renderOptions() {
     if (hasPlayedTurns()) {
       box.classList.remove('hidden');
       box.innerHTML = `<div class="opt-empty">
-        <span>Связь с Мастером прервалась или варианты хода не загружены.</span>
-        <button class="btn btn-ghost btn-sm" type="button" onclick="retryTurn()">Повторить запрос</button>
+        <span>${L('opts_lost')}</span>
+        <button class="btn btn-ghost btn-sm" type="button" onclick="retryTurn()">${L('btn_retry')}</button>
       </div>`;
       return;
     }
     if (CH()) {
       box.classList.remove('hidden');
       box.innerHTML = `<div class="opt-empty">
-        <span>Мастер готов открыть первую сцену.</span>
-        <button class="btn btn-brass btn-sm" type="button" onclick="openScene()">Начать расследование</button>
+        <span>${L('opts_ready')}</span>
+        <button class="btn btn-brass btn-sm" type="button" onclick="openScene()">${L('btn_start_case')}</button>
       </div>`;
       return;
     }
@@ -1926,21 +2823,21 @@ function renderOptions() {
   box.innerHTML = opts.map((o, i) => {
     const pct = chanceOf(o.dc, o.player_bonus), cls = pct >= 65 ? 'hi' : pct >= 40 ? 'mid' : 'lo';
     const noCheck = !o.skill_name || o.skill_name === 'Без проверки';
-    const dcWord = pct >= 65 ? 'легко' : pct >= 40 ? 'рискованно' : 'опасно';
+    const dcWord = pct >= 65 ? L('risk_easy') : pct >= 40 ? L('risk_mid') : L('risk_hard');
     return `<button class="opt" type="button" data-opt="${esc(o.id)}">
       <span class="opt-idx">${pad2(i + 1)}</span>
       <span class="opt-body">
         <span class="opt-text">${esc(o.text)}</span>
         <span class="opt-tags">
-          <span class="opt-check">${esc(o.skill_name || 'Без проверки')}</span>
-          ${noCheck ? '' : `<span>Сл <b class="num">${o.dc}</b></span><span>Бонус <b class="num">${sgn(o.player_bonus || 0)}</b></span>`}
-          ${o.combat ? '<span class="combat">Начнёт схватку</span>' : ''}
+          <span class="opt-check">${esc(noCheck ? L('no_check') : o.skill_name)}</span>
+          ${noCheck ? '' : `<span>${L('dc_short')} <b class="num">${o.dc}</b></span><span>${L('bonus_short')} <b class="num">${sgn(o.player_bonus || 0)}</b></span>`}
+          ${o.combat ? `<span class="combat">${L('starts_fight')}</span>` : ''}
         </span>
       </span>
-      <span class="chance ${cls}" title="Вероятность успеха: ${pct}% (${dcWord})">
+      <span class="chance ${cls}" title="${L('chance_title')} ${pct}% (${dcWord})">
         <span class="num">${pct}%</span>
         <span class="chance-bar"><i style="width:${pct}%"></i></span>
-        <small>шанс</small>
+        <small>${L('chance_word')}</small>
       </span>
     </button>`;
   }).join('');
@@ -1966,7 +2863,7 @@ function renderCombat() {
 
   const e = rawEnemy || {};
   const roundNum = Math.max(1, Number(combat && combat.round) || Number(e.round) || 1);
-  const enemyName = (e.name && String(e.name).trim()) || 'Неизвестный противник';
+  const enemyName = (e.name && String(e.name).trim()) || L('unknown_enemy');
   const enemyDesc = (e.desc && String(e.desc).trim()) || '';
   const enemySeq = (e.seq != null && !isNaN(Number(e.seq))) ? Number(e.seq) : (e.seq || '—');
   const enemyAc = Number.isFinite(Number(e.ac)) ? Number(e.ac) : 10;
@@ -1992,9 +2889,9 @@ function renderCombat() {
   const seq = Number(ch && ch.sequence) || 9;
   const isHighSeqError = ch && ch.pathway === 'error' && seq > 4;
   const resLabel = (m && isHighSeqError && m.resource && m.resource.includes('Аватар'))
-    ? 'Воровские уловки'
-    : (m ? m.resource || '' : 'ресурс');
-  $('#c-mech').textContent = m ? `${m.left}/${m.max_base} ${resLabel}`.trim() : 'ресурс';
+    ? L('thief_tricks')
+    : (m ? m.resource || '' : L('resource'));
+  $('#c-mech').textContent = m ? `${m.left}/${m.max_base} ${resLabel}`.trim() : L('resource');
   $('#c-mech-btn').disabled = !m || m.left <= 0 || STATE.busy;
   $$('#combat .cact').forEach(b => { if (b.id !== 'c-mech-btn') b.disabled = STATE.busy; });
 
@@ -2007,9 +2904,9 @@ function renderCombat() {
       const rank = Number(a.slot_rank) || 0, cost = Number(a.slot_cost) || 0;
       const left = (slots[String(rank)] || {}).left;
       const hasSlots = !cost || (left != null && Number(left) >= cost);
-      const price = cost ? `Р${rank}` : 'беспл.';
+      const price = cost ? (isEN() ? `R${rank}` : `Р${rank}`) : L('no_slots_short');
       return `<button class="skillcast ${hasSlots ? '' : 'no-slots'}" data-combat="sk" data-seq="${a.seq}" data-key="${esc(a.key)}"
-        type="button" ${STATE.busy || !hasSlots ? 'disabled' : ''}><span>${esc(a.name)}</span><small>${price}${cost ? ' · ' + (left != null ? left : '?') + ' ост.' : ''}</small></button>`;
+        type="button" ${STATE.busy || !hasSlots ? 'disabled' : ''}><span>${esc(a.name)}</span><small>${price}${cost ? ' · ' + (left != null ? left : '?') + ' ' + L('left_short') : ''}</small></button>`;
     }).join('');
   }
 }
@@ -2022,19 +2919,19 @@ function renderHero(c) {
   const digPct = Math.max(0, Math.min(100, Number(c.digestion) || 0));
   const sb = Object.entries(c.skill_bonuses || {});
   const prof = sb.filter(([, v]) => v.mult > 0).sort((a, b) => b[1].total - a[1].total);
-  const rest = sb.filter(([, v]) => !(v.mult > 0)).sort((a, b) => a[1].name.localeCompare(b[1].name, 'ru'));
+  const rest = sb.filter(([, v]) => !(v.mult > 0)).sort((a, b) => a[1].name.localeCompare(b[1].name, isEN() ? 'en' : 'ru'));
   // Строка навыка: компетенция читается по метке ★, значение — главное.
-  const row = ([, v]) => {
+  const row = ([k, v]) => {
     const comp = v.mult >= 2 ? '<span class="sk-comp">★</span>' : '';
-    const ab = v.ability ? `<span class="sk-ab">${esc(v.ability)}</span>` : '';
-    return `<div class="skill-row ${v.mult >= 2 ? 'exp' : ''}"><span>${esc(v.name)}${comp}</span>${ab}<span class="num">${sgn(v.total)}</span></div>`;
+    const ab = v.ability ? `<span class="sk-ab">${esc(isEN() ? (STAT_EN_SH[String(v.ability_key || '').toLowerCase()] || v.ability) : v.ability)}</span>` : '';
+    return `<div class="skill-row ${v.mult >= 2 ? 'exp' : ''}"><span>${esc(skillLabel(v.name))}${comp}</span>${ab}<span class="num">${sgn(v.total)}</span></div>`;
   };
-  const slots = Object.entries(c.spell_slots || {}).map(([r, v]) => `<div class="slot-row"><b>Ранг ${ROMAN(r)}</b>${pips(v.left, v.total)}<span class="num">${v.left}/${v.total}</span></div>`).join('');
+  const slots = Object.entries(c.spell_slots || {}).map(([r, v]) => `<div class="slot-row"><b>${L('rank_word')} ${ROMAN(r)}</b>${pips(v.left, v.total)}<span class="num">${v.left}/${v.total}</span></div>`).join('');
   const statCell = k => {
     const val = Number(c.stats[k]) || 0, m = modOf(val);
     const cls = m > 0 ? 'pos' : (m < 0 ? 'neg' : 'zero');
-    return `<div class="stat-cell" title="${esc(STAT_RU[k])}: ${val}">
-      <small>${STAT_SH[k]}</small>
+    return `<div class="stat-cell" title="${esc(statFull(k))}: ${val}">
+      <small>${statShort(k)}</small>
       <span class="num stat-val">${val}</span>
       <em class="num stat-mod ${cls}">${sgn(m)}</em>
     </div>`;
@@ -2043,117 +2940,123 @@ function renderHero(c) {
     <div class="sigil">${esc((c.name || '?')[0])}</div>
     <div class="hero-id">
       <h2>${esc(c.name)}</h2>
-      <p class="hero-path">${esc(c.pathway_name)}</p>
+      <p class="hero-path">${esc(pathName(c.pathway, c.pathway_name))}</p>
       <p class="hero-seq">${T('sequence_short_ru')} <span class="num">${c.sequence}</span> · ${esc(c.seq_title)}</p>
     </div>
   </div>
   <div class="vitals">
-    <div class="vital"><small>ХП</small><span class="num">${c.hp}/${c.max_hp}</span><div class="vital-bar"><i id="hero-b-hp" class="vital-bar-hp" style="width:${hpPct}%"></i></div></div>
-    <div class="vital"><small>Рассудок</small><span class="num">${c.sanity}</span><div class="vital-bar"><i id="hero-b-san" class="vital-bar-san" style="width:${sanPct}%"></i></div></div>
-    <div class="vital"><small>Усвоение</small><span class="num">${c.digestion}%</span><div class="vital-bar"><i id="hero-b-dig" class="vital-bar-dig" style="width:${digPct}%"></i></div></div>
-    <div class="vital"><small>КЗ</small><span class="num">${c.effective_ac}</span></div>
+    <div class="vital"><small>${L('hp')}</small><span class="num">${c.hp}/${c.max_hp}</span><div class="vital-bar"><i id="hero-b-hp" class="vital-bar-hp" style="width:${hpPct}%"></i></div></div>
+    <div class="vital"><small>${L('sanity')}</small><span class="num">${c.sanity}</span><div class="vital-bar"><i id="hero-b-san" class="vital-bar-san" style="width:${sanPct}%"></i></div></div>
+    <div class="vital"><small>${L('digestion')}</small><span class="num">${c.digestion}%</span><div class="vital-bar"><i id="hero-b-dig" class="vital-bar-dig" style="width:${digPct}%"></i></div></div>
+    <div class="vital"><small>${L('ac')}</small><span class="num">${c.effective_ac}</span></div>
   </div>
-  <div class="block stat-block"><div class="eyebrow">Характеристики</div>
+  <div class="block stat-block"><div class="eyebrow">${L('stat_block')}</div>
     <div class="abil">${STAT_KEYS.map(statCell).join('')}</div>
   </div>
-  ${slots ? `<div class="block"><div class="eyebrow">Ячейки силы</div><div class="slots" style="margin-top:10px">${slots}</div></div>` : ''}
-  <div class="block"><div class="eyebrow">Навыки · мастерство <span class="num">${sgn(c.prof_bonus)}</span></div>
-    <div class="skill-list" style="margin-top:10px">${prof.map(row).join('') || '<p class="empty">Нет владений</p>'}</div>
-    ${rest.length ? `<details class="more"><summary>Остальные навыки (${rest.length})</summary><div class="skill-list" style="margin-top:8px">${rest.map(row).join('')}</div></details>` : ''}
+  ${slots ? `<div class="block"><div class="eyebrow">${L('spirit_slots')}</div><div class="slots" style="margin-top:10px">${slots}</div></div>` : ''}
+  <div class="block"><div class="eyebrow">${L('skills_mastery')} <span class="num">${sgn(c.prof_bonus)}</span></div>
+    <div class="skill-list" style="margin-top:10px">${prof.map(row).join('') || `<p class="empty">${L('no_prof')}</p>`}</div>
+    ${rest.length ? `<details class="more"><summary>${L('other_skills')} (${rest.length})</summary><div class="skill-list" style="margin-top:8px">${rest.map(row).join('')}</div></details>` : ''}
   </div>
-  ${c.bio ? `<details class="more"><summary>Квента</summary><p style="font-size:14.5px;margin-top:8px">${esc(c.bio)}</p></details>` : ''}`;
+  ${c.bio ? `<details class="more"><summary>${L('bio')}</summary><p style="font-size:14.5px;margin-top:8px">${esc(c.bio)}</p></details>` : ''}`;
 }
 function renderMystic(c) {
   let m = c.pathway_mechanic;
   if (m && c.pathway === 'error' && Number(c.sequence) > 4 && m.resource && m.resource.includes('Аватар')) {
-    m = { ...m, name: 'Воровство Мародёра', resource: 'Воровские уловки', effect: 'Ловкая кража: наносит 2d6 урона, сбивает врага с толку — крадёт +2 Защиты до конца раунда.' };
+    m = {
+      ...m,
+      name: L('thief_title'), resource: L('thief_tricks'),
+      effect: isEN()
+        ? 'Deft theft: deals 2d6 damage, confuses the enemy and steals +2 Defence until the end of the round.'
+        : 'Ловкая кража: наносит 2d6 урона, сбивает врага с толку — крадёт +2 Защиты до конца раунда.'
+    };
   }
   let mechEffect = (m && m.effect) ? String(m.effect) : '';
   if (mechEffect) {
-    const diceVal = (m && m.dice) || 'урон';
+    const diceVal = (m && m.dice) || L('damage_word');
     mechEffect = mechEffect.replace(/\{dmg\}/g, diceVal).replace(/\{([^}]+)\}/g, '$1').replace(/\ufffd/g, '—');
   }
   const abil = (c.abilities || []).slice().sort((a, b) => b.seq - a.seq);
   const open = abil.filter(a => a.seq >= c.sequence), locked = abil.filter(a => a.seq < c.sequence);
-  const card = (a, lk) => `<div class="block ${lk ? 'locked' : ''}"><div class="eyebrow">${T('sequence_short_ru')} <span class="num">${a.seq}</span> · ${esc(ACTION_RU[a.action] || a.action || '')}</div>
+  const card = (a, lk) => `<div class="block ${lk ? 'locked' : ''}"><div class="eyebrow">${T('sequence_short_ru')} <span class="num">${a.seq}</span> · ${esc(actionName(a.action))}</div>
     <h4 style="margin-top:6px">${esc(a.name)}</h4><p>${esc(a.desc)}</p>
-    <div class="meta">${a.dice ? `<span>Кость <span class="num">${esc(a.dice)}</span></span>` : ''}${a.slot_cost ? `<span>Цена: <span class="num">${a.slot_cost}</span> яч. ранга <span class="num">${ROMAN(a.slot_rank)}</span></span>` : '<span>Без ячеек</span>'}</div></div>`;
-  return `<div class="block"><div class="eyebrow">Путь</div><h3 style="margin:6px 0">${esc(c.pathway_name)}</h3><p>${esc(c.seq_title)}, ${T('sequence_ru')} <span class="num">${c.sequence}</span></p></div>
-  ${c.acting_principle ? `<div class="block"><div class="eyebrow">Принцип отыгрыша</div><p style="margin-top:6px;font-style:italic">${esc(c.acting_principle)}</p></div>` : ''}
-  ${m ? `<div class="block"><div class="eyebrow">Механика пути</div><h4 style="margin-top:6px">${esc(m.name)}</h4><p>${esc(mechEffect)}</p>
-    <div class="slot-row" style="margin-top:10px"><b>${esc(m.resource)}</b>${pips(m.left, m.max_base)}<span class="num">${m.left}/${m.max_base}</span></div>${m.dice ? `<div class="meta"><span>Кость <span class="num">${esc(m.dice)}</span></span></div>` : ''}</div>` : ''}
-  <h3>Способности</h3>${open.map(a => card(a, false)).join('') || '<p class="empty">Способности не открыты</p>'}
-  ${locked.length ? `<details class="more"><summary>Следующие ${T('sequence_plural_ru')} (${locked.length})</summary><div style="margin-top:10px">${locked.map(a => card(a, true)).join('')}</div></details>` : ''}`;
+    <div class="meta">${a.dice ? `<span>${L('dice_word')} <span class="num">${esc(a.dice)}</span></span>` : ''}${a.slot_cost ? `<span>${L('cost_word')}: <span class="num">${a.slot_cost}</span> ${L('slot_of_rank')} <span class="num">${ROMAN(a.slot_rank)}</span></span>` : `<span>${L('no_slots')}</span>`}</div></div>`;
+  return `<div class="block"><div class="eyebrow">${T('pathway_ru')}</div><h3 style="margin:6px 0">${esc(pathName(c.pathway, c.pathway_name))}</h3><p>${esc(c.seq_title)}, ${T('sequence_ru')} <span class="num">${c.sequence}</span></p></div>
+  ${c.acting_principle ? `<div class="block"><div class="eyebrow">${L('acting_principle')}</div><p style="margin-top:6px;font-style:italic">${esc(c.acting_principle)}</p></div>` : ''}
+  ${m ? `<div class="block"><div class="eyebrow">${L('path_mechanic')}</div><h4 style="margin-top:6px">${esc(m.name)}</h4><p>${esc(mechEffect)}</p>
+    <div class="slot-row" style="margin-top:10px"><b>${esc(m.resource)}</b>${pips(m.left, m.max_base)}<span class="num">${m.left}/${m.max_base}</span></div>${m.dice ? `<div class="meta"><span>${L('dice_word')} <span class="num">${esc(m.dice)}</span></span></div>` : ''}</div>` : ''}
+  <h3>${L('abilities')}</h3>${open.map(a => card(a, false)).join('') || `<p class="empty">${L('no_abilities')}</p>`}
+  ${locked.length ? `<details class="more"><summary>${L('next_seq')} ${T('sequence_plural_ru')} (${locked.length})</summary><div style="margin-top:10px">${locked.map(a => card(a, true)).join('')}</div></details>` : ''}`;
 }
 function renderRelics(c) {
   const arts = c.artifacts || [];
-  if (!arts.length) return `<p class="empty">Запечатанных Артефактов нет. Их можно найти в деле или получить в Лавке.</p>`;
+  if (!arts.length) return `<p class="empty">${L('no_relics')}</p>`;
   return arts.map(a => `<div class="relic ${a.equipped ? 'on' : ''}"><div class="relic-icon">${esc(a.icon || '◈')}</div><div style="flex:1;min-width:0">
     <h4>${esc(a.name)}</h4>
-    <div class="meta">${a.bonus ? `<span>${esc(a.skill || 'Бонус')} <span class="num">${sgn(a.bonus)}</span></span>` : ''}${a.ac_bonus ? `<span>КЗ <span class="num">${sgn(a.ac_bonus)}</span></span>` : ''}${a.equipped ? '<span style="color:var(--brass2)">Экипирован</span>' : ''}</div>
-    ${a.curse ? `<div class="curse">Проклятие: ${esc(a.curse)}</div>` : ''}
-    ${a.lore ? `<details class="more"><summary>Предание</summary><p style="font-size:14px;margin-top:6px">${esc(a.lore)}</p></details>` : ''}
-    <button class="btn ${a.equipped ? 'btn-ghost' : 'btn-brass'} btn-sm" style="margin-top:10px" data-equip="${esc(a.id)}" type="button">${a.equipped ? 'Снять' : 'Экипировать'}</button>
+    <div class="meta">${a.bonus ? `<span>${esc(a.skill || L('bonus_word'))} <span class="num">${sgn(a.bonus)}</span></span>` : ''}${a.ac_bonus ? `<span>${L('ac')} <span class="num">${sgn(a.ac_bonus)}</span></span>` : ''}${a.equipped ? `<span style="color:var(--brass2)">${L('equipped')}</span>` : ''}</div>
+    ${a.curse ? `<div class="curse">${L('curse_word')}: ${esc(a.curse)}</div>` : ''}
+    ${a.lore ? `<details class="more"><summary>${L('lore_word')}</summary><p style="font-size:14px;margin-top:6px">${esc(a.lore)}</p></details>` : ''}
+    <button class="btn ${a.equipped ? 'btn-ghost' : 'btn-brass'} btn-sm" style="margin-top:10px" data-equip="${esc(a.id)}" type="button">${a.equipped ? L('unequip') : L('equip')}</button>
   </div></div>`).join('');
 }
 function renderCase() {
   const s = SS(), inCombat = Boolean((s.combat && s.combat.active === true) || (s.enemy && s.enemy.name));
   const list = (arr, empty) => arr && arr.length ? `<ul class="list">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : `<p class="empty">${empty}</p>`;
-  const threats = (s.consequences || []).map(t => `<div class="threat"><b>${esc(t.target)}</b>${esc(t.event)}<small>Угроза <span class="num">${t.threat}</span>${t.trigger ? ' · ' + esc(t.trigger) : ''}</small></div>`).join('');
+  const threats = (s.consequences || []).map(t => `<div class="threat"><b>${esc(t.target)}</b>${esc(t.event)}<small>${L('threat_word')} <span class="num">${t.threat}</span>${t.trigger ? ' · ' + esc(t.trigger) : ''}</small></div>`).join('');
   const st = STATE.data && STATE.data.character ? STATE.data.character.roll_stats : null;
   const chronicle = st ? `<div class="block" style="margin-top:14px">
-    <div class="eyebrow">Хроника подвигов</div>
+    <div class="eyebrow">${L('chronicle')}</div>
     <div class="abil" style="margin-top:10px;grid-template-columns:repeat(4,1fr)">
-      <div><small>Бросков</small><span class="num">${st.rolls}</span></div>
-      <div><small>Натуральных 20</small><span class="num" style="color:var(--brass2)">${st.nat20}</span></div>
-      <div><small>Провалов на 1</small><span class="num" style="color:var(--red2)">${st.nat1}</span></div>
-      <div><small>Успехов</small><span class="num" style="color:var(--green)">${st.successes}</span></div>
+      <div><small>${L('rolls')}</small><span class="num">${st.rolls}</span></div>
+      <div><small>${L('nat20')}</small><span class="num" style="color:var(--brass2)">${st.nat20}</span></div>
+      <div><small>${L('nat1')}</small><span class="num" style="color:var(--red2)">${st.nat1}</span></div>
+      <div><small>${L('successes')}</small><span class="num" style="color:var(--green)">${st.successes}</span></div>
     </div>
-    <p class="muted" style="font-size:13px;margin-top:8px">Лучший бросок: <span class="num">${st.best}</span> · ${st.success_rate}% проверок пройдено</p>
+    <p class="muted" style="font-size:13px;margin-top:8px">${L('best_roll')}: <span class="num">${st.best}</span> · ${L('checks_passed').replace('{n}', st.success_rate)}</p>
   </div>` : '';
   const daily = s.daily && !s.daily.done ? `<div class="contract" style="margin-top:14px;padding:14px">
-    <h3 style="font-size:16px;margin:0 0 6px">🕯 Дело дня</h3>
+    <h3 style="font-size:16px;margin:0 0 6px">🕯 ${L('daily_case')}</h3>
     <p style="font-size:14px;margin:0">${esc(s.daily.text)}</p>
-    <button class="btn btn-brass btn-sm" data-case="daily" type="button" style="margin-top:10px">Взяться за дело (+1 ⚡)</button>
+    <button class="btn btn-brass btn-sm" data-case="daily" type="button" style="margin-top:10px">${L('take_daily')}</button>
   </div>` : '';
-  return `<div class="block"><div class="eyebrow">${esc($('#scene-chapter').textContent)}</div><h3 style="margin:6px 0">${esc(s.current_arc || 'Без названия')}</h3><p class="muted">${esc(s.location || '')}</p>
+  return `<div class="block"><div class="eyebrow">${esc($('#scene-chapter').textContent)}</div><h3 style="margin:6px 0">${esc(s.current_arc || L('untitled'))}</h3><p class="muted">${esc(s.location || '')}</p>
     ${s.summary ? `<p style="margin-top:10px">${esc(s.summary)}</p>` : ''}</div>
-  <h3>Улики</h3>${list(s.clues, 'Улик пока нет')}
-  <h3>Лица по делу</h3>${list(s.npcs, 'Никто не опрошен')}
-  <h3>Угрозы</h3>${threats || '<p class="empty">Последствия не нависают. Пока.</p>'}
+  <h3>${L('clues')}</h3>${list(s.clues, L('no_clues'))}
+  <h3>${L('npcs')}</h3>${list(s.npcs, L('no_npcs'))}
+  <h3>${L('threats')}</h3>${threats || `<p class="empty">${L('no_threats')}</p>`}
   ${daily}${chronicle}
   <div class="case-actions">
-    <button class="btn btn-ghost btn-sm" data-case="rest" type="button" ${inCombat || STATE.busy ? 'disabled' : ''}>Передышка</button>
-    <button class="btn btn-ghost btn-sm" data-case="start_hunt" type="button" ${inCombat || STATE.busy ? 'disabled' : ''}>Выйти на охоту</button>
-    <button class="btn btn-ghost btn-sm" data-case="new_arc" type="button" ${inCombat || STATE.busy ? 'disabled' : ''}>Новое дело</button>
-  </div>${inCombat ? '<p class="muted" style="font-size:13px;margin-top:8px">Недоступно во время схватки.</p>' : ''}`;
+    <button class="btn btn-ghost btn-sm" data-case="rest" type="button" ${inCombat || STATE.busy ? 'disabled' : ''}>${L('rest')}</button>
+    <button class="btn btn-ghost btn-sm" data-case="start_hunt" type="button" ${inCombat || STATE.busy ? 'disabled' : ''}>${L('hunt')}</button>
+    <button class="btn btn-ghost btn-sm" data-case="new_arc" type="button" ${inCombat || STATE.busy ? 'disabled' : ''}>${L('new_case')}</button>
+  </div>${inCombat ? `<p class="muted" style="font-size:13px;margin-top:8px">${L('not_in_combat')}</p>` : ''}`;
 }
 function useInventoryItem(itemName) {
   const ft = $('#free-text');
   if (!ft) return;
-  const prefix = `Использую ${itemName}: `;
+  const prefix = isEN() ? `I use ${itemName}: ` : `Использую ${itemName}: `;
   ft.value = prefix;
   ft.focus();
   const len = ft.value.length;
   ft.setSelectionRange(len, len);
   ft.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  toast(`Выбран предмет: ${itemName}`);
+  toast(L('item_selected') + ': ' + itemName);
 }
 
 function renderInventory(c) {
   const items = (c.inventory || []).filter(x => x && x.name);
   if (!items.length) {
     return `<div class="block">
-      <div class="eyebrow">Карманы и саквояж</div>
-      <h3 style="margin:6px 0">Инвентарь пуст</h3>
-      <p class="empty" style="margin-top:10px">Любые найденные, купленные, украденные или созданные предметы автоматически появятся здесь после хода.</p>
+      <div class="eyebrow">${L('pockets')}</div>
+      <h3 style="margin:6px 0">${L('inv_empty')}</h3>
+      <p class="empty" style="margin-top:10px">${L('inv_empty_note')}</p>
     </div>`;
   }
   const CAT_RU = {
-    gear: 'Снаряжение',
-    clue: 'Улика',
-    consumable: 'Расходник',
-    currency: 'Ценности'
+    gear: isEN() ? 'Gear' : 'Снаряжение',
+    clue: isEN() ? 'Clue' : 'Улика',
+    consumable: isEN() ? 'Consumable' : 'Расходник',
+    currency: isEN() ? 'Valuables' : 'Ценности'
   };
   const count = items.length;
   const cards = items.map(it => {
@@ -2172,14 +3075,14 @@ function renderInventory(c) {
       </div>
       ${it.description ? `<p class="inv-desc">${esc(it.description)}</p>` : ''}
       <div class="inv-actions">
-        <button class="btn btn-ghost btn-sm inv-use-btn" data-use-item="${safeName}" type="button">В ход</button>
+        <button class="btn btn-ghost btn-sm inv-use-btn" data-use-item="${safeName}" type="button">${L('use_item')}</button>
       </div>
     </div>`;
   }).join('');
 
   return `<div class="inv-summary-bar">
-    <div>Всего предметов: <span class="num" style="color:var(--brass);font-weight:600">${count}</span></div>
-    <div style="font-size:12px;color:var(--paper3)">Нажмите «В ход» для заявки</div>
+    <div>${L('items_total')} <span class="num" style="color:var(--brass);font-weight:600">${count}</span></div>
+    <div style="font-size:12px;color:var(--paper3)">${L('use_hint')}</div>
   </div>
   <div class="inv-grid">${cards}</div>`;
 }
@@ -2222,7 +3125,7 @@ async function openScene() {
   if (STATE.busy) return;
   setBusy(true);
   renderOptions();
-  inkLoading(true, 'Мастер пишет первую сцену…');
+  inkLoading(true, L('loading_first'));
   try {
     const r = await api('/api/story/turn', { user_id: USER_ID });
     applyState(r.state || r);
@@ -2230,7 +3133,7 @@ async function openScene() {
     if (invDelta && invDelta.added && invDelta.added.length) {
       invDelta.added.forEach(it => {
         const qStr = it.qty && it.qty > 1 ? ` (×${it.qty})` : '';
-        toast(`+ Получено: ${it.name}${qStr}`);
+        toast((isEN() ? '+ Received: ' : '+ Получено: ') + it.name + qStr);
       });
     }
   } catch (e) {
@@ -2250,7 +3153,7 @@ async function retryTurn() {
     await openScene();
     return;
   }
-  setBusy(true); inkLoading(true, 'Связываемся с Мастером…');
+  setBusy(true); inkLoading(true, L('loading_retry'));
   try {
     const st = await api('/api/state/' + USER_ID);
     applyState(st.state || st);
@@ -2269,7 +3172,7 @@ async function retryTurn() {
 async function makeMove({ option_id = null, free_text = null, intent = 'act', label = '' }) {
   if (STATE.busy) return;
   const s = SS();
-  if (Number(s.turns_left) <= 0) { toast('Ходы закончились. Загляните в Лавку или возьмите «Дело дня».'); openShop(); return; }
+  if (Number(s.turns_left) <= 0) { toast(L('no_turns_left')); openShop(); return; }
   setBusy(true); haptic('select');
   const prevNarr = s.last_narrative;
   let pre;
@@ -2284,7 +3187,7 @@ async function makeMove({ option_id = null, free_text = null, intent = 'act', la
     while (true) {
       const choice = await Ritual.run(roll, { canReroll: !roll.success && fate > 0, fate });
       if (choice !== 'reroll') break;
-      Ritual.pending(T('fate_token_ru') + ' ломается…');
+      Ritual.pending(T('fate_token_ru') + ' ' + L('fate_breaking'));
       try {
         const rr = await api('/api/story/reroll', {
           user_id: USER_ID,
@@ -2300,13 +3203,13 @@ async function makeMove({ option_id = null, free_text = null, intent = 'act', la
         if (STATE.data && STATE.data.session) STATE.data.session.fate_tokens = fate;
         if (s) s.fate_tokens = fate;
       } catch (err) {
-        toast(err.message || 'Сбой использования жетона');
+        toast(err.message || L('fate_fail'));
         break;
       }
     }
-    Ritual.pending('Чернила ложатся на страницу…');
+    Ritual.pending(L('ink_drying'));
   } else {
-    inkLoading(true, 'Архив дописывает сцену…');
+    inkLoading(true, L('loading_scene'));
   }
   const wrap = p => p.then(r => ({ ok: true, r }), e => ({ ok: false, e }));
   const fin = await wrap(api('/api/story/turn', {
@@ -2329,14 +3232,14 @@ async function makeMove({ option_id = null, free_text = null, intent = 'act', la
   // Без force: Feed сам решит — тянуть вниз (игрок у низа) или сохранить позицию чтения.
   applyState(fin.r.state);
   const ft = $('#free-text'); if (ft) { ft.value = ''; ft.style.height = ''; }
-  if (fin.r.dig_gain) toast(`Зелье усваивается: +${fin.r.dig_gain}%`);
-  if (fin.r.combat_started) { toast('Схватка началась'); haptic('notify', 'warning'); }
+  if (fin.r.dig_gain) toast((isEN() ? 'Potion digests: +' : 'Зелье усваивается: +') + fin.r.dig_gain + '%');
+  if (fin.r.combat_started) { toast(isEN() ? 'Skirmish begins' : 'Схватка началась'); haptic('notify', 'warning'); }
   const invDelta = (fin.r && fin.r.inventory_delta) || (fin.r && fin.r.ai && fin.r.ai.inventory_delta);
   if (invDelta) {
     if (invDelta.added && invDelta.added.length) {
       invDelta.added.forEach(it => {
         const qStr = it.qty && it.qty > 1 ? ` (×${it.qty})` : '';
-        toast(`+ Получено: ${it.name}${qStr}`);
+        toast((isEN() ? '+ Received: ' : '+ Получено: ') + it.name + qStr);
       });
       if (STATE.tab !== 'inventory') {
         STATE.newInventoryCount = (STATE.newInventoryCount || 0) + invDelta.added.length;
@@ -2351,7 +3254,7 @@ async function makeMove({ option_id = null, free_text = null, intent = 'act', la
     if (invDelta.removed && invDelta.removed.length) {
       invDelta.removed.forEach(it => {
         const qStr = it.qty && it.qty > 1 ? ` (×${it.qty})` : '';
-        toast(`- Потрачено: ${it.name}${qStr}`);
+        toast((isEN() ? '- Spent: ' : '- Потрачено: ') + it.name + qStr);
       });
       haptic('impact', 'light');
     }
@@ -2370,7 +3273,7 @@ async function combatAction(kind, stunt_text = null, seq = null, key = null) {
       const r = await api('/api/story/new_arc', { user_id: USER_ID });
       Journal.clear();
       applyState(r.state || r);
-      toast('Дело закрыто. Мастер готовит новую завязку…');
+      toast(L('case_closed'));
       if (STATE.serverConnected && st0NeedsOpening()) await openScene();
     } catch (e) { toast(e.message); }
     finally { setBusy(false); renderAll(); }
@@ -2392,7 +3295,7 @@ async function combatAction(kind, stunt_text = null, seq = null, key = null) {
   try {
     const r = await api('/api/combat/action', { user_id: USER_ID, kind, stunt_text, seq, key });
     if (r.log && r.log.length) Journal.push({ t: 'combat', lines: r.log });
-    if (r.victory) { toast('Враг повержен'); haptic('notify', 'success'); }
+    if (r.victory) { toast(L('foe_down')); haptic('notify', 'success'); }
     setBusy(false); applyState(r.state);
   } catch (e) { toast(e.message); setBusy(false); }
 }
@@ -2421,8 +3324,8 @@ async function buyPack(pack_id, btn) {
     if (!r.invoice_link) throw new ApiError('Счёт не создан', 0);
     if (TG && TG.openInvoice && TG.initData) {
       TG.openInvoice(r.invoice_link, async status => {
-        if (status === 'paid') { haptic('notify', 'success'); toast('Оплата прошла. Архив пополнен.'); applyState(await api('/api/state/' + USER_ID)); closeModal('#shop'); }
-        else if (status === 'failed') toast('Платёж не прошёл');
+        if (status === 'paid') { haptic('notify', 'success'); toast(L('pay_ok')); applyState(await api('/api/state/' + USER_ID)); closeModal('#shop'); }
+        else if (status === 'failed') toast(L('pay_failed'));
       });
     } else window.open(r.invoice_link, '_blank', 'noopener');
   } catch (e) { toast(e.message); }
@@ -3066,8 +3969,8 @@ const Ritual = (() => {
   let resolver = null;
   function resetView(roll) {
     tone = null; toneAlpha = 1;
-    el('title').textContent = roll.mode === 'adv' ? 'Проверка с преимуществом' : 'Проверка навыка';
-    const skillName = roll.skill_name || 'Навык';
+    el('title').textContent = roll.mode === 'adv' ? L('rit_adv') : L('rit_check');
+    const skillName = roll.skill_name || L('rit_skill');
     const summary = (roll.action_summary || '').trim();
     el('skill').textContent = summary ? `${skillName} · ${summary}` : skillName;
 
@@ -3086,8 +3989,8 @@ const Ritual = (() => {
       }
     }
 
-    el('dc').innerHTML = `Сложность <span class="num">${roll.dc}</span>`;
-    el('hint').textContent = 'Нажмите на кость, чтобы совершить бросок';
+    el('dc').innerHTML = `${L('rit_difficulty')} <span class="num">${roll.dc}</span>`;
+    el('hint').textContent = L('rit_hint');
     el('hint').classList.remove('hidden');
     ['nat', 'total', 'verdict'].forEach(k => {
       el(k).classList.add('hidden');
@@ -3097,7 +4000,7 @@ const Ritual = (() => {
     el('actions').innerHTML = '';
   }
   async function reveal(roll, opts) {
-    el('hint').textContent = 'Кость катится…';
+    el('hint').textContent = L('rit_rolling');
     await spin(roll.natural);
     el('hint').classList.add('hidden');
     const nat = el('nat');
@@ -3109,9 +4012,9 @@ const Ritual = (() => {
     box.innerHTML = '';
     const rows = [];
     if (roll.rolls && roll.rolls.length > 1) {
-      rows.push({ label: 'Преимущество: ' + roll.rolls.join(' и '), value: null, isFull: true });
+      rows.push({ label: L('rit_advantage') + ' ' + roll.rolls.join(isEN() ? ' and ' : ' и '), value: null, isFull: true });
     }
-    rows.push({ label: 'Кость d20', value: roll.natural, raw: true });
+    rows.push({ label: L('rit_die'), value: roll.natural, raw: true });
     (roll.parts || []).forEach(p => rows.push(p));
     for (const r of rows) {
       const d = document.createElement('div');
@@ -3129,13 +4032,12 @@ const Ritual = (() => {
     await sleep(240);
     setTone(roll.success ? 'ok' : 'fail', NUM.indexOf(roll.natural));
     const v = el('verdict');
-    v.textContent = roll.is_crit ? 'Критический успех' : roll.is_fumble ? 'Критический провал' : roll.success ? 'Успех' : 'Провал';
+    v.textContent = roll.is_crit ? L('rit_crit_ok') : roll.is_fumble ? L('rit_crit_fail') : roll.success ? L('rit_ok') : L('rit_fail');
     v.classList.add(roll.success ? 'ok' : 'fail');
     v.classList.remove('hidden');
     haptic('notify', roll.success ? 'success' : 'error');
     const acts = el('actions');
-    acts.innerHTML = (opts.canReroll ? `<button class="btn btn-ghost" type="button" data-rit="reroll">Потратить жетон · <span class="num">${opts.fate}</span></button>` : '')
-      + `<button class="btn btn-brass" type="button" data-rit="accept">${roll.success ? 'Продолжить' : 'Принять исход'}</button>`;
+    acts.innerHTML = (opts.canReroll ? `<button class="btn btn-ghost" type="button" data-rit="reroll">${L('rit_spend')} <span class="num">${opts.fate}</span></button>` : '')
     const first = acts.querySelector('[data-rit="accept"]');
     if (first) first.focus();
   }
@@ -3147,14 +4049,14 @@ const Ritual = (() => {
       resolver = res;
       let thrown = false;
       const go = () => { if (thrown) return; thrown = true; cv.onclick = null; cv.onkeydown = null; reveal(roll, opts); };
-      cv.setAttribute('tabindex', '0'); cv.setAttribute('role', 'button'); cv.setAttribute('aria-label', 'Бросить d20');
+      cv.setAttribute('tabindex', '0'); cv.setAttribute('role', 'button'); cv.setAttribute('aria-label', L('rit_roll_d20'));
       cv.onclick = go; cv.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
       if (already) go(); else { idle(); cv.focus({ preventScroll: true }); }
     });
   }
   function pending(text) {
     el('actions').innerHTML = '';
-    const h = el('hint'); h.textContent = text || 'Архив думает…'; h.classList.remove('hidden');
+    const h = el('hint'); h.textContent = text || L('loading_think'); h.classList.remove('hidden');
   }
   function close() { idleOn = false; cancelAnimationFrame(raf); closeModal('#ritual'); resolver = null; }
   document.addEventListener('click', e => {
@@ -3263,7 +4165,7 @@ const Wizard = (() => {
     side();
     $('#wz-back').disabled = S.step === 1 || busy;
     const nx = $('#wz-next'); nx.disabled = busy;
-    nx.textContent = busy ? 'Чернила сохнут…' : S.step === 6 ? 'Подписать контракт' : 'Далее';
+    nx.textContent = busy ? L('ink_drying') : S.step === 6 ? L('wz_sign') : L('wz_next');
     const m = $('#wizard .modal-head button'); if (m) m.classList.toggle('hidden', !CH());
   }
   function preset() {
@@ -3281,7 +4183,7 @@ const Wizard = (() => {
         stats_pb: { ...S.stats }, skills: [...S.skills], expertise: S.exp, bio: ($('#wz-bio').value || '').trim()
       });
       closeModal('#wizard'); Journal.clear(); S = fresh(); busy = false;
-      haptic('notify', 'success'); toast('Контракт подписан. ' + T('welcome_ru'));
+      haptic('notify', 'success'); toast(L('contract_signed') + ' ' + T('welcome_ru'));
       applyState(st.state || st);
       await openScene();
     } catch (e) { toast(e.message); }
@@ -3328,7 +4230,7 @@ const Wizard = (() => {
 /* ================= Делегированные обработчики ================= */
 function submitFree() {
   const ta = $('#free-text'), text = (ta.value || '').trim();
-  if (!text) { toast('Опишите, что делает ваш герой'); ta.focus(); return; }
+  if (!text) { toast(L('describe_action')); ta.focus(); return; }
   makeMove({ free_text: text, intent: STATE.intent, label: text });
 }
 function closeTopLayer() {
@@ -3347,6 +4249,7 @@ async function runCheat(action) {
 document.addEventListener('click', e => {
   const t = e.target;
   let el;
+  if ((el = t.closest('#lang-switch [data-lang]'))) { setLang(el.dataset.lang); return; }
   if ((el = t.closest('[data-opt]'))) { const o = (SS().enriched_options || []).find(x => String(x.id) === el.dataset.opt); return makeMove({ option_id: Number(el.dataset.opt), intent: 'act', label: o ? o.text : '' }); }
   if ((el = t.closest('#composer [data-intent]'))) { STATE.intent = el.dataset.intent; $$('#composer [data-intent]').forEach(b => b.classList.toggle('active', b === el)); haptic('select'); return; }
   if (t.closest('#composer footer button')) return submitFree();
@@ -3356,7 +4259,7 @@ document.addEventListener('click', e => {
     if (k === 'sk') return combatAction('sk', null, null, Number(el.dataset.seq), el.dataset.key);
     return combatAction(k);
   }
-  if (t.closest('#stunt-go')) { const v = ($('#stunt-text').value || '').trim(); if (!v) return toast('Опишите трюк'); $('#stunt-text').value = ''; $('#stunt-row').classList.add('hidden'); return combatAction('stunt', v); }
+  if (t.closest('#stunt-go')) { const v = ($('#stunt-text').value || '').trim(); if (!v) return toast(L('describe_stunt')); $('#stunt-text').value = ''; $('#stunt-row').classList.add('hidden'); return combatAction('stunt', v); }
   if ((el = t.closest('[data-case]'))) return combatAction(el.dataset.case);
   if ((el = t.closest('[data-equip]'))) return equipArtifact(el.dataset.equip);
   if ((el = t.closest('[data-use-item]'))) { useInventoryItem(el.dataset.useItem); return; }
@@ -3392,7 +4295,7 @@ document.addEventListener('click', e => {
   if (t.id === 'scrim' || t.closest('.sheet-grip')) return closeSheet();
   if ((el = t.closest('.modal-head button'))) {
     const m = el.closest('.modal');
-    if (m.id === 'wizard' && !CH()) return toast('Сначала завершите Ритуал Посвящения');
+    if (m.id === 'wizard' && !CH()) return toast(L('finish_rite_first'));
     return closeModal('#' + m.id);
   }
   if (t.id === 'shop' && t.classList.contains('modal')) return closeModal('#shop');
@@ -3432,18 +4335,24 @@ matchMedia('(max-width: 900px)').addEventListener('change', ev => { if (!ev.matc
   ta.addEventListener('focus', grow);
 })();
 
-/* ================= Запуск ================= */
 async function boot() {
   if (/[?&]demo=1\b/.test(location.search)) STATE.demo = true;
-  inkLoading(true, 'Архив открывает дело…');
+  inkLoading(true, DEMO_TOKEN ? 'Opening the private demo…' : L('loading_archive'));
   let st;
   try {
     st = await api('/api/state/' + USER_ID);
     STATE.serverConnected = true;
   } catch (e) {
+    if (DEMO_TOKEN) {
+      // Приватная ссылка: никакого оффлайн-фолбэка — только честный экран отказа.
+      inkLoading(false);
+      STATE.booted = true;
+      demoSessionFailed('This private demo link is invalid or has expired.');
+      return;
+    }
     if (!STATE.serverConnected && location.protocol === 'file:') {
       STATE.demo = true;
-      toast(e.message + ' Включён демонстрационный режим.');
+      toast(e.message + (isEN() ? ' Demo mode enabled.' : ' Включён демонстрационный режим.'));
       st = await api('/api/state/' + USER_ID);
     } else {
       toast(e.message);
@@ -3457,9 +4366,11 @@ async function boot() {
     STATE.meta = null;
   }
   applyWorldCopy();
+  applyI18nDom();
   STATE.booted = true;
   inkLoading(false);
-  if (STATE.demo) toast('Демонстрационный режим: данные хранятся только на этой странице');
+  if (STATE.demo) toast(L('demo_mode_toast'));
+  if (DEMO_TOKEN) toast('Private demo session · shared engine, isolated account');
   Feed.bind();
   // После перезагрузки страницы история восстанавливается из журнала — открываем её в конце.
   applyState(st, { force: 'bottom' });

@@ -23,8 +23,9 @@ FILES = [
     "h_profile.py", "h_shop.py", "h_story.py",
     "combat_engine.py", "rules.py", "ui.py", "lotm_data.py",
     "worlds/__init__.py", "worlds/lotm_pack.py", "worlds/original_pack.py",
-    "requirements.txt", "static/index.html",
-    "test_economy.py", "test_world_packs.py",
+    "requirements.txt", "static/index.html", "static/logo.svg",
+    "create_demo_token.py",
+    "test_economy.py", "test_world_packs.py", "test_demo_token.py",
 ]
 BLOCK = (".env", "data/", "__pycache__/", ".db")
 

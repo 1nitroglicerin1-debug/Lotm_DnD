@@ -178,6 +178,20 @@ SCHEMA = [
         login_days INTEGER NOT NULL DEFAULT 1
     );
     """,
+    # Приватные демо-ссылки для внешних партнёров (питч-доступ без Telegram).
+    # Аддитивная таблица: существующие данные и initData-авторизация не затрагиваются.
+    """
+    CREATE TABLE IF NOT EXISTS demo_tokens (
+        token        TEXT PRIMARY KEY,
+        demo_user_id INTEGER NOT NULL,
+        label        TEXT NOT NULL DEFAULT '',
+        expires_at   INTEGER NOT NULL,
+        max_turns    INTEGER NOT NULL DEFAULT 25,
+        used_turns   INTEGER NOT NULL DEFAULT 0,
+        created_at   INTEGER NOT NULL
+    );
+    """,
+    "CREATE INDEX IF NOT EXISTS idx_demo_tokens_user ON demo_tokens(demo_user_id);",
 ]
 
 
@@ -1161,3 +1175,84 @@ async def idle_players(days: int = 3, limit: int = 200) -> list[dict]:
     except Exception:
         return []
     return [dict(r) for r in rows]
+
+
+# --------------------------------------------------------------------------
+# ПРИВАТНЫЕ ДЕМО-ССЫЛКИ (питч-доступ без Telegram)
+# Токен открывает изолированный аккаунт demo_user_id: гость играет в живую
+# сессию с ИИ-Мастером в обычном браузере. initData-авторизация не меняется.
+# --------------------------------------------------------------------------
+
+async def create_demo_token(
+    token: str,
+    demo_user_id: int,
+    label: str = "",
+    ttl_hours: int = 72,
+    max_turns: int = 25,
+) -> dict:
+    """Создаёт приватный демо-токен. Токен — случайная строка от вызывающего кода."""
+    now = int(time.time())
+    expires_at = now + int(ttl_hours) * 3600
+    await _q(
+        "INSERT OR REPLACE INTO demo_tokens "
+        "(token, demo_user_id, label, expires_at, max_turns, used_turns, created_at) "
+        "VALUES (?, ?, ?, ?, ?, 0, ?)",
+        (str(token), int(demo_user_id), str(label or "")[:120], expires_at, int(max_turns), now),
+    )
+    return {
+        "token": str(token),
+        "demo_user_id": int(demo_user_id),
+        "label": str(label or ""),
+        "expires_at": expires_at,
+        "max_turns": int(max_turns),
+        "used_turns": 0,
+        "created_at": now,
+    }
+
+
+async def get_demo_token(token: str | None) -> dict | None:
+    """Возвращает запись токена без проверки срока (проверка — на вызывающей стороне)."""
+    if not token:
+        return None
+    return await _q("SELECT * FROM demo_tokens WHERE token=?", (str(token),), "one")
+
+
+async def consume_demo_turn(token: str, max_turns: int) -> bool:
+    """Атомарно увеличивает счётчик использованных ходов демо-аккаунта.
+
+    Возвращает False, если лимит уже исчерпан. Одним UPDATE ... WHERE used_turns < ?
+    — гонка двух вкладок не даёт превысить лимит.
+    """
+    rowcount = await _q(
+        "UPDATE demo_tokens SET used_turns = used_turns + 1 "
+        "WHERE token = ? AND used_turns < ?",
+        (str(token), int(max_turns)),
+        "rowcount",
+    )
+    return bool(rowcount)
+
+
+async def refund_demo_turn(token: str) -> None:
+    """Возвращает демо-счётчик на 1 назад (генерация ИИ сорвалась — гость не платит)."""
+    if not token:
+        return
+    await _q(
+        "UPDATE demo_tokens SET used_turns = MAX(0, used_turns - 1) WHERE token=?",
+        (str(token),),
+    )
+
+
+async def list_demo_tokens() -> list[dict]:
+    """Список всех демо-токенов (для CLI-утилиты и ручного аудита)."""
+    rows = await _q("SELECT * FROM demo_tokens ORDER BY created_at DESC", mode="all") or []
+    return rows
+
+
+async def revoke_demo_token(token: str) -> bool:
+    """Отзывает демо-токен (пометка через expires_at=0 — запись остаётся для аудита)."""
+    rowcount = await _q(
+        "UPDATE demo_tokens SET expires_at=0 WHERE token=?",
+        (str(token),),
+        "rowcount",
+    )
+    return bool(rowcount)

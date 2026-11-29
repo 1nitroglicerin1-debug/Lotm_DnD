@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import hashlib
 import hmac
 import json
@@ -56,10 +57,20 @@ def _verify_init_data(init_data: str) -> int | None:
         received_hash = data.pop("hash", "")
         if not received_hash:
             return None
-        check_string = "\n".join(f"{k}={data[k]}" for k in sorted(data))
         secret_key = hmac.new(b"WebAppData", config.BOT_TOKEN.encode(), hashlib.sha256).digest()
-        calc = hmac.new(secret_key, check_string.encode(), hashlib.sha256).hexdigest()
-        if not hmac.compare_digest(calc, received_hash):
+        # Telegram присылает значения в percent-encoded виде, но часть клиентов/прокси
+        # отдаёт initData уже раскодированным. Принимаем ОБА варианта: подпись всё равно
+        # проверяется HMAC-ом с секретом бота, поэтому это не ослабляет защиту,
+        # а лишь снимает ложные отказы на закодированной строке.
+        decoded = {k: unquote(v) for k, v in data.items()}
+        hash_ok = False
+        for candidate in (data, decoded):
+            check_string = "\n".join(f"{k}={candidate[k]}" for k in sorted(candidate))
+            calc = hmac.new(secret_key, check_string.encode(), hashlib.sha256).hexdigest()
+            if hmac.compare_digest(calc, received_hash):
+                hash_ok = True
+                break
+        if not hash_ok:
             return None
         # Срок жизни подписи — сутки (защита от переигрывания старого initData)
         try:
@@ -75,11 +86,112 @@ def _verify_init_data(init_data: str) -> int | None:
         return None
 
 
+# ---------------------------------------------------------------------------
+# ПРИВАТНЫЕ ДЕМО-ССЫЛКИ (браузерный вход без Telegram)
+# Партнёр открывает creatureofnight.online/?demo_token=... в обычном браузере и
+# играет в живую сессию под изолированным аккаунтом demo_user_id. Ветка initData
+# НЕ тронута: если пришла подпись Telegram — она по-прежнему главнее, и демо-токен
+# не может ни подменить, ни «обойти» подтверждённый Telegram ID.
+# ---------------------------------------------------------------------------
+DEMO_UID_MIN = 7_700_000_000      # зарезервированный диапазон демо-аккаунтов
+DEMO_UID_MAX = 7_799_999_999      # такие uid без действующего токена запрещены
+_DEMO_TOKEN: contextvars.ContextVar[str] = contextvars.ContextVar("demo_token", default="")
+_DEMO_UID: contextvars.ContextVar[int] = contextvars.ContextVar("demo_uid", default=0)
+
+
+def _demo_token_from(request: Request | None) -> str:
+    """Достаёт демо-токен из заголовка X-Demo-Token либо query-параметра demo_token."""
+    if request is None:
+        return ""
+    token = (request.headers.get("x-demo-token") or "").strip()
+    if not token:
+        token = (request.query_params.get("demo_token") or "").strip()
+    return token[:128]
+
+
+def _is_demo_request() -> bool:
+    return bool(_DEMO_TOKEN.get())
+
+
+def is_demo_uid(user_id: int | None) -> bool:
+    """True для uid из зарезервированного демо-диапазона."""
+    return user_id is not None and DEMO_UID_MIN <= int(user_id) <= DEMO_UID_MAX
+
+
+async def _demo_record(token: str) -> dict | None:
+    """Возвращает запись демо-токена, если он существует и не истёк, иначе None."""
+    rec = await db.get_demo_token(token)
+    if not rec:
+        return None
+    if int(rec.get("expires_at") or 0) <= int(time.time()):
+        return None
+    return rec
+
+
+@app.middleware("http")
+async def _demo_token_middleware(request: Request, call_next):
+    """Единая точка проверки демо-токена для всех /api-запросов.
+
+    Невалидный/истёкший токен -> 403 сразу, до обработчика. Валидный -> кладём
+    demo_uid в контекст запроса, обработчики авторизуют запрос под этим uid.
+    """
+    token = _demo_token_from(request)
+    _DEMO_TOKEN.set("")
+    _DEMO_UID.set(0)
+    if not token:
+        return await call_next(request)
+    # Проверяем только API: HTML-страница должна открыться в любом случае, чтобы
+    # клиент сам показал экран «ссылка истекла», а не голый JSON-ответ 403.
+    if not request.url.path.startswith("/api"):
+        return await call_next(request)
+    # Подписанный Telegram initData всегда главнее демо-ссылки: такой запрос идёт как
+    # обычная сессия Mini App, демо-контекст не включается (лимит демо не тратится,
+    # флаг is_demo не выставляется, платёжные/дев-ручки работают по правилам Telegram).
+    if _verify_init_data(request.headers.get("x-telegram-init-data") or "") is not None:
+        return await call_next(request)
+    rec = await _demo_record(token)
+    if rec is None:
+        return JSONResponse(
+            status_code=403,
+            content={"detail": "Demo link is invalid or has expired", "demo": "invalid"},
+        )
+    demo_uid = int(rec.get("demo_user_id") or 0)
+    if not is_demo_uid(demo_uid):
+        return JSONResponse(
+            status_code=403,
+            content={"detail": "Demo link is misconfigured", "demo": "invalid"},
+        )
+    _DEMO_TOKEN.set(token)
+    _DEMO_UID.set(demo_uid)
+    request.state.demo_token = token
+    request.state.demo_uid = demo_uid
+    await _ensure_demo_session(demo_uid)
+    try:
+        return await call_next(request)
+    finally:
+        _DEMO_TOKEN.set("")
+        _DEMO_UID.set(0)
+
+
+async def _ensure_demo_session(demo_uid: int) -> None:
+    """Демо-аккаунт говорит по-английски: язык сессии один раз доводится до 'en'."""
+    try:
+        session = await db.get_story_session(demo_uid)
+        if str(session.get("lang") or "ru") != "en":
+            await db.update_story_session(demo_uid, lang="en")
+    except Exception:
+        pass
+
+
 def _resolve_uid(user_id: int, request: Request | None) -> int:
     """Сверяет заявленный user_id с подписью initData (если она передана).
 
-    • initData передан и валиден  -> играем строго под подтверждённым ID;
+    Порядок приоритетов (важно для изоляции демо-режима):
+    • initData передан и валиден  -> играем строго под подтверждённым ID
+      (демо-токен в этом случае игнорируется и не может подменить игрока);
     • initData передан и НЕвалиден -> 403 (попытка подмены);
+    • пришёл валидный демо-токен  -> играем под выданным demo_user_id;
+    • uid из демо-диапазона без токена -> 403 (нельзя угадать чужой демо-аккаунт);
     • initData не передан         -> разрешаем только при ALLOW_ANON_WEB=1
       (публичный сайт-витрина с локальными uid).
     """
@@ -95,9 +207,53 @@ def _resolve_uid(user_id: int, request: Request | None) -> int:
         if int(user_id) != int(verified):
             raise HTTPException(403, "user_id не совпадает с подписью Telegram")
         return verified
+    demo_uid = _DEMO_UID.get()
+    if demo_uid:
+        return int(demo_uid)
+    if is_demo_uid(user_id):
+        raise HTTPException(403, "Demo account requires a valid demo link")
     if not config.ALLOW_ANON_WEB:
         raise HTTPException(401, "Требуется авторизация через Telegram Mini App")
     return int(user_id)
+
+
+def _is_dev(uid: int) -> bool:
+    """Чит-панель недоступна в демо-режиме даже для администратора."""
+    if _is_demo_request() or is_demo_uid(uid):
+        return False
+    return config.is_dev(uid)
+
+
+async def _consume_turn(uid: int) -> None:
+    """Списывает ход ИИ-Мастера с учётом лимита демо-ссылки.
+
+    Сначала проверяется лимит токена (дешёвое чтение), затем атомарно списывается
+    ход игрока; если демо-счётчик всё же исчерпан в гонке — ход возвращается.
+    """
+    token = _DEMO_TOKEN.get()
+    limit = 0
+    if token:
+        rec = await db.get_demo_token(token)
+        if rec is None or int(rec.get("expires_at") or 0) <= int(time.time()):
+            raise HTTPException(403, "Demo link is invalid or has expired")
+        limit = int(rec.get("max_turns") or 0)
+        if int(rec.get("used_turns") or 0) >= limit:
+            raise HTTPException(429, "Demo turn limit reached")
+    ok, reason = await db.try_consume_turn(uid, _is_dev(uid))
+    if not ok:
+        if reason == "global_cap_reached":
+            raise HTTPException(429, "Server free daily AI budget reached, try again tomorrow")
+        raise HTTPException(402, "Out of Spirituality turns")
+    if token:
+        if not await db.consume_demo_turn(token, limit):
+            await db.refund_turn(uid, _is_dev(uid))
+            raise HTTPException(429, "Demo turn limit reached")
+
+
+async def _refund_turn(uid: int) -> None:
+    """Возврат хода при сбое ИИ: плюс откат демо-счётчика, чтобы гость не терял лимит."""
+    await db.refund_turn(uid, _is_dev(uid))
+    await db.refund_demo_turn(_DEMO_TOKEN.get())
 
 import os
 os.makedirs("static", exist_ok=True)
@@ -234,7 +390,7 @@ async def api_get_state(user_id: int, request: Request = None) -> dict[str, Any]
     c = await db.get_character(user_id)
     session = await db.get_story_session(user_id)
     if not c or not c.get("pathway"):
-        return {"has_character": False, "session": session, "daily": _daily_case_view(session), "is_dev": config.is_dev(user_id)}
+        return {"has_character": False, "session": session, "daily": _daily_case_view(session), "is_dev": _is_dev(user_id), "is_demo": _is_demo_request()}
 
     path = c["pathway"]
     if not c.get("inventory"):
@@ -301,7 +457,8 @@ async def api_get_state(user_id: int, request: Request = None) -> dict[str, Any]
             "enriched_options": enriched_options,
         },
         "roll_stats": await db.roll_stats(user_id),
-        "is_dev": config.is_dev(user_id),
+        "is_dev": _is_dev(user_id),
+        "is_demo": _is_demo_request(),
     }
 
 
@@ -314,9 +471,9 @@ class DevCheatPayload(BaseModel):
 @app.post("/api/dev/cheat")
 async def api_dev_cheat(req: DevCheatPayload, request: Request = None):
     """Тестовая админ-панель разработчика. Отключается через DEV_MODE=0 в .env."""
-    if not config.is_dev(req.user_id):
-        raise HTTPException(403, "Dev mode disabled")
     uid = _resolve_uid(req.user_id, request)
+    if not _is_dev(uid):
+        raise HTTPException(403, "Dev mode disabled")
     c = await db.get_character(uid)
     session = await db.get_story_session(uid)
 
@@ -603,11 +760,7 @@ async def api_story_new_arc(req: ActionPayload, request: Request = None):
         chapter=int(session.get("chapter") or 1) + 1,
     )
     seed = h_story._build_procedural_opening_seed(c)
-    ok, reason = await db.try_consume_turn(uid, config.is_dev(uid))
-    if not ok:
-        if reason == "global_cap_reached":
-            raise HTTPException(429, "Server free daily AI budget reached, try again tomorrow")
-        raise HTTPException(402, "Out of Spirituality turns")
+    await _consume_turn(uid)
     prompt = "GENERATE OPENING SCENE (Chapter 1). Use the OPENING SCENE SEED below as binding blueprint.\n" + seed
     data = await h_story._call_ai_gm(c, session, prompt, "New Arc")
     if data.get("error") or not data.get("narrative"):
@@ -717,11 +870,7 @@ async def _execute_turn(req: ActionPayload, uid: int) -> dict[str, Any]:
 
     # Стартовая генерация первой сцены, если опций ещё нет и игрок нажал Старт
     if not req.option_id and not req.free_text and not req.reroll:
-        ok, reason = await db.try_consume_turn(uid, config.is_dev(uid))
-        if not ok:
-            if reason == "global_cap_reached":
-                raise HTTPException(429, "Server free daily AI budget reached, try again tomorrow")
-            raise HTTPException(402, "Out of Spirituality turns")
+        await _consume_turn(uid)
         prompt = "GENERATE OPENING SCENE (Chapter 1). Use the OPENING SCENE SEED below as binding blueprint.\n" + h_story._build_procedural_opening_seed(c)
         data = await h_story._call_ai_gm(c, session, prompt, "Scene Start")
         if data.get("error") or not data.get("narrative") or not data.get("options"):
@@ -729,7 +878,7 @@ async def _execute_turn(req: ActionPayload, uid: int) -> dict[str, Any]:
             status_code = int(data.get("status") or 502)
             if status_code < 400 or status_code >= 600:
                 status_code = 502
-            await db.refund_turn(uid, config.is_dev(uid))
+            await _refund_turn(uid)
             raise HTTPException(status_code, f"Мастер временно недоступен ({err_msg})")
         data["narrative"] = _normalize_skill_paragraphs(data.get("narrative", ""))
         c, session, dig_gain = await h_story._apply_ai_memory_and_state(uid, c, session, prompt, data, True)
@@ -796,28 +945,16 @@ async def _execute_turn(req: ActionPayload, uid: int) -> dict[str, Any]:
         }
         roll_data = pre_roll
         # Ход списываем здесь: при pre_rolled стандартная ветка списания ниже не выполняется
-        ok, reason = await db.try_consume_turn(uid, config.is_dev(uid))
-        if not ok:
-            if reason == "global_cap_reached":
-                raise HTTPException(429, "Server free daily AI budget reached, try again tomorrow")
-            raise HTTPException(402, "Out of Spirituality turns")
+        await _consume_turn(uid)
     elif req.free_text:
-        ok, reason = await db.try_consume_turn(uid, config.is_dev(uid))
-        if not ok:
-            if reason == "global_cap_reached":
-                raise HTTPException(429, "Server free daily AI budget reached, try again tomorrow")
-            raise HTTPException(402, "Out of Spirituality turns")
+        await _consume_turn(uid)
         prefix_map = {"talk": "[Реплика/Диалог] ", "inspect": "[Осмотр Духовным зрением] ", "skill": "[Применение способности Пути] "}
         full_txt = prefix_map.get(req.intent, "") + req.free_text.strip()
         last_ctx = h_story._last_narrative_from_session(session)
         sk_key, dc, is_combat, action_summary = h_story._classify_free_text(full_txt, c, intent=req.intent or "act", context=last_ctx)
         picked = {"id": 99, "text": full_txt[:1000], "action_summary": action_summary, "skill": sk_key, "dc": dc, "combat": is_combat}
     elif not req.pre_rolled:
-        ok, reason = await db.try_consume_turn(uid, config.is_dev(uid))
-        if not ok:
-            if reason == "global_cap_reached":
-                raise HTTPException(429, "Server free daily AI budget reached, try again tomorrow")
-            raise HTTPException(402, "Out of Spirituality turns")
+        await _consume_turn(uid)
         options = session.get("options") or []
         picked = next((o for o in options if int(o.get("id", 0)) == (req.option_id or 0)), options[0] if options else None)
         if not picked:
@@ -883,7 +1020,7 @@ async def _execute_turn(req: ActionPayload, uid: int) -> dict[str, Any]:
         status_code = int(data.get("status") or 502)
         if status_code < 400 or status_code >= 600:
             status_code = 502
-        await db.refund_turn(uid, config.is_dev(uid))
+        await _refund_turn(uid)
         raise HTTPException(status_code, f"Мастер временно недоступен ({err_msg})")
     data["narrative"] = _normalize_skill_paragraphs(data.get("narrative", ""))
     c, session, dig_gain = await h_story._apply_ai_memory_and_state(uid, c, session, f"{action_prompt} [{roll_info}]", data, success)
@@ -994,6 +1131,9 @@ async def api_create_invoice(req: InvoicePayload, request: Request = None):
     if not _bot_instance:
         raise HTTPException(503, "Bot instance not attached")
     uid = _resolve_uid(req.user_id, request)
+    # Демо-аккаунты не имеют доступа к платным витринам: оплата им не создаётся.
+    if _is_demo_request() or is_demo_uid(uid):
+        raise HTTPException(403, "Demo sessions cannot make purchases")
     import h_shop
     packs = getattr(h_shop, "PACKS", {})
     pack_aliases = {"spark": "turns_40", "vessel": "artifact_box", "vip": "vip_30"}

@@ -1,8 +1,8 @@
-# Email to Yuewen: Pilot Licence Request
+# Dicefolio — email to Yuewen: pilot licence request
 
 **To:** zhaolei@yuewen.com
-**From:** [Your name], Founder, [Studio name]
-**Attachment policy:** no attachment on first contact; the video and demo are shared as private, non-indexed links on request only.
+**From:** Maxim Trynov, Independent Developer
+**Attachment policy:** no attachment on first contact; the video and the demo link are shared privately on request only.
 
 ---
 
@@ -12,10 +12,10 @@
 `Non-exclusive pilot licence request: AI text RPG adaptation of Lord of the Mysteries`
 
 **B (product-first):**
-`A playable, rules-driven AI Game Master for Lord of the Mysteries (private demo inside)`
+`A playable, rules-driven AI Game Master for Lord of the Mysteries (private demo on request)`
 
-**C (commercial-first):**
-`Revenue-share pilot: interactive fiction adaptation of your top IP, English + Chinese`
+**C (platform-first):**
+`Browser-based interactive fiction pilot for Lord of the Mysteries, English and Russian`
 
 > Recommended: **A**. It states the legal ask in the first line, so the reader knows within two seconds that this is a licensing conversation and not a fan-project notification.
 
@@ -25,42 +25,41 @@
 
 Dear Mr. Zhao,
 
-My name is [Your name] and I run [Studio name], a small independent studio building rule-driven interactive fiction. We have built a playable AI text RPG in the Lord of the Mysteries universe and we would like to license it properly before taking it any further publicly. This email is a request for a non-exclusive pilot licence, not a claim of any rights.
+My name is Maxim Trynov and I am an independent developer building rule-driven interactive fiction. I have built a playable AI text RPG in the Lord of the Mysteries universe and I would like to license it properly before taking it any further publicly. This email is a request for a non-exclusive pilot licence, not a claim of any rights.
 
-**What exists today.** A working vertical slice, not a mock-up. It runs as a Telegram Mini App with a companion bot, in both English and Russian, and it plays like a tabletop session rather than a chatbot: 22 Pathways, 10 Sequences from 9 to 0, point-buy character creation, a deterministic d20 layer that resolves every check, potion digestion through the Acting Method, Sealed Artifacts with real curses and drawbacks, tactical one-on-one combat, and a three-layer memory that keeps a chronicle of clues, NPCs and long-running consequences across sessions. The AI narrates; it never decides outcomes. Dice, statistics and inventory are handled by deterministic code, which is what keeps the world coherent over dozens of sessions instead of drifting after ten messages.
+**What exists today.** A working vertical slice, not a mock-up. The primary product is a browser-based web RPG: the player opens a URL on a desktop or mobile browser, creates a character and plays a live session with an AI Game Master. There is no client to install, and English is the default interface language. A companion Telegram Mini App with a bot runs on the same backend and the same game engine, as an additional channel for community and social play. The two front ends are designed to share a unified engine and campaign infrastructure.
 
-**Why this is built for adaptation.** The engine is world-agnostic by design. Canon is a data pack, not hard-coded strings: pathways, sequences, artefacts, locations, tone prompts and terminology all live in a swappable module. A second, fully original Victorian-occult world already ships on the same engine with identical numerical balance, which is how we know a new IP can be onboarded without touching game logic. A Chinese-language pack is a translation and content task, not an engineering project.
+It plays like a tabletop session rather than a chatbot: 22 Pathways, 10 Sequences from 9 to 0, point-buy character creation, a deterministic d20 layer that resolves every check, potion digestion through the Acting Method, Sealed Artifacts with real curses and drawbacks, tactical one-on-one combat, and a three-layer memory that keeps a chronicle of clues, NPCs and long-running consequences across sessions. The AI narrates; it never decides outcomes. Dice, statistics and inventory are handled by deterministic code, which is what keeps the world coherent over dozens of sessions instead of drifting after ten messages.
 
-**The commercial proposal.** A 90-day non-exclusive pilot covering English-language distribution only, with the option to extend to Chinese. No minimum guarantee and no upfront fee. We are asking for permission, not for capital. In exchange we propose a revenue share on net revenue after platform fees, and we are open to either of two structures:
+**Why this is built for adaptation.** The engine is world-agnostic by design. Canon is a data pack, not hard-coded strings: pathways, sequences, artefacts, locations, tone prompts and terminology are separated from the game logic into a swappable module. Onboarding a different IP is therefore a content task rather than an engineering rewrite. The build is ready in English and Russian today. A Chinese-language pack is not started; I would treat it as a later stage, only with your participation and editorial control over the wording.
 
-1. **50 / 50 split** for the pilot period, with the licensor's share stepping up past an agreed revenue threshold; or
-2. **A tiered split weighted toward the licensor from the first dollar** (for example 40 / 60 in your favour), in exchange for a longer exclusivity window after the pilot converts.
+**The commercial proposal.** A 90-day non-exclusive pilot covering English-language distribution, with the option to extend to Russian and to other languages if the pilot works. No minimum guarantee and no upfront fee. I am asking for permission, not for capital. In exchange I propose a revenue share on net revenue after platform fees, and I would rather agree the exact commercial terms in conversation than dictate a split in a first email.
 
-All characters, place names, terminology and story content remain yours. We would submit every piece of user-facing copy and every prompt template for review, and we would ship an approval gate so that no world text goes live without sign-off. If the pilot does not work for you, the licence simply lapses and the build comes down; nothing about it is destructive to the IP.
+On editorial control: every piece of user-facing copy and every system prompt is text I write and can submit for review. I am prepared to agree a review process with you before any public release, and to make no world text live without your sign-off. All characters, place names, terminology and story content remain yours. If the pilot does not work for you, the licence simply lapses and the build comes down; nothing about it is destructive to the IP.
 
 **What I am asking for.** Thirty minutes with you or the colleague who handles interactive licensing, and permission to send two private items beforehand:
 
-- a **90-second screen recording** of an actual session (character creation, opening scene, a free-text action resolved by a d20 roll, a passive skill firing, inventory) recorded on a staging build;
-- a **private demo access** with a single-use code, valid for 72 hours.
+- a **90-second screen recording** of an actual browser session (character creation, opening scene, a free-text action resolved by a live d20 roll, a passive skill firing, journal and inventory updating);
+- a **private demo link** — a single token, valid for 72 hours and capped at 25 AI turns, that opens an isolated demo account in a normal browser with no Telegram account required.
 
-Neither item is published, indexed or linked from any public page, and the recording is watermarked with the recipient's name. I will not share either one with anyone else without your written consent.
+Neither item is published, indexed or linked from any public page, and the recording is watermarked with the recipient's name. I will not share either one with anyone else without your written consent. The demo token can be revoked at any moment.
 
 I understand this is an unsolicited approach and that licensing decisions move slowly. If the answer is no, or if the rightsholder for interactive adaptation sits elsewhere in the group, I would be grateful for a one-line pointer in the right direction. I would rather ask once and be told than guess.
 
 Thank you for your time.
 
 Kind regards,
-[Your name]
-Founder, [Studio name]
-[email] · [telegram] · [studio legal entity, country]
-[website]
+Maxim Trynov
+Independent Developer
+creatureofnight.online · reply to this address
 
 ---
 
 ## Notes before sending
 
-- **Send from a company domain**, not a free mailbox. First contact from a personal address reads as a fan project.
+- **Send from a domain mailbox tied to the product site**, not a throwaway free address. First contact from a disposable mailbox reads as a fan project.
 - **Do not attach the deck.** Offer it. The body already contains the pitch; the deck is the reward for a reply.
-- **Keep the watermarked video private.** A public link to a playable Lord of the Mysteries product is the single fastest way to turn a licensing conversation into a takedown conversation.
-- **Follow up once**, after 10 working days, replying in the same thread with one new fact (for example the Chinese-language pack status). Do not follow up twice.
+- **Keep the video and the demo link private.** A public link to a playable Lord of the Mysteries product is the single fastest way to turn a licensing conversation into a takedown conversation.
+- **Issue the demo token per recipient** with `python create_demo_token.py --label "<name>" --hours 72 --turns 25`, and revoke it when the window closes.
+- **Follow up once**, after 10 working days, replying in the same thread with one new fact (for example the current state of the automated test suite or a fresh recording). Do not follow up twice.
 - **Have the fallback ready.** If interactive rights are held elsewhere, the same email works with the rights-holder named in the reply; only the first paragraph changes.

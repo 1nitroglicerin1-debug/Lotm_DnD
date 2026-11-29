@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lord of the Mysteries: AI Text RPG Pilot Licence</title>
+<title>Lord of the Mysteries: AI Text RPG — Pilot Licence</title>
 <style>
   :root {
     --ink: #f0ece4;
-    --ink-dim: #d6cfc2;
+    --ink-dim: #d8d1c5;
     --ink-mute: #b6aea2;
     --bg: #0e0f12;
     --panel: #15171b;
@@ -44,6 +44,16 @@
   }
 
   /* ---------- Header ---------- */
+  /* ---------- Brand ---------- */
+  .brand-row { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; line-height: 1; }
+  .brand-mark { width: 20px; height: 20px; display: block; flex: none; }
+  .brand-mark svg { width: 20px; height: 20px; display: block; }
+  .brand-word {
+    font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+    line-height: 1; display: block;
+  }
+
   header.head { border-bottom: 1px solid var(--line); padding-bottom: 34px; }
 
   .kicker {
@@ -156,6 +166,54 @@
     color: var(--ink-dim);
   }
 
+  /* ---------- Platform flow ---------- */
+  .platforms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .platform {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+  .platform.primary { border-left: 2px solid var(--accent); }
+  .platform .role {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 7px;
+  }
+  .platform h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .platform p { margin: 0; font-size: 13.5px; line-height: 1.55; }
+
+  .flow-link {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 0 0 16px;
+  }
+  .flow-core {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 18px 22px;
+    text-align: center;
+  }
+  .flow-core strong { display: block; font-size: 15px; color: var(--ink); margin-bottom: 5px; }
+  .flow-core span { font-size: 13.5px; color: var(--ink-dim); }
+
   /* ---------- Pillars ---------- */
   .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .pillar {
@@ -172,32 +230,6 @@
     letter-spacing: 0.01em;
   }
   .pillar p { margin: 0; font-size: 13.5px; line-height: 1.55; }
-
-  /* ---------- Two options ---------- */
-  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 4px; }
-  .option {
-    background: var(--panel-2);
-    border: 1px solid var(--line);
-    border-left: 2px solid var(--accent);
-    border-radius: 5px;
-    padding: 18px 20px;
-  }
-  .option .tag {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: block;
-    margin-bottom: 8px;
-  }
-  .option .split {
-    font-family: var(--serif);
-    font-size: 26px;
-    color: var(--ink);
-    line-height: 1.1;
-    margin-bottom: 8px;
-  }
-  .option p { font-size: 13.5px; margin: 0; }
 
   /* ---------- Risk list ---------- */
   ul.risks { list-style: none; margin: 0; padding: 0; }
@@ -279,15 +311,15 @@
     h1 { font-size: 25pt; }
     .subtitle { font-size: 11.5pt; color: #3d4249; }
     .kicker, .meta-item .label, .sec-head .eyebrow, th, caption { color: #6b7078; }
-    .sec-head .eyebrow { color: #8a6a0d; }
+    .sec-head .eyebrow, .platform .role { color: #8a6a0d; }
     h2 { font-size: 14.5pt; }
-    p, td, ul.risks li, .ask ol { color: #2b3038; }
-    p strong, li strong, td:first-child, .pillar h3, .option .split { color: #14161a; }
+    p, td, ul.risks li, .ask ol, .flow-core span { color: #2b3038; }
+    p strong, li strong, td:first-child, .pillar h3, .platform h3, .flow-core strong { color: #14161a; }
     section { padding: 16px 0; border-bottom: 1px solid #dfe1e5; page-break-inside: avoid; }
     header.head { border-bottom: 1px solid #c9ccd1; padding-bottom: 16px; }
-    .pillar, .option { background: #f6f7f8; border: 1px solid #d8dbe0; }
-    .option { border-left: 2px solid #8a6a0d; }
-    .option .tag, .meta-item .value a, td a { color: #8a6a0d; }
+    .pillar, .platform, .flow-core { background: #f6f7f8; border: 1px solid #d8dbe0; }
+    .platform.primary { border-left: 2px solid #8a6a0d; }
+    .meta-item .value a, td a { color: #8a6a0d; }
     .ask { background: #fbf6e6; border: 1px solid #e3d3a3; }
     .ask p { color: #14161a; }
     ul.risks li::before { background: #8a6a0d; }
@@ -302,7 +334,8 @@
     .sheet { padding: 40px 22px 48px; }
     h1 { font-size: 30px; }
     .meta-grid { grid-template-columns: 1fr; gap: 14px; }
-    .pillars, .options { grid-template-columns: 1fr; }
+    .pillars, .platforms { grid-template-columns: 1fr; }
+    .spec-row { grid-template-columns: 1fr; gap: 4px; }
     footer.foot { flex-direction: column; gap: 8px; }
     table { font-size: 13px; }
     th, td { padding: 9px 10px 9px 0; }
@@ -313,10 +346,14 @@
 <main class="sheet">
 
   <header class="head">
-    <p class="kicker">Pilot licence proposal · Interactive fiction</p>
+    <p class="kicker">Pilot licence proposal · Browser-based interactive fiction</p>
+    <div class="brand-row">
+      <span class="brand-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="#c9a86a" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="M16.00 8.70L16.00 5.74M16.00 8.70L22.71 9.62M16.00 8.70L20.15 15.88M16.00 8.70L9.29 9.62M16.00 8.70L11.85 15.88M16.00 5.74L22.71 9.62M16.00 5.74L9.29 9.62M22.71 9.62L22.71 17.36M22.71 9.62L20.15 15.88M22.71 17.36L20.15 15.88M22.71 17.36L16.00 21.24M20.15 15.88L11.85 15.88M20.15 15.88L16.00 21.24M9.29 9.62L11.85 15.88M9.29 9.62L9.29 17.36M11.85 15.88L16.00 21.24M11.85 15.88L9.29 17.36M16.00 21.24L9.29 17.36M4.97 13.12L1.60 21.18M27.03 13.12L30.40 21.18M1.60 21.18L16.00 26.26M30.40 21.18L16.00 26.26M6.64 13.58L4.30 20.45M25.36 13.58L27.70 20.45M4.30 20.45L16.00 26.26M27.70 20.45L16.00 26.26M4.97 13.12L6.64 13.58M27.03 13.12L25.36 13.58M16.00 21.24L16.00 26.26"/></svg></span>
+      <span class="brand-word">Dicefolio</span>
+    </div>
     <h1>Lord of the Mysteries: AI Text RPG</h1>
     <p class="subtitle">
-      A rules-driven AI Game Master that turns the novel into a playable tabletop campaign.
+      A rules-driven AI Game Master that turns the novel into a playable campaign in a web browser.
       The model narrates; deterministic code resolves every dice roll, so the world holds together
       for dozens of sessions instead of drifting after ten messages.
     </p>
@@ -327,11 +364,11 @@
       </div>
       <div class="meta-item">
         <span class="label">Submitted by</span>
-        <span class="value">[Your name], Founder, [Studio name]</span>
+        <span class="value">Maxim Trynov, Independent Developer</span>
       </div>
       <div class="meta-item">
-        <span class="label">Contact</span>
-        <span class="value"><a href="mailto:[email]">[email]</a> · [telegram]</span>
+        <span class="label">Product</span>
+        <span class="value"><a href="https://creatureofnight.online">creatureofnight.online</a></span>
       </div>
     </div>
   </header>
@@ -339,6 +376,35 @@
   <section>
     <div class="sec-head">
       <span class="eyebrow">Section 01</span>
+      <h2>Multi-Platform Distribution</h2>
+    </div>
+    <div class="platforms">
+      <div class="platform primary">
+        <span class="role">Primary</span>
+        <h3>Web Platform — desktop &amp; mobile browser</h3>
+        <p>International audience. No client to install. English interface by default, shareable private demo links for reviewers and partners.</p>
+      </div>
+      <div class="platform">
+        <span class="role">Community channel</span>
+        <h3>Telegram Mini App &amp; Companion Bot</h3>
+        <p>CIS audience, social play, in-chat onboarding. Runs on the same self-hosted backend.</p>
+      </div>
+    </div>
+    <p class="flow-link">↓ both connect to ↓</p>
+    <div class="flow-core">
+      <strong>Shared rules-driven engine</strong>
+      <span>One backend, one rules engine, one content pack per world</span>
+    </div>
+    <p class="table-footnote">
+      The browser build is the primary product; the Telegram layer is the distribution and community
+      channel on top of the same core. The two front ends are designed to share a unified engine and
+      campaign infrastructure.
+    </p>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 02</span>
       <h2>The failure mode of AI fiction, and what replaces it</h2>
     </div>
     <p class="lede">Most AI story apps impress for five minutes and are abandoned by day two. Retention is a systems problem, not a prompt problem.</p>
@@ -370,7 +436,7 @@
 
   <section>
     <div class="sec-head">
-      <span class="eyebrow">Section 02</span>
+      <span class="eyebrow">Section 03</span>
       <h2>Our answer: the AI narrates, the code plays the game</h2>
     </div>
     <div class="pillars">
@@ -380,7 +446,7 @@
       </div>
       <div class="pillar">
         <h3>Canon as data, not prompts</h3>
-        <p>22 Pathways, 10 Sequences from 9 to 0, acting principles, artefacts and curses live in a swappable content pack.</p>
+        <p>22 Pathways, 10 Sequences from 9 to 0, acting principles, artefacts and curses live in a swappable content module, separated from game logic.</p>
       </div>
       <div class="pillar">
         <h3>Real progression</h3>
@@ -395,7 +461,7 @@
 
   <section>
     <div class="sec-head">
-      <span class="eyebrow">Section 03</span>
+      <span class="eyebrow">Section 04</span>
       <h2>What already exists</h2>
     </div>
     <table>
@@ -404,89 +470,81 @@
         <tr><th>Component</th><th>Status</th></tr>
       </thead>
       <tbody>
-        <tr><td>Engine, rules, combat, economy</td><td>Shipped and running</td></tr>
-        <tr>
-          <td>Character creation: 22 Pathways, point-buy</td>
-          <td>Shipped</td>
-        </tr>
-        <tr><td>Telegram Mini App and companion bot</td><td>Live on a staging deployment</td></tr>
-        <tr><td>Bilingual English and Russian</td><td>Shipped</td></tr>
-        <tr><td>Second original world on the same engine</td><td>Shipped, proof of portability</td></tr>
-        <tr><td>Automated test suites: content contract, parity, economy</td><td>Green on both worlds</td></tr>
-        <tr><td>Chinese-language content pack</td><td>Not started. This is what a pilot would fund.</td></tr>
+        <tr><td>Engine, rules, combat, economy</td><td>Built and running</td></tr>
+        <tr><td>Browser-based web RPG (desktop &amp; mobile, no install)</td><td>Built; private demo links available</td></tr>
+        <tr><td>Character creation (22 Pathways, point-buy)</td><td>Built</td></tr>
+        <tr><td>Telegram Mini App &amp; companion bot</td><td>Built; same backend and engine</td></tr>
+        <tr><td>English and Russian interfaces</td><td>Built</td></tr>
+        <tr><td>Lord of the Mysteries content and lore</td><td>Held in a swappable content module, separate from game logic</td></tr>
+        <tr><td>Automated test suites (economy, payments, rules, combat, content contract, demo access)</td><td>Passing</td></tr>
+        <tr><td>Chinese-language content pack</td><td>Not started; a later stage, only with the rightsholder's participation and editorial control</td></tr>
       </tbody>
     </table>
-    <p class="table-footnote">The second world is the commercially relevant fact: on-boarding a new IP is a content and translation task, not new engineering.</p>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <span class="eyebrow">Section 04</span>
-      <h2>The proposal</h2>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Structure</span>
-      <p class="spec-value">A 90-day non-exclusive pilot, English-language distribution only, with an option to extend to Chinese on conversion. No minimum guarantee and no upfront fee are requested.</p>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Economics</span>
-      <p class="spec-value">Revenue share on net revenue after platform fees, in either of two shapes:</p>
-    </div>
-    <div class="options">
-      <div class="option">
-        <span class="tag">Option A · flat pilot</span>
-        <div class="split">50 / 50</div>
-        <p>Licensor share steps up once revenue passes an agreed threshold. Simplest to administer during a trial period.</p>
-      </div>
-      <div class="option">
-        <span class="tag">Option B · licensor-weighted</span>
-        <div class="split">60 / 40</div>
-        <p>Weighted toward the licensor from the first unit, in exchange for a longer exclusivity window after the pilot converts.</p>
-      </div>
-    </div>
-    <div class="spec-row">
-      <span class="spec-label">Approval</span>
-      <p class="spec-value">Every user-facing string and prompt template is submitted for review, with a gate that prevents unpublished world text from reaching players. All characters, names, terminology and story content remain the licensor's.</p>
-    </div>
+    <p class="table-footnote">
+      The content separation matters commercially: onboarding a new IP is a content and localisation
+      task, not new engineering.
+    </p>
   </section>
 
   <section>
     <div class="sec-head">
       <span class="eyebrow">Section 05</span>
-      <h2>Why the downside is small</h2>
+      <h2>The proposal</h2>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">Structure</div>
+      <div class="spec-value">90-day non-exclusive pilot, English-language distribution, with an option to extend to Russian and other languages on conversion.</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">Economics</div>
+      <div class="spec-value">Revenue share on net revenue after platform fees. No minimum guarantee requested. The exact split is best agreed in conversation rather than fixed in a first document.</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">Editorial control</div>
+      <div class="spec-value">Every user-facing string and every system prompt is written as reviewable text. I am prepared to agree a review process with you before any public release, so that no world text goes live without your sign-off.</div>
+    </div>
+    <div class="spec-row">
+      <div class="spec-label">What stays yours</div>
+      <div class="spec-value">All characters, names, terminology and story content. I am licensing the right to build an adaptation; I do not claim derivative ownership of the underlying work.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <span class="eyebrow">Section 06</span>
+      <h2>Why this is low risk for the licensor</h2>
     </div>
     <ul class="risks">
-      <li><strong>Non-exclusive.</strong> No opportunity cost against other interactive partners.</li>
-      <li><strong>No upfront payment.</strong> Development cost is carried by the studio.</li>
-      <li><strong>Reversible.</strong> If the pilot lapses, the build comes down; the IP is unaffected.</li>
-      <li><strong>Approval-gated.</strong> No unreviewed canon reaches a player.</li>
+      <li><strong>Non-exclusive.</strong> No opportunity cost on other partners.</li>
+      <li><strong>No upfront payment requested.</strong> I carry the development cost.</li>
+      <li><strong>Reversible.</strong> The pilot lapses and the build comes down; demo tokens are revoked in one command.</li>
+      <li><strong>Editorially controlled.</strong> No unreviewed canon reaches players.</li>
       <li><strong>Private by default.</strong> No public marketing of the licensed build without written consent.</li>
     </ul>
   </section>
 
   <section>
     <div class="sec-head">
-      <span class="eyebrow">Section 06</span>
-      <h2>The ask</h2>
+      <span class="eyebrow">Section 07</span>
+      <h2>What I am asking for now</h2>
     </div>
     <div class="ask">
-      <p>Thirty minutes with the colleague who owns interactive licensing, and permission to send two private items beforehand:</p>
+      <p>Thirty minutes with the person who owns interactive licensing, and permission to send two private items beforehand:</p>
       <ol>
-        <li>A <strong>90-second watermarked screen recording</strong> of an actual session: character creation, opening scene, a free-text action resolved by a d20 roll, a passive skill firing, inventory.</li>
-        <li>A <strong>72-hour single-use demo access</strong> to a staging build.</li>
+        <li>a <strong>90-second watermarked screen recording</strong> of a real browser session;</li>
+        <li>a <strong>72-hour demo link, capped at 25 AI turns</strong>, opening an isolated demo account in a normal browser with no Telegram account required.</li>
       </ol>
+      <p style="margin:12px 0 0">Neither is published or indexed. Both are shared with the named recipient only, and the demo token can be revoked at any time.</p>
     </div>
-    <p style="margin-top:14px;">Neither item is published, indexed or linked from a public page, and the recording is watermarked with the recipient's name. Neither will be shared with anyone else without written consent.</p>
   </section>
 
   <footer class="foot">
     <div>
-      <span class="name">[Your name]</span> · Founder, [Studio name]<br>
-      [email] · [telegram]
+      <div class="name">Maxim Trynov · Independent Developer</div>
+      <div>Browser-based AI RPG · creatureofnight.online</div>
     </div>
     <div>
-      [Studio legal entity, country]<br>
-      [website]
+      Next step: reply with a time window and the private demo link follows the same day.
     </div>
   </footer>
 
