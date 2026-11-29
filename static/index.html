@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dicefolio</title>
 <meta name="description" id="page-desc" content="Нейросетевая текстовая RPG: расследования, проверки навыков и пошаговые схватки.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C%2010%29%22%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M16.8%2C24%20L12%2C22.2%20L4%2C43.2%20L40%2C56%20L76%2C43.2%20L68%2C22.2%20L63.2%2C24%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q27%2C46%2010.2%2C41.2%20L18.6%2C19.2%20L20.4%2C19.9%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q53%2C46%2069.8%2C41.2%20L61.4%2C19.2%20L59.6%2C19.9%22%2F%3E%3Cline%20stroke-width%3D%222.8%22%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2240%22%20y2%3D%2256%22%2F%3E%3Cpolygon%20stroke-width%3D%222.8%22%20points%3D%2240%2C4%2056.8%2C13.8%2056.8%2C33.2%2040%2C43%2023.2%2C33.2%2023.2%2C13.8%22%2F%3E%3Cg%20stroke-width%3D%222%22%3E%3Cpolygon%20points%3D%2240%2C12.2%2050.2%2C29.8%2029.8%2C29.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2233.2%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2233.2%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C%2010%29%22%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M16.8%2C24%20L12%2C22.2%20L4%2C43.2%20L40%2C56%20L76%2C43.2%20L68%2C22.2%20L63.2%2C24%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q27%2C46%2010.2%2C41.2%20L18.6%2C19.2%20L20.4%2C19.9%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q53%2C46%2069.8%2C41.2%20L61.4%2C19.2%20L59.6%2C19.9%22%2F%3E%3Cline%20stroke-width%3D%222.8%22%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2240%22%20y2%3D%2256%22%2F%3E%3Cpolygon%20stroke-width%3D%222.8%22%20points%3D%2240%2C4%2056.8%2C13.8%2056.8%2C33.2%2040%2C43%2023.2%2C33.2%2023.2%2C13.8%22%2F%3E%3Cg%20stroke-width%3D%222%22%3E%3Cpolygon%20points%3D%2240%2C12.2%2050.2%2C29.8%2029.8%2C29.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2233.2%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2233.2%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C%2010%29%22%3E%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M16.7%2C25%20L11%2C23.2%20L3.5%2C44%20L40%2C56.5%20L76.5%2C44%20L69%2C23.2%20L63.3%2C25%22%2F%3E%0A%20%20%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M40%2C47.5%20Q27%2C40.5%2011.5%2C39.5%20L18.5%2C20%20L21.5%2C21%22%2F%3E%0A%20%20%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M40%2C47.5%20Q53%2C40.5%2068.5%2C39.5%20L61.5%2C20%20L58.5%2C21%22%2F%3E%0A%20%20%3Cline%20stroke-width%3D%222.6%22%20x1%3D%2240%22%20y1%3D%2237%22%20x2%3D%2240%22%20y2%3D%2256.5%22%2F%3E%0A%20%20%3Cpolygon%20stroke-width%3D%222.6%22%20points%3D%2240%2C4%2054.5%2C12.3%2054.5%2C28.7%2040%2C37%2025.5%2C28.7%2025.5%2C12.3%22%2F%3E%0A%20%20%3Cg%20stroke-width%3D%221.8%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2240%2C11.2%2048.8%2C26.2%2031.2%2C26.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%2211.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2225.5%22%20y1%3D%2212.3%22%20x2%3D%2240%22%20y2%3D%2211.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2254.5%22%20y1%3D%2212.3%22%20x2%3D%2240%22%20y2%3D%2211.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2225.5%22%20y1%3D%2212.3%22%20x2%3D%2231.2%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2254.5%22%20y1%3D%2212.3%22%20x2%3D%2248.8%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2225.5%22%20y1%3D%2228.7%22%20x2%3D%2231.2%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2254.5%22%20y1%3D%2228.7%22%20x2%3D%2248.8%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2240%22%20y1%3D%2237%22%20x2%3D%2231.2%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2240%22%20y1%3D%2237%22%20x2%3D%2248.8%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C%2010%29%22%3E%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M16.7%2C25%20L11%2C23.2%20L3.5%2C44%20L40%2C56.5%20L76.5%2C44%20L69%2C23.2%20L63.3%2C25%22%2F%3E%0A%20%20%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M40%2C47.5%20Q27%2C40.5%2011.5%2C39.5%20L18.5%2C20%20L21.5%2C21%22%2F%3E%0A%20%20%3Cpath%20stroke-width%3D%222.6%22%20d%3D%22M40%2C47.5%20Q53%2C40.5%2068.5%2C39.5%20L61.5%2C20%20L58.5%2C21%22%2F%3E%0A%20%20%3Cline%20stroke-width%3D%222.6%22%20x1%3D%2240%22%20y1%3D%2237%22%20x2%3D%2240%22%20y2%3D%2256.5%22%2F%3E%0A%20%20%3Cpolygon%20stroke-width%3D%222.6%22%20points%3D%2240%2C4%2054.5%2C12.3%2054.5%2C28.7%2040%2C37%2025.5%2C28.7%2025.5%2C12.3%22%2F%3E%0A%20%20%3Cg%20stroke-width%3D%221.8%22%3E%0A%20%20%20%20%3Cpolygon%20points%3D%2240%2C11.2%2048.8%2C26.2%2031.2%2C26.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%2211.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2225.5%22%20y1%3D%2212.3%22%20x2%3D%2240%22%20y2%3D%2211.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2254.5%22%20y1%3D%2212.3%22%20x2%3D%2240%22%20y2%3D%2211.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2225.5%22%20y1%3D%2212.3%22%20x2%3D%2231.2%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2254.5%22%20y1%3D%2212.3%22%20x2%3D%2248.8%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2225.5%22%20y1%3D%2228.7%22%20x2%3D%2231.2%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2254.5%22%20y1%3D%2228.7%22%20x2%3D%2248.8%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2240%22%20y1%3D%2237%22%20x2%3D%2231.2%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%20%20%3Cline%20x1%3D%2240%22%20y1%3D%2237%22%20x2%3D%2248.8%22%20y2%3D%2226.2%22%2F%3E%0A%20%20%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#0a0b0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1728,6 +1728,62 @@ header.top { position: fixed; z-index: 50; }
   }
   #composer footer.composer-send { margin-top: 4px; }
 }
+
+/* ==========================================================================
+   ФИНАЛЬНАЯ ПОЛИРОВКА · 1280×720
+   Цель: стартовая сцена целиком помещается в #reader (первая строка и верх
+   буквицы не срезаны), док решений и композер полностью во вьюпорте,
+   нижний край правой панели не подрезает строку «+ Остальные навыки».
+   Никаких transform/теней/градиентов в :hover/:active здесь нет.
+   ========================================================================== */
+
+/* 0) Бренд-знак: пропорции 42×32 под viewBox 80×60. */
+.brand-mark { width: 42px; height: 32px; flex-shrink: 0; }
+
+/* 1) Сцена: чистый текст без лишних вертикальных отступов карточки. */
+.entry.entry-scene,
+.entry.entry-scene.current,
+.entry.entry-scene.past {
+  padding: 4px 0 8px 0;
+}
+
+/* 2) Буквица: не срезаем верх «Т» при скролле. */
+.entry-scene.current p:first-of-type::first-letter {
+  padding-top: 7px; margin-top: 2px; margin-bottom: -6px;
+}
+
+@media (min-width: 900px) {
+  /* 3) Заголовок главы — компактный. */
+  .feed-col > .scene-head,
+  .feed-col > .chapter-head {
+    padding: 8px 0 8px 0;
+    margin-bottom: 4px;
+  }
+  .scene-arc { font-size: 21px; line-height: 1.25; }
+  .scene-location { margin-top: 4px; }
+
+  /* 4) Подпись «Свободный ход» больше не наезжает на рамку вкладки. */
+  #composer h3 { display: none; }
+
+  /* 5) Карточки действий — компактные, без скролла у #options. */
+  #options .opt,
+  #options .choice-btn,
+  .opt, .choice-btn {
+    padding: 6px 12px;
+    margin-bottom: 4px;
+  }
+
+  /* 6) Правая панель: нижний воздух и поджатые промежутки между карточками. */
+  #panel { padding-bottom: 18px; }
+  .hero-head { margin-bottom: 12px; padding-bottom: 12px; }
+  .vitals { margin-bottom: 11px; }
+  .block.stat-block { padding: 9px 10px 8px; }
+  .stat-block .abil { margin: 6px 0 0; }
+  .stat-cell { padding: 6px 2px 5px; }
+  .skill-list { gap: 2px; }
+  .skill-row { padding: 5px 10px; }
+  details.more summary { margin-top: 5px; padding: 3px 0; }
+}
 </style>
 </head>
 <body>
@@ -1744,23 +1800,23 @@ header.top { position: fixed; z-index: 50; }
 
 <header class="top">
 <div class="brand" id="brand">
-<svg class="brand-mark" id="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" width="38" height="28" fill="none" stroke="#c9a86a" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false">
-  <path stroke-width="2.2" d="M16.8,24 L12,22.2 L4,43.2 L40,56 L76,43.2 L68,22.2 L63.2,24"/>
-  <path stroke-width="2.2" d="M40,55.5 Q27,46 10.2,41.2 L18.6,19.2 L20.4,19.9"/>
-  <path stroke-width="2.2" d="M40,55.5 Q53,46 69.8,41.2 L61.4,19.2 L59.6,19.9"/>
-  <line stroke-width="2.2" x1="40" y1="43" x2="40" y2="56"/>
-  <polygon stroke-width="2.2" points="40,4 56.8,13.8 56.8,33.2 40,43 23.2,33.2 23.2,13.8"/>
-  <g stroke-width="1.65">
-    <polygon points="40,12.2 50.2,29.8 29.8,29.8"/>
-    <line x1="40" y1="4" x2="40" y2="12.2"/>
-    <line x1="23.2" y1="13.8" x2="40" y2="12.2"/>
-    <line x1="56.8" y1="13.8" x2="40" y2="12.2"/>
-    <line x1="23.2" y1="13.8" x2="29.8" y2="29.8"/>
-    <line x1="56.8" y1="13.8" x2="50.2" y2="29.8"/>
-    <line x1="23.2" y1="33.2" x2="29.8" y2="29.8"/>
-    <line x1="56.8" y1="33.2" x2="50.2" y2="29.8"/>
-    <line x1="40" y1="43" x2="29.8" y2="29.8"/>
-    <line x1="40" y1="43" x2="50.2" y2="29.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" fill="none" stroke="#c9a86a" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false" class="brand-mark" id="brand-mark" width="42" height="32">
+  <path stroke-width="2.2" d="M16.7,25 L11,23.2 L3.5,44 L40,56.5 L76.5,44 L69,23.2 L63.3,25"/>
+  <path stroke-width="2.2" d="M40,47.5 Q27,40.5 11.5,39.5 L18.5,20 L21.5,21"/>
+  <path stroke-width="2.2" d="M40,47.5 Q53,40.5 68.5,39.5 L61.5,20 L58.5,21"/>
+  <line stroke-width="2.2" x1="40" y1="37" x2="40" y2="56.5"/>
+  <polygon stroke-width="2.0" points="40,4 54.5,12.3 54.5,28.7 40,37 25.5,28.7 25.5,12.3"/>
+  <g stroke-width="1.4">
+    <polygon points="40,11.2 48.8,26.2 31.2,26.2"/>
+    <line x1="40" y1="4" x2="40" y2="11.2"/>
+    <line x1="25.5" y1="12.3" x2="40" y2="11.2"/>
+    <line x1="54.5" y1="12.3" x2="40" y2="11.2"/>
+    <line x1="25.5" y1="12.3" x2="31.2" y2="26.2"/>
+    <line x1="54.5" y1="12.3" x2="48.8" y2="26.2"/>
+    <line x1="25.5" y1="28.7" x2="31.2" y2="26.2"/>
+    <line x1="54.5" y1="28.7" x2="48.8" y2="26.2"/>
+    <line x1="40" y1="37" x2="31.2" y2="26.2"/>
+    <line x1="40" y1="37" x2="48.8" y2="26.2"/>
   </g>
 </svg>
 <span class="brand-name" id="brand-name">DICEFOLIO</span>
