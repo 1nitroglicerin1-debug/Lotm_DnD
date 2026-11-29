@@ -274,9 +274,15 @@ input, textarea { font: inherit; color: var(--paper); }
   background: rgba(5,6,9,0.92); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.3s;
 }
 .modal.on { opacity: 1; pointer-events: auto; }
+.modal { overflow-y: auto; padding: 20px 0; }
 .modal-body {
   width: 90vw; max-width: 520px; max-height: 85vh; overflow-y: auto; background: var(--card);
   border: 1px solid var(--brass); border-radius: 8px; padding: 24px; box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+  margin: auto; flex: 0 0 auto;
+}
+.modal-body .modal-head {
+  position: sticky; top: -24px; z-index: 2; margin: -24px -24px 18px; padding: 16px 24px 12px;
+  background: var(--card); border-bottom: 1px solid var(--line);
 }
 .modal-body::-webkit-scrollbar { width: 6px; }
 .modal-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
@@ -320,6 +326,7 @@ input, textarea { font: inherit; color: var(--paper); }
 .wz-card.sel { border-color: var(--brass); background: rgba(200,164,93,0.12); }
 .wz-card h4 { margin: 0 0 4px; font-size: 16px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .wz-card p { font-size: 13px; color: #d4cebe; margin: 0; line-height: 1.4; word-break: break-word; }
+.wz-card p .num { color: var(--brass); font-weight: 600; }
 .wz-detail { background: rgba(200,164,93,0.08); border: 1px solid var(--brass); border-radius: var(--r); padding: 16px; margin-bottom: 16px; }
 .wz-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
 .stat-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
@@ -911,7 +918,7 @@ body { background: radial-gradient(ellipse at 50% -10%, #19140b 0%, var(--ink) 6
 <div class="wz-layout"><div class="wz-main">
 <div class="wz-step active" data-step="1">
 <h3>Выберите Путь</h3>
-<input type="search" id="wz-search" placeholder="Поиск по 22 Путям…" style="width:100%;min-height:40px;padding:0 12px;margin-bottom:12px;background:var(--ink);border:1px solid var(--line);border-radius:var(--r)">
+<input type="search" id="wz-search" placeholder="Поиск по названию пути…" aria-label="Поиск пути" style="width:100%;min-height:40px;padding:0 12px;margin-bottom:12px;background:#0b0c10;color:#e6dec8;border:1px solid var(--line);border-radius:var(--r)">
 <div class="wz-grid" id="wz-paths"></div>
 <div id="wz-path-detail" class="wz-detail hidden"></div>
 </div>
