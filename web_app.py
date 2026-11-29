@@ -511,16 +511,18 @@ async def api_quick_build(req: QuickBuildPayload, request: Request = None):
     await db.update_character(uid, **char_data)
 
     regs = getattr(lotm, "STARTING_REGIONS", {})
+    default_location = meta.get("default_location_ru", "")
+    default_arc = meta.get("default_arc_ru", "")
     reg_info = regs.get(req.region) or {
-        "location": meta.get("default_location_ru", "Тинген, улица Железного Креста"),
-        "arc_ru": meta.get("default_arc_ru", "Туман над Тингеном"),
+        "location": default_location,
+        "arc_ru": default_arc,
     }
     await db.get_story_session(uid)
     await db.update_story_session(
         uid,
         turns_left=config.WELCOME_TURNS,
         fate_tokens=2,
-        location=reg_info.get("location") or meta.get("default_location_ru", "Тинген"),
+        location=reg_info.get("location") or default_location,
         current_arc=reg_info.get("arc_ru", ""),
         summary=(f"Начал путь как {seq_title}. " + (f"Личная анкета игрока: {bio_text[:400]}." if bio_text else "")).strip(),
         clues=[

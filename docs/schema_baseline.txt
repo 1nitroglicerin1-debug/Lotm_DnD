@@ -1,0 +1,76 @@
+SCHEMA BASELINE — read-only dump
+generated_at_utc: 2026-11-29 13:22:10
+db_file: data/bot.db
+db_size_bytes: 229376
+db_md5: baca3b44b7953ddbc307470cba06bbb1
+
+======================================================================
+TABLE characters
+======================================================================
+rows: 4
+cid  name                         type                           notnull/dflt/pk
+0    user_id                      INTEGER                        nn=0 dflt=None pk=1
+1    username                     TEXT                           nn=0 dflt=None pk=0
+2    name                         TEXT                           nn=1 dflt='' pk=0
+3    race                         TEXT                           nn=1 dflt='' pk=0
+4    char_class                   TEXT                           nn=1 dflt='' pk=0
+5    level                        INTEGER                        nn=1 dflt=1 pk=0
+6    stats                        TEXT                           nn=1 dflt='{}' pk=0
+7    skills                       TEXT                           nn=1 dflt='{}' pk=0
+8    saves                        TEXT                           nn=1 dflt='[]' pk=0
+9    bio                          TEXT                           nn=1 dflt='' pk=0
+10   tp                           TEXT                           nn=1 dflt='' pk=0
+11   photo_id                     TEXT                           nn=0 dflt=None pk=0
+12   status                       TEXT                           nn=1 dflt='draft' pk=0
+13   reject_reason                TEXT                           nn=0 dflt=None pk=0
+14   created_at                   INTEGER                        nn=1 dflt=None pk=0
+15   updated_at                   INTEGER                        nn=1 dflt=None pk=0
+16   max_hp                       INTEGER                        nn=1 dflt=0 pk=0
+17   hp                           INTEGER                        nn=1 dflt=0 pk=0
+18   temp_hp                      INTEGER                        nn=1 dflt=0 pk=0
+19   ac                           INTEGER                        nn=1 dflt=10 pk=0
+20   conditions                   TEXT                           nn=1 dflt='[]' pk=0
+21   hit_dice_left                INTEGER                        nn=1 dflt=0 pk=0
+22   spell_slots                  TEXT                           nn=1 dflt='{}' pk=0
+23   faction                      TEXT                           nn=1 dflt='' pk=0
+24   faction_perk                 TEXT                           nn=1 dflt='' pk=0
+25   pathway                      TEXT                           nn=1 dflt='' pk=0
+26   sequence                     INTEGER                        nn=1 dflt=9 pk=0
+27   start_sequence               INTEGER                        nn=1 dflt=9 pk=0
+28   pathway_choices              TEXT                           nn=1 dflt='{}' pk=0
+29   feats                        TEXT                           nn=1 dflt='[]' pk=0
+30   lair_uses                    TEXT                           nn=1 dflt='{}' pk=0
+31   sanity                       INTEGER                        nn=1 dflt=100 pk=0
+32   digestion                    INTEGER                        nn=1 dflt=0 pk=0
+33   class_resource               INTEGER                        nn=1 dflt=0 pk=0
+34   recorded_skills              TEXT                           nn=1 dflt='[]' pk=0
+35   artifacts                    TEXT                           nn=1 dflt='[]' pk=0
+36   inventory                    TEXT                           nn=1 dflt='[]' pk=0
+
+======================================================================
+TABLE story_sessions
+======================================================================
+rows: 26
+cid  name                         type                           notnull/dflt/pk
+0    user_id                      INTEGER                        nn=0 dflt=None pk=1
+1    lang                         TEXT                           nn=1 dflt='ru' pk=0
+2    turns_left                   INTEGER                        nn=1 dflt=15 pk=0
+3    vip_until                    INTEGER                        nn=1 dflt=0 pk=0
+4    chapter                      INTEGER                        nn=1 dflt=1 pk=0
+5    location                     TEXT                           nn=1 dflt='Тинген, улица Железного Креста' pk=0
+6    history_json                 TEXT                           nn=1 dflt='[]' pk=0
+7    options_json                 TEXT                           nn=1 dflt='[]' pk=0
+8    enemy_json                   TEXT                           nn=1 dflt='{}' pk=0
+9    updated_at                   INTEGER                        nn=1 dflt=None pk=0
+10   daily_day                    INTEGER                        nn=1 dflt=0 pk=0
+11   fate_tokens                  INTEGER                        nn=1 dflt=2 pk=0
+12   gm_mode                      TEXT                           nn=1 dflt='canon' pk=0
+13   current_arc                  TEXT                           nn=1 dflt='' pk=0
+14   summary                      TEXT                           nn=1 dflt='' pk=0
+15   clues_json                   TEXT                           nn=1 dflt='[]' pk=0
+16   npcs_json                    TEXT                           nn=1 dflt='[]' pk=0
+17   last_fail_json               TEXT                           nn=1 dflt='{}' pk=0
+18   referred_by                  INTEGER                        nn=1 dflt=0 pk=0
+19   referrals_count              INTEGER                        nn=1 dflt=0 pk=0
+20   consequences_json            TEXT                           nn=1 dflt='[]' pk=0
+21   fate_seal_used               INTEGER                        nn=1 dflt=0 pk=0

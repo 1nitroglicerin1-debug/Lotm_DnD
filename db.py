@@ -139,7 +139,7 @@ SCHEMA = [
         fate_seal_used INTEGER NOT NULL DEFAULT 0,
         gm_mode        TEXT    NOT NULL DEFAULT 'canon',
         chapter        INTEGER NOT NULL DEFAULT 1,
-        location       TEXT    NOT NULL DEFAULT 'Тинген, улица Железного Креста',
+        location       TEXT    NOT NULL DEFAULT '',   -- стартовая локация приходит из WORLD_META
         current_arc    TEXT    NOT NULL DEFAULT '',
         summary        TEXT    NOT NULL DEFAULT '',
         clues_json     TEXT    NOT NULL DEFAULT '[]',
@@ -790,6 +790,21 @@ def _decode_session(row: dict | None) -> dict | None:
     return row
 
 
+def _default_location() -> str:
+    """Стартовая локация нового сюжета из WORLD_META активного пака.
+
+    Импорт lazy: lotm_data -> worlds -> (пак) не должен тянуть db.py на старте.
+    Фоллбэк '' — пустую локацию все экраны и так подменяют на
+    meta["default_location_ru"], поэтому пустая строка безопасна.
+    """
+    try:
+        import lotm_data as lotm
+
+        return str((getattr(lotm, "WORLD_META", {}) or {}).get("default_location_ru") or "")
+    except Exception:
+        return ""
+
+
 async def get_story_session(user_id: int) -> dict:
     row = await _q("SELECT * FROM story_sessions WHERE user_id=?", (user_id,), "one")
     today = _today_int()
@@ -797,8 +812,8 @@ async def get_story_session(user_id: int) -> dict:
         now = int(time.time())
         await _q(
             "INSERT INTO story_sessions (user_id, lang, turns_left, daily_day, vip_until, fate_tokens, gm_mode, chapter, location, created_at, updated_at) "
-            "VALUES (?, 'ru', ?, ?, 0, 2, 'canon', 1, 'Тинген, улица Железного Креста', ?, ?)",
-            (user_id, config.WELCOME_TURNS, today, now, now),
+            "VALUES (?, 'ru', ?, ?, 0, 2, 'canon', 1, ?, ?, ?)",
+            (user_id, config.WELCOME_TURNS, today, _default_location(), now, now),
         )
         row = await _q("SELECT * FROM story_sessions WHERE user_id=?", (user_id,), "one")
     s = _decode_session(row)

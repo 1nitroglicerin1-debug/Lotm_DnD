@@ -837,6 +837,9 @@ WORLD_META: dict = {
     "order_en": "Order of the Gray Pendulum",
     "currency_ru": "шиллинги",
     "currency_en": "shillings",
+    # Стартовая валюта для rules.starting_inventory (имя предмета и его описание).
+    "starting_currency_name_ru": "серебряных шиллингов",
+    "starting_currency_ru": "Чеканные серебряные шиллинги Вестбриджа с профилем Керосиновой Короны.",
     "era_ru": "Эпоха Керосиновых Фонарей",
     "era_en": "the Gaslamp Era",
     "digestion_ru": "усвоение эликсира",

@@ -805,6 +805,9 @@ WORLD_META: dict = {
     "order_en": "Secret Order",
     "currency_ru": "золотые фунты",
     "currency_en": "gold pounds",
+    # Стартовая валюта для rules.starting_inventory (имя предмета и его описание).
+    "starting_currency_name_ru": "золотых фунтов",
+    "starting_currency_ru": "Чеканные золотые соверены Королевства Лоэн с профилем короля Георга III.",
     "era_ru": "Пятая Эпоха",
     "era_en": "Fifth Epoch",
     "digestion_ru": "переваривание зелья",

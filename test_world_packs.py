@@ -1,11 +1,16 @@
 """Тест сменных слоёв лора (world packs).
 
-Проверяет, что оба пакета (lotm / original) отдают движку одинаковый контракт:
-  * полный набор обязательных атрибутов;
-  * совпадение технических ключей путей, предысторий и регионов;
-  * полное совпадение числовой математики (тиры, кости, HP-факторы, слоты);
-  * одинаковый набор веток "a"/"b" в каждом тире каждого пути;
-  * рабочий прокси-модуль lotm_data при WORLD_PACK=lotm и WORLD_PACK=original.
+Проверки разделены на две независимые группы:
+
+  A. БАЗОВЫЙ КОНТРАКТ ПАКА (check_contract) — обязателен для ЛЮБОГО мира.
+     Загрузчик worlds.load_pack, наличие интерфейсов, структура WORLD_META,
+     рабочий прокси lotm_data при WORLD_PACK=<пак>.
+     Новый мир с собственной системой прогрессии должен проходить ИМЕННО это.
+
+  B. ПАРИТЕТ LOR-СЛОЁВ (check_pack + check_math_parity) — только для
+     legacy-совместимых паков LEGACY_PACKS = ("lotm", "original").
+     Это не универсальное требование движка, а гарантия того, что два лор-слоя
+     лежат на одной числовой математике и старые сохранения bot.db читаются 1:1.
 
 Запуск:  python test_world_packs.py
 """
@@ -14,6 +19,9 @@ from __future__ import annotations
 import importlib
 import os
 import sys
+
+# Паки, обязанные сохранять числовую математику LotM (старые сохранения bot.db).
+LEGACY_PACKS = ("lotm", "original")
 
 REQUIRED_ATTRS = [
     "SEQUENCES", "TIER_OF_SEQUENCE", "SEQUENCE_OF_TIER", "SLOT_RANK_OF_TIER",
@@ -51,7 +59,14 @@ def fail(msg: str) -> None:
     errors.append(msg)
 
 
-def check_pack(pack_key: str) -> None:
+def check_contract(pack_key: str) -> None:
+    """ГРУППА A: базовый контракт лор-слоя. Обязателен для ЛЮБОГО мира.
+
+    Проверяет только интерфейс: движок (rules.py, combat_engine.py, хендлеры,
+    web_app.py) обращается к этим именам напрямую, поэтому их обязан отдать
+    каждый пак — включая будущие миры с собственной системой прогрессии.
+    Числовая математика LotM здесь НЕ проверяется (см. группу B).
+    """
     from worlds import load_pack
 
     mod, key = load_pack(pack_key)
@@ -66,9 +81,28 @@ def check_pack(pack_key: str) -> None:
     for fn in REQUIRED_FUNCS:
         if not callable(getattr(mod, fn, None)):
             fail(f"{label} отсутствует функция {fn}")
+
+    # 2. Структура WORLD_META
+    if not isinstance(mod.WORLD_META, dict):
+        fail(f"{label} WORLD_META не словарь")
+        return
     for mk in REQUIRED_META_KEYS:
         if mk not in mod.WORLD_META:
             fail(f"{label} в WORLD_META нет ключа '{mk}'")
+    if mod.WORLD_META.get("key") != key:
+        fail(f"{label} WORLD_META['key']={mod.WORLD_META.get('key')}, ожидался {key}")
+
+
+def check_legacy_pack(pack_key: str) -> None:
+    """ГРУППА B: гарантии для legacy-паков (совместимость старых сохранений bot.db).
+
+    Технические ключи путей/предысторий/регионов и целостность тиров 9→0.
+    Будущим мирам с другой системой прогрессии эти требования НЕ предъявляются.
+    """
+    from worlds import load_pack
+
+    mod, key = load_pack(pack_key)
+    label = f"[{key}]"
 
     # 2. Технические ключи путей
     for leg in LEGACY_PATH_KEYS:
@@ -190,11 +224,16 @@ def check_proxy(pack_name: str) -> None:
 
 
 def main() -> int:
-    for pack in ("lotm", "original"):
-        check_pack(pack)
-    check_math_parity()
-    for pack in ("lotm", "original"):
+    print("--- ГРУППА A: базовый контракт (обязателен для всех миров) ---")
+    for pack in LEGACY_PACKS:
+        check_contract(pack)
+    for pack in LEGACY_PACKS:
         check_proxy(pack)
+
+    print("\n--- ГРУППА B: паритет лор-слоёв (legacy-совместимость bot.db) ---")
+    for pack in LEGACY_PACKS:
+        check_legacy_pack(pack)
+    check_math_parity()
 
     print("\n" + "=" * 60)
     if errors:
@@ -202,7 +241,7 @@ def main() -> int:
         for e in errors:
             print(f"  - {e}")
         return 1
-    print("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ: оба пакета совместимы с движком.")
+    print("ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ: базовый контракт + паритет legacy-паков.")
     return 0
 
 
