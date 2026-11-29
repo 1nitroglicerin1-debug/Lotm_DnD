@@ -1611,6 +1611,13 @@ header.top { position: fixed; z-index: 50; }
 /* 8. Бренд-знак 22x22 в шапке. */
 .brand-mark { width: 22px; height: 22px; }
 
+/* 9. Тост не наезжает на кнопку хода: держим его над доком решений. */
+.toast {
+  max-width: min(560px, calc(100% - 32px));
+  bottom: calc(var(--nav-h) + 132px);
+  text-align: center; line-height: 1.35;
+}
+
 @media (min-width: 900px) {
   #options { max-height: 30vh; min-height: 100px; }
   #free-text { height: 36px; min-height: 36px; }
