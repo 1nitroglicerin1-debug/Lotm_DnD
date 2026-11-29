@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Dicefolio</title>
 <meta name="description" id="page-desc" content="Нейросетевая текстовая RPG: расследования, проверки навыков и пошаговые схватки.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C5.5%29%22%3E%20%20%3Cpolygon%20points%3D%2232%2C6%2046%2C14%2046%2C30%2032%2C38%2018%2C30%2018%2C14%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C13%2040.5%2C27.5%2023.5%2C27.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%226%22%20x2%3D%2232%22%20y2%3D%2213%22%2F%3E%0A%20%20%3Cline%20x1%3D%2218%22%20y1%3D%2214%22%20x2%3D%2232%22%20y2%3D%2213%22%2F%3E%0A%20%20%3Cline%20x1%3D%2246%22%20y1%3D%2214%22%20x2%3D%2232%22%20y2%3D%2213%22%2F%3E%0A%20%20%3Cline%20x1%3D%2218%22%20y1%3D%2214%22%20x2%3D%2223.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2246%22%20y1%3D%2214%22%20x2%3D%2240.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2218%22%20y1%3D%2230%22%20x2%3D%2223.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2246%22%20y1%3D%2230%22%20x2%3D%2240.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%2238%22%20x2%3D%2223.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%2238%22%20x2%3D%2240.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C41.5%20Q22%2C37%2012.5%2C38%20L18%2C19.5%20L21%2C20.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C41.5%20Q42%2C37%2051.5%2C38%20L46%2C19.5%20L43%2C20.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C46.5%20Q20%2C41%207.5%2C40.5%20L14%2C21.5%20L16.8%2C22.4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C46.5%20Q44%2C41%2056.5%2C40.5%20L50%2C21.5%20L47.2%2C22.4%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%2241.5%22%20x2%3D%2232%22%20y2%3D%2246.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C5.5%29%22%3E%20%20%3Cpolygon%20points%3D%2232%2C6%2046%2C14%2046%2C30%2032%2C38%2018%2C30%2018%2C14%22%2F%3E%0A%20%20%3Cpolygon%20points%3D%2232%2C13%2040.5%2C27.5%2023.5%2C27.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%226%22%20x2%3D%2232%22%20y2%3D%2213%22%2F%3E%0A%20%20%3Cline%20x1%3D%2218%22%20y1%3D%2214%22%20x2%3D%2232%22%20y2%3D%2213%22%2F%3E%0A%20%20%3Cline%20x1%3D%2246%22%20y1%3D%2214%22%20x2%3D%2232%22%20y2%3D%2213%22%2F%3E%0A%20%20%3Cline%20x1%3D%2218%22%20y1%3D%2214%22%20x2%3D%2223.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2246%22%20y1%3D%2214%22%20x2%3D%2240.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2218%22%20y1%3D%2230%22%20x2%3D%2223.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2246%22%20y1%3D%2230%22%20x2%3D%2240.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%2238%22%20x2%3D%2223.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%2238%22%20x2%3D%2240.5%22%20y2%3D%2227.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C41.5%20Q22%2C37%2012.5%2C38%20L18%2C19.5%20L21%2C20.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C41.5%20Q42%2C37%2051.5%2C38%20L46%2C19.5%20L43%2C20.5%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C46.5%20Q20%2C41%207.5%2C40.5%20L14%2C21.5%20L16.8%2C22.4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M32%2C46.5%20Q44%2C41%2056.5%2C40.5%20L50%2C21.5%20L47.2%2C22.4%22%2F%3E%0A%20%20%3Cline%20x1%3D%2232%22%20y1%3D%2241.5%22%20x2%3D%2232%22%20y2%3D%2246.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C%2010%29%22%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M16.8%2C24%20L12%2C22.2%20L4%2C43.2%20L40%2C56%20L76%2C43.2%20L68%2C22.2%20L63.2%2C24%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q27%2C46%2010.2%2C41.2%20L18.6%2C19.2%20L20.4%2C19.9%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q53%2C46%2069.8%2C41.2%20L61.4%2C19.2%20L59.6%2C19.9%22%2F%3E%3Cline%20stroke-width%3D%222.8%22%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2240%22%20y2%3D%2256%22%2F%3E%3Cpolygon%20stroke-width%3D%222.8%22%20points%3D%2240%2C4%2056.8%2C13.8%2056.8%2C33.2%2040%2C43%2023.2%2C33.2%2023.2%2C13.8%22%2F%3E%3Cg%20stroke-width%3D%222%22%3E%3Cpolygon%20points%3D%2240%2C12.2%2050.2%2C29.8%2029.8%2C29.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2233.2%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2233.2%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2080%2080%22%20fill%3D%22none%22%20stroke%3D%22%23c9a86a%22%20stroke-linecap%3D%22butt%22%20stroke-linejoin%3D%22miter%22%3E%3Crect%20width%3D%2280%22%20height%3D%2280%22%20rx%3D%2214%22%20fill%3D%22%23111318%22%2F%3E%3Cg%20transform%3D%22translate%280%2C%2010%29%22%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M16.8%2C24%20L12%2C22.2%20L4%2C43.2%20L40%2C56%20L76%2C43.2%20L68%2C22.2%20L63.2%2C24%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q27%2C46%2010.2%2C41.2%20L18.6%2C19.2%20L20.4%2C19.9%22%2F%3E%3Cpath%20stroke-width%3D%222.8%22%20d%3D%22M40%2C55.5%20Q53%2C46%2069.8%2C41.2%20L61.4%2C19.2%20L59.6%2C19.9%22%2F%3E%3Cline%20stroke-width%3D%222.8%22%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2240%22%20y2%3D%2256%22%2F%3E%3Cpolygon%20stroke-width%3D%222.8%22%20points%3D%2240%2C4%2056.8%2C13.8%2056.8%2C33.2%2040%2C43%2023.2%2C33.2%2023.2%2C13.8%22%2F%3E%3Cg%20stroke-width%3D%222%22%3E%3Cpolygon%20points%3D%2240%2C12.2%2050.2%2C29.8%2029.8%2C29.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%224%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2240%22%20y2%3D%2212.2%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2213.8%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2213.8%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2223.2%22%20y1%3D%2233.2%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2256.8%22%20y1%3D%2233.2%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2229.8%22%20y2%3D%2229.8%22%2F%3E%3Cline%20x1%3D%2240%22%20y1%3D%2243%22%20x2%3D%2250.2%22%20y2%3D%2229.8%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#0a0b0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1362,10 +1362,10 @@ header.top { position: fixed; z-index: 50; }
    Без градиентов, свечений и hover-анимаций: только сетка, размеры и контраст.
    ========================================================================== */
 .brand { display: flex; align-items: center; gap: 9px; flex: none; min-width: 0; }
-.brand-mark { flex: none; width: 20px; height: 20px; display: block; }
+.brand-mark { flex: none; width: 38px; height: 28px; display: block; flex-shrink: 0; }
 .brand-name {
   font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 600;
-  letter-spacing: 0.17em; text-transform: uppercase; color: var(--brass2); white-space: nowrap;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass2); white-space: nowrap;
 }
 .brand-sep { flex: none; color: rgba(200,164,93,0.38); font-size: 13px; line-height: 1; }
 .brand-world {
@@ -1608,22 +1608,124 @@ header.top { position: fixed; z-index: 50; }
 /* 7. Высота истории: #reader получает приоритет над доком решений. */
 #reader { min-height: 0; }
 
-/* 8. Бренд-знак 22x22 в шапке. */
-.brand-mark { width: 22px; height: 22px; }
+/* 8. Бренд-знак в шапке: пропорции 38×28 под viewBox 80×60 (не квадрат). */
+.brand-mark { width: 38px; height: 28px; flex-shrink: 0; }
 
-/* 9. Тост не наезжает на кнопку хода: держим его над доком решений. */
+/* 9. Тост: на десктопе живёт под шапкой, чтобы не перекрывать карточки выбора
+   и кнопку хода (док решений занимает всю нижнюю часть левой колонки). */
 .toast {
   max-width: min(560px, calc(100% - 32px));
   bottom: calc(var(--nav-h) + 132px);
   text-align: center; line-height: 1.35;
 }
+@media (min-width: 900px) {
+  .toast { top: calc(var(--top-h, 60px) + 14px); bottom: auto; transform: translate(-50%, -14px); }
+  .toast.on { transform: translate(-50%, 0); }
+}
 
 @media (min-width: 900px) {
-  #options { max-height: 30vh; min-height: 100px; }
   #free-text { height: 36px; min-height: 36px; }
   #composer { padding: 6px 10px 8px; }
   #composer h3 { margin: 0 0 4px; font-size: 10.5px; }
   #composer .intent-tabs { margin-bottom: 4px; }
+  #composer footer.composer-send { margin-top: 4px; }
+}
+
+/* ==========================================================================
+   FINAL LAYOUT FIX · жёсткий flex-каркас левой колонки и баланс шапки.
+   Задача: на 1280×720 и 1920×1080 нижний край #composer всегда попадает
+   во вьюпорт, у #options нет ни вертикального, ни горизонтального скролла.
+   Единственный скроллбар в левой колонке — #reader.
+   ========================================================================== */
+@media (min-width: 900px) {
+  html, body { height: 100%; overflow: hidden; }
+
+  .main {
+    height: calc(100vh - var(--top-h, 60px));
+    height: calc(100dvh - var(--top-h, 60px));
+    padding: 10px 20px 8px;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .feed-col {
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    gap: 6px;
+  }
+
+  /* 1) Заголовок главы — компактный, не сжимается. */
+  .feed-col > .scene-head,
+  .feed-col > .chapter-head {
+    flex: 0 0 auto;
+    order: 0;
+    padding: 0 2px 7px;
+    margin: 0;
+    border-bottom: 1px solid rgba(200,164,93,0.14);
+  }
+
+  /* 2) История — единственный скроллируемый блок колонки. */
+  .feed-col > .reader-wrap,
+  .reader-wrap {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+  }
+  #reader {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* 3) Док решений — фиксированная часть, без внутреннего скролла. */
+  .feed-col > .feed-actions,
+  .feed-actions {
+    flex: 0 0 auto;
+    margin: 0;
+    padding-top: 6px;
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: visible;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* Все три карточки выбора видны целиком: своего скроллбара у #options нет. */
+  .feed-actions > #options,
+  #options {
+    flex: 0 0 auto;
+    min-height: 0;
+    max-height: none;
+    height: auto;
+    overflow: visible;
+    overflow-x: hidden;
+    gap: 0;
+  }
+  #options .opt,
+  #options .choice-btn,
+  .opt, .choice-btn {
+    flex: 0 0 auto;
+    padding: 7px 12px;
+    margin-bottom: 5px;
+    min-height: 0;
+  }
+  #options > *:last-child { margin-bottom: 0; }
+
+  /* 4) Композер прижат к нижнему краю и всегда виден полностью. */
+  #composer {
+    flex: 0 0 auto;
+    position: static;
+    bottom: auto;
+    margin: 0;
+    padding: 6px 10px 7px;
+  }
   #composer footer.composer-send { margin-top: 4px; }
 }
 </style>
@@ -1642,22 +1744,25 @@ header.top { position: fixed; z-index: 50; }
 
 <header class="top">
 <div class="brand" id="brand">
-<svg class="brand-mark" id="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="22" height="22" fill="none" stroke="#c9a86a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">  <polygon points="32,6 46,14 46,30 32,38 18,30 18,14"/>
-  <polygon points="32,13 40.5,27.5 23.5,27.5"/>
-  <line x1="32" y1="6" x2="32" y2="13"/>
-  <line x1="18" y1="14" x2="32" y2="13"/>
-  <line x1="46" y1="14" x2="32" y2="13"/>
-  <line x1="18" y1="14" x2="23.5" y2="27.5"/>
-  <line x1="46" y1="14" x2="40.5" y2="27.5"/>
-  <line x1="18" y1="30" x2="23.5" y2="27.5"/>
-  <line x1="46" y1="30" x2="40.5" y2="27.5"/>
-  <line x1="32" y1="38" x2="23.5" y2="27.5"/>
-  <line x1="32" y1="38" x2="40.5" y2="27.5"/>
-  <path d="M32,41.5 Q22,37 12.5,38 L18,19.5 L21,20.5"/>
-  <path d="M32,41.5 Q42,37 51.5,38 L46,19.5 L43,20.5"/>
-  <path d="M32,46.5 Q20,41 7.5,40.5 L14,21.5 L16.8,22.4"/>
-  <path d="M32,46.5 Q44,41 56.5,40.5 L50,21.5 L47.2,22.4"/>
-  <line x1="32" y1="41.5" x2="32" y2="46.5"/></svg>
+<svg class="brand-mark" id="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 60" width="38" height="28" fill="none" stroke="#c9a86a" stroke-linecap="butt" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+  <path stroke-width="2.2" d="M16.8,24 L12,22.2 L4,43.2 L40,56 L76,43.2 L68,22.2 L63.2,24"/>
+  <path stroke-width="2.2" d="M40,55.5 Q27,46 10.2,41.2 L18.6,19.2 L20.4,19.9"/>
+  <path stroke-width="2.2" d="M40,55.5 Q53,46 69.8,41.2 L61.4,19.2 L59.6,19.9"/>
+  <line stroke-width="2.2" x1="40" y1="43" x2="40" y2="56"/>
+  <polygon stroke-width="2.2" points="40,4 56.8,13.8 56.8,33.2 40,43 23.2,33.2 23.2,13.8"/>
+  <g stroke-width="1.65">
+    <polygon points="40,12.2 50.2,29.8 29.8,29.8"/>
+    <line x1="40" y1="4" x2="40" y2="12.2"/>
+    <line x1="23.2" y1="13.8" x2="40" y2="12.2"/>
+    <line x1="56.8" y1="13.8" x2="40" y2="12.2"/>
+    <line x1="23.2" y1="13.8" x2="29.8" y2="29.8"/>
+    <line x1="56.8" y1="13.8" x2="50.2" y2="29.8"/>
+    <line x1="23.2" y1="33.2" x2="29.8" y2="29.8"/>
+    <line x1="56.8" y1="33.2" x2="50.2" y2="29.8"/>
+    <line x1="40" y1="43" x2="29.8" y2="29.8"/>
+    <line x1="40" y1="43" x2="50.2" y2="29.8"/>
+  </g>
+</svg>
 <span class="brand-name" id="brand-name">DICEFOLIO</span>
 <span class="brand-sep" aria-hidden="true">|</span>
 <span class="brand-world" id="brand-world"></span>
