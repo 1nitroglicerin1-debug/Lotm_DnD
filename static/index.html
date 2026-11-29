@@ -1292,6 +1292,13 @@ header.top { position: fixed; z-index: 50; }
   .res-row span { font-size: 10.5px; }
   .stat-cell .sv { font-size: 17px; }
 }
+
+/* Мобильные правила сцены и панели героя. Открывающий @media был потерян
+   при одной из прошлых правок: правила уходили в топ-уровень и применялись
+   на десктопе — из-за них .vitals и .abil схлопывались в мобильную сетку
+   (2 и 3 колонки), .opt-idx исчезал, а панель героя получала лишние 165px
+   высоты и вечный вертикальный скроллбар. Возвращаем корректную вложенность. */
+@media (max-width: 899px) {
   .entry { padding: 13px 13px; }
   .entry-scene { font-size: 16px; line-height: 1.7; }
   .entry-scene p.n-passive, .entry-scene p.n-clue { padding: 10px 12px 10px 14px; }
@@ -1863,6 +1870,245 @@ header.top { position: fixed; z-index: 50; }
   background: rgba(201,168,106,0.28); border: 0; border-radius: 2px;
 }
 #reader::-webkit-scrollbar-thumb:hover { background: rgba(201,168,106,0.45); }
+
+/* ==========================================================================
+   TOPBAR · GRID · DOCK POLISH v1
+   Единая ширина шапки и сетки, ресурсы уехали в правую группу,
+   зазоры ленты, чистый док решений, тонкие скроллбары, компактная панель.
+   Блок последний — перекрывает все ранние дубли правил.
+   ========================================================================== */
+
+/* 1) Единая колонка контента: левый край DICEFOLIO = .chapter-head = .opt,
+      правый край утилит = правый край панели героя. */
+.top,
+.main {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+.top { padding-top: 0; padding-bottom: 0; }
+.auth-box .main { max-width: none; padding-left: 0; padding-right: 0; }
+
+/* Центр шапки пуст: бренд слева, ресурсы+Лавка+язык справа. */
+.top { justify-content: flex-start; gap: 0; }
+.top-actions { margin-left: auto; gap: 8px; }
+
+/* 2) Капсула ресурсов — одна горизонтальная линия, тонкая рамка. */
+.res-capsule {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 0 10px;
+  background: rgba(255,255,255,0.02);
+}
+.res-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+}
+.res-cell small {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #8f8878;
+  line-height: 1;
+}
+.res-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e6e8ec;
+  line-height: 1;
+}
+.res-num-fate { color: #c9a86a; }
+.res-sep {
+  display: block;
+  width: 1px;
+  height: 14px;
+  margin: 0 10px;
+  background: rgba(255,255,255,0.08);
+  flex: none;
+}
+.res-lbl-short { display: none; }
+
+@media (max-width: 899px) {
+  .res-lbl-full { display: none; }
+  .res-lbl-short { display: inline; }
+  .res-capsule { padding: 0 8px; }
+  .res-cell small { font-size: 10px; }
+  .res-num { font-size: 12px; }
+  .res-sep { margin: 0 7px; }
+}
+
+/* 3) Лента: ровный воздух между записями, без провала под карточкой броска. */
+#feed { gap: 13px; }
+#reader { padding-top: 8px; }
+#reader > .scene-head { margin-bottom: 10px; }
+#feed > .entry,
+#feed > .entry-roll,
+#feed > .entry-combat,
+#feed > .entry-action,
+#feed > .entry-scene { margin-top: 0; margin-bottom: 0; }
+.entry-roll { margin: 0; }
+
+/* 4) Док решений: одна разделительная линия вместо «коробки в коробке». */
+#composer {
+  border: none;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 10px 0 6px 0;
+  margin-top: 0;
+}
+#composer h3 { display: none; }
+
+/* Вкладки режимов — компактный ряд по левому краю. */
+.intent-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  width: auto;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.intent-tabs button {
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 0;
+  height: 26px;
+  padding: 4px 12px;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+/* Строка ввода: ровный зазор 8px, одинаковая высота 38px. */
+#composer footer,
+#composer footer.composer-send {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+  flex-wrap: nowrap;
+}
+#composer footer #free-text,
+#free-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 38px;
+  min-height: 38px;
+  max-height: 38px;
+  padding: 8px 11px;
+  box-sizing: border-box;
+  line-height: 1.35;
+  resize: none;
+  overflow-y: auto;
+}
+#composer footer .btn,
+#composer footer.composer-send .btn {
+  flex: none;
+  width: auto;
+  height: 38px;
+  min-height: 38px;
+  min-width: 0;
+  padding: 0 16px;
+  font-size: 13px;
+  align-self: center;
+  white-space: nowrap;
+}
+
+/* 5) Единый тонкий скроллбар без стрелок для всех скроллируемых контейнеров. */
+#reader,
+#panel,
+.dossier,
+#options,
+#feed,
+.feed-actions,
+.modal-body,
+.wz-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201,168,106,0.22) transparent;
+}
+#reader::-webkit-scrollbar,
+#panel::-webkit-scrollbar,
+.dossier::-webkit-scrollbar,
+#options::-webkit-scrollbar,
+#feed::-webkit-scrollbar,
+.feed-actions::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.wz-body::-webkit-scrollbar { width: 4px; height: 4px; }
+#reader::-webkit-scrollbar-track,
+#panel::-webkit-scrollbar-track,
+.dossier::-webkit-scrollbar-track,
+#options::-webkit-scrollbar-track,
+#feed::-webkit-scrollbar-track,
+.feed-actions::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track,
+.wz-body::-webkit-scrollbar-track { background: transparent; }
+#reader::-webkit-scrollbar-thumb,
+#panel::-webkit-scrollbar-thumb,
+.dossier::-webkit-scrollbar-thumb,
+#options::-webkit-scrollbar-thumb,
+#feed::-webkit-scrollbar-thumb,
+.feed-actions::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.wz-body::-webkit-scrollbar-thumb {
+  background: rgba(201,168,106,0.25);
+  border: 0;
+  border-radius: 2px;
+}
+#reader::-webkit-scrollbar-button,
+#panel::-webkit-scrollbar-button,
+.dossier::-webkit-scrollbar-button,
+#options::-webkit-scrollbar-button,
+#feed::-webkit-scrollbar-button,
+.feed-actions::-webkit-scrollbar-button,
+.modal-body::-webkit-scrollbar-button,
+.wz-body::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+/* 6) Правая панель героя: базовый экран помещается без скроллбара.
+   На 1280×720 панель просила 683px при доступных 594px — ужимаем интервалы
+   между блоками на 3px и подтягиваем внутреннюю плотность карточек. */
+#panel { padding: 10px 14px 12px; }
+.hero-head { margin-bottom: 8px; padding-bottom: 8px; gap: 11px; }
+.hero-head h2 { font-size: 21px; }
+.sigil { width: 46px; height: 46px; font-size: 23px; }
+.vitals { margin-bottom: 6px; gap: 6px; }
+.vital { padding: 6px 5px; }
+.vital small { font-size: 9.5px; margin-bottom: 2px; }
+.vital .num { font-size: 14.5px; }
+.vital-bar { margin-top: 4px; }
+.block { margin-bottom: 6px; padding: 9px 10px; }
+.block:last-child { margin-bottom: 0; }
+.block .eyebrow { font-size: 10.5px; line-height: 1.25; }
+.block.stat-block { padding: 7px 9px 6px; margin-bottom: 6px; }
+.stat-block .abil { margin: 4px 0 0; }
+.stat-cell { padding: 3px 2px 3px; }
+.abil .num { font-size: 17px; }
+.skill-list { gap: 1px; }
+/* Инлайновые margin-top:10px у списков перебиваем только через !important. */
+.block .skill-list, .block .slots { margin-top: 6px !important; }
+.skill-row { padding: 3px 8px; font-size: 13.5px; line-height: 1.3; }
+.skill-row .num { font-size: 12.5px; }
+details.more summary { margin-top: 4px; padding: 2px 0; font-size: 12px; }
+/* Финальный воздух: строка «+ Остальные навыки» не прилипает к нижнему краю. */
+#panel { padding-bottom: 12px; }
+
+/* 7) Заголовок врезки наблюдения — крупнее и контрастнее. */
+.entry-scene p.n-passive::before,
+.entry-scene .observation::before,
+.observation-title {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #b89d68;
+}
 </style>
 </head>
 <body>
@@ -1902,18 +2148,28 @@ header.top { position: fixed; z-index: 50; }
 <span class="brand-sep" aria-hidden="true">|</span>
 <span class="brand-world" id="brand-world"></span>
 </div>
+<div class="top-actions">
 <div class="regs" id="regs">
 <div class="reg reg-vital"><small data-i18n="hp">ХП</small><div class="reg-val" id="r-hp">—</div><div class="reg-bar"><i id="b-hp"></i></div></div>
 <div class="reg reg-vital"><small data-i18n="sanity">Рассудок</small><div class="reg-val" id="r-san">—</div><div class="reg-bar"><i id="b-san"></i></div></div>
 <div class="reg reg-vital"><small data-i18n="digestion">Усвоение</small><div class="reg-val" id="r-dig">—</div><div class="reg-bar"><i id="b-dig"></i></div></div>
-<div class="reg"><small data-i18n="turns">Ходы</small><div class="reg-val num" id="r-turns">—</div></div>
-<div class="reg"><small id="lbl-fate" data-i18n="fate">Жетоны</small><div class="reg-val num" id="r-fate">—</div></div>
 </div>
-<div class="top-actions">
+<div class="res-capsule" id="res-capsule">
+<div class="res-cell">
+<small data-i18n="turns">Ходы</small>
+<span class="res-num num" id="r-turns">—</span>
+</div>
+<i class="res-sep" aria-hidden="true"></i>
+<div class="res-cell">
+<small class="res-lbl-full" data-i18n="fate">Печати Судьбы</small>
+<small class="res-lbl-short" data-i18n="fate_short">Печати</small>
+<span class="res-num res-num-fate num" id="r-fate">0</span>
+</div>
+</div>
+<button class="btn btn-ghost btn-sm" id="shop-btn" type="button" data-i18n="shop">Лавка</button>
 <div class="lang-switch" id="lang-switch" role="group" aria-label="Interface language">
 <button type="button" data-lang="ru" class="on">RU</button><i aria-hidden="true"></i><button type="button" data-lang="en">EN</button>
 </div>
-<button class="btn btn-ghost btn-sm" id="shop-btn" type="button" data-i18n="shop">Лавка</button>
 <button class="btn btn-ghost btn-sm hidden" id="dev-btn" type="button" aria-label="Панель разработчика">⚙</button>
 </div>
 </header>
@@ -2372,6 +2628,7 @@ const DICT = {
   /* --- шапка --- */
   turns: ['Ходы', 'Turns'],
   fate: ['Печати Судьбы', 'Fate Seals'],
+  fate_short: ['Печати', 'Seals'],
   shop: ['Лавка', 'Shop'],
   shop_aria: ['Панель разработчика', 'Developer panel'],
   /* --- вкладки досье --- */
