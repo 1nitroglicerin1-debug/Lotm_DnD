@@ -805,6 +805,8 @@ WORLD_META: dict = {
     "title_en": "Ashen Veil Chronicles",
     "title_genitive_ru": "Хроник Пепельного Занавеса",
     "title_genitive_en": "the Ashen Veil Chronicles",
+    # Типографика мира: сказочное фэнтези получает Philosopher вместо гримуара.
+    "font_theme": "high_fantasy",
     "tagline_ru": "Эпоха Керосиновых Фонарей, осень 1887 года: смог, латунь и шёпот из-за Занавеса.",
     "tagline_en": "The Gaslamp Era, Autumn 1887: smog, brass and whispers from beyond the Veil.",
 

@@ -772,7 +772,9 @@ WORLD_META: dict = {
     "title_ru": "Повелитель Тайн",
     "title_en": "Lord of the Mysteries",
     "title_genitive_ru": "Повелителя Тайн",
-    "title_genitive_en": "Lord of the Mysteries",
+    # Типографика мира: клиент выбирает акцентную гарнитуру по этому полю.
+    "font_theme": "victorian",
+
     "tagline_ru": "Пятая Эпоха, осень 1349 года: пар, газовые фонари и шёпот за гранью.",
     "tagline_en": "Fifth Epoch, Autumn 1349: steam, gas lamps and whispers beyond the veil.",
 

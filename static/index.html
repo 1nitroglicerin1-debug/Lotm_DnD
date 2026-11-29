@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#0a0b0f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Spectral:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Philosopher:wght@700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root {
@@ -18,15 +18,20 @@
   --paper: #e6dec8; --paper2: #9e9583; --paper3: #6e6658;
   --brass: #c8a45d; --brass2: #d4b677; --red: #9e2a2b; --red2: #c23a3b; --green: #3d7a68;
   --top-h: 68px; --nav-h: 0px; --r: 6px;
+  /* Три слоя книжной типографики: акцент / чтение / интерфейс.
+     --font-display переключается из JS по метаданным мира (font_theme). */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Literata', Georgia, serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; min-height: 100vh; min-height: 100dvh; }
 body {
   min-height: 100vh; min-height: 100dvh;
-  font-family: 'Spectral', Georgia, serif; font-size: 17px; line-height: 1.6; color: var(--paper);
+  font-family: var(--font-ui); font-size: 17px; line-height: 1.6; color: var(--paper);
   background: var(--ink); overflow-x: hidden; padding-top: var(--top-h); padding-bottom: var(--nav-h);
 }
-h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.28; color: var(--paper); }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; line-height: 1.28; color: var(--paper); }
 h1 { font-size: 42px; }
 h2 { font-size: 32px; margin-bottom: 10px; }
 h3 { font-size: 22px; margin: 20px 0 10px; }
@@ -37,7 +42,7 @@ a:hover { text-decoration: underline; }
 button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
 button:disabled { opacity: 0.5; cursor: not-allowed; }
 input, textarea { font: inherit; color: var(--paper); }
-.num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.num { font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 .muted { color: var(--paper2); }
 .ok { color: var(--green); }
 .fail { color: var(--red2); }
@@ -78,7 +83,7 @@ input, textarea { font: inherit; color: var(--paper); }
 .main { max-width: 1480px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 420px; gap: 24px; }
 .feed-col { display: flex; flex-direction: column; gap: 16px; }
 .scene-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; }
-.scene-chapter { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--brass); letter-spacing: 0.06em; text-transform: uppercase; }
+.scene-chapter { font-family: var(--font-ui); font-size: 12px; color: var(--brass); letter-spacing: 0.06em; text-transform: uppercase; }
 .scene-location { font-size: 15px; color: var(--paper2); }
 .scene-arc { font-size: 19px; color: var(--paper); font-weight: 500; margin-top: 4px; }
 
@@ -89,7 +94,7 @@ input, textarea { font: inherit; color: var(--paper); }
 .entry-scene.current p:first-of-type::first-letter {
   float: left; font-size: 3.1em; line-height: 0.8; font-weight: 600;
   padding-top: 7px; padding-right: 6px; margin-right: 1px; margin-bottom: -4px;
-  color: var(--brass); font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--brass); font-family: var(--font-display);
 }
 .entry-action { font-size: 15px; color: var(--paper2); padding: 12px 16px; border-left: 3px solid var(--brass); }
 .entry-action b { color: var(--brass2); }
@@ -107,7 +112,7 @@ input, textarea { font: inherit; color: var(--paper); }
 }
 .opt:hover:not(:disabled) { border-color: var(--brass); }
 .opt-idx {
-  font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--brass); font-weight: 600;
+  font-family: var(--font-ui); font-size: 13px; color: var(--brass); font-weight: 600;
 }
 .opt-text { font-size: 16.5px; color: var(--paper); display: block; margin-bottom: 6px; }
 .opt-tags { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--paper); opacity: 0.88; }
@@ -195,7 +200,7 @@ input, textarea { font: inherit; color: var(--paper); }
 .inv-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 .inv-name { font-size: 14px; font-weight: 600; color: var(--paper); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .inv-qty {
-  font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; font-size: 11.5px;
+  font-family: var(--font-ui); font-variant-numeric: tabular-nums; font-size: 11.5px;
   color: var(--brass); background: rgba(200,164,93,0.12); border: 1px solid rgba(200,164,93,0.25);
   padding: 1px 6px; border-radius: 4px; flex: none;
 }
@@ -409,7 +414,7 @@ textarea.bio {
   font-size: 10.5px; line-height: 1.2; color: #c9b98a; text-transform: uppercase;
   letter-spacing: 0.05em; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
 }
-.ritual-part-val { font-family: 'JetBrains Mono', monospace; font-size: 14.5px; font-weight: 600; color: #ffffff; }
+.ritual-part-val { font-family: var(--font-ui); font-size: 14.5px; font-weight: 600; color: #ffffff; }
 .ritual-result { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
 .ritual-total { font-size: 28px; font-weight: 600; color: var(--brass); margin: 2px 0; line-height: 1; }
 .ritual-verdict {
@@ -545,9 +550,9 @@ details.more summary:hover { color: var(--brass2); }
 #wizard details li:hover { color: var(--brass2); }
 .ritual-body { max-height: 92vh; overflow-y: auto; }
 #d20-canvas { width: clamp(160px, 22vh, 210px); height: clamp(160px, 22vh, 210px); }
-.ritual-part b { font-family: 'JetBrains Mono', monospace; color: var(--brass2); }
+.ritual-part b { font-family: var(--font-ui); color: var(--brass2); }
 .ritual-part.zap { box-shadow: 0 0 14px rgba(200,164,93,0.45); }
-.ritual-total small { display: block; font-size: 13px; color: var(--paper3); font-family: 'Spectral', serif; font-weight: 400; margin-top: 4px; }
+.ritual-total small { display: block; font-size: 13px; color: var(--paper3); font-family: var(--font-body); font-weight: 400; margin-top: 4px; }
 .ritual-total.bump { animation: bump 0.25s ease; }
 @keyframes bump { 50% { transform: scale(1.12); } }
 .ritual-verdict { animation: seal 0.4s ease; }
@@ -861,7 +866,7 @@ body { padding-top: var(--top-h); }
 }
 .scene-chapter { font-size: 11.5px; letter-spacing: 0.16em; }
 .scene-arc {
-  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 26px; font-weight: 600;
+  font-family: var(--font-display); font-size: 26px; font-weight: 600;
   line-height: 1.15; margin-top: 2px; letter-spacing: 0.005em;
 }
 .scene-location { font-size: 14px; font-style: italic; text-align: right; max-width: 46%; }
@@ -880,7 +885,7 @@ body { padding-top: var(--top-h); }
 
 /* Основное повествование: широкий ритм, ограниченная длина строки */
 .entry-scene {
-  font-family: 'Spectral', Georgia, serif;
+  font-family: var(--font-body);
   font-size: 17.5px; line-height: 1.78; letter-spacing: 0.002em;
   color: #e9e2d2;
 }
@@ -897,7 +902,7 @@ body { padding-top: var(--top-h); }
 .entry-scene.current p:first-of-type::first-letter {
   float: left; font-size: 3.3em; line-height: 0.82; font-weight: 600;
   padding-top: 8px; padding-right: 8px; margin-right: 0; margin-bottom: -6px;
-  color: var(--brass); font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--brass); font-family: var(--font-display);
 }
 /* В старых сценах буквица не нужна — она повторяется и рвёт ритм */
 .entry-scene.past p:first-of-type::first-letter {
@@ -923,7 +928,7 @@ body { padding-top: var(--top-h); }
 }
 .entry-scene p.n-passive::before {
   content: 'Наблюдение';
-  display: block; font-family: 'JetBrains Mono', monospace; font-style: normal;
+  display: block; font-family: var(--font-ui); font-style: normal;
   font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase;
   color: rgba(200,164,93,0.85); margin-bottom: 5px;
 }
@@ -974,7 +979,7 @@ body { padding-top: var(--top-h); }
   font-size: 13.5px; color: #b6ac96; box-shadow: none;
 }
 .entry-roll .roll-skill {
-  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 16.5px; font-weight: 600;
+  font-family: var(--font-display); font-size: 16.5px; font-weight: 600;
   color: #e6dcc6; letter-spacing: 0.01em;
 }
 .entry-roll .roll-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
@@ -1078,7 +1083,7 @@ body { padding-top: var(--top-h); }
 #composer footer { align-items: center; justify-content: space-between; gap: 10px; }
 .composer-hint { font-size: 11.5px; color: #8d8474; letter-spacing: 0.02em; }
 .composer-hint kbd {
-  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; padding: 1px 5px;
+  font-family: var(--font-ui); font-size: 10.5px; padding: 1px 5px;
   border: 1px solid rgba(255,255,255,0.14); border-radius: 3px; background: rgba(255,255,255,0.04);
 }
 #composer footer .btn { min-width: 168px; }
@@ -1104,7 +1109,7 @@ body { padding-top: var(--top-h); }
   flex: none; width: 54px; height: 54px; border-radius: 50%;
   background: radial-gradient(circle at 32% 26%, #e3c793 0%, var(--brass) 45%, #8d7136 100%);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 27px; font-weight: 600; color: #14100a;
   box-shadow: 0 3px 14px rgba(200,164,93,0.3), 0 0 0 1px rgba(200,164,93,0.45) inset;
 }
@@ -1127,7 +1132,7 @@ body { padding-top: var(--top-h); }
 .abil small { font-size: 9.5px; letter-spacing: 0.09em; color: #9c9280; margin-bottom: 1px; }
 .abil .num { font-size: 19px; font-weight: 600; margin-bottom: 0; line-height: 1.1; color: #f0e8d8; }
 .abil em {
-  font-family: 'JetBrains Mono', monospace; font-size: 11px; font-style: normal;
+  font-family: var(--font-ui); font-size: 11px; font-style: normal;
   color: #8f8676; letter-spacing: 0; display: block; margin-top: 1px;
 }
 .abil em.pos { color: #7fb9a3; }
@@ -1140,7 +1145,7 @@ body { padding-top: var(--top-h); }
   display: inline-flex; align-items: baseline; gap: 5px;
   font-size: 11.5px; color: #9c9280; letter-spacing: 0.02em;
 }
-.res-row b { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: #ded4bf; }
+.res-row b { font-family: var(--font-ui); font-size: 13px; font-weight: 600; color: #ded4bf; }
 .res-row .res-hp b { color: #d98080; }
 .res-row .res-san b { color: #7fa8c4; }
 .res-row .res-dig b { color: var(--brass2); }
@@ -1150,7 +1155,7 @@ body { padding-top: var(--top-h); }
 .stat-block .abil { margin: 8px 0 0; }
 .stat-cell { padding: 7px 2px 6px; }
 .stat-cell .sv { font-size: 20px; font-weight: 600; }
-.stat-cell .sm { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; }
+.stat-cell .sm { font-family: var(--font-ui); font-size: 10.5px; }
 
 /* Навыки */
 .block {
@@ -1169,7 +1174,7 @@ body { padding-top: var(--top-h); }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #ddd4c1;
 }
 .skill-row .sk-comp {
-  flex: none; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 600;
+  flex: none; font-family: var(--font-ui); font-size: 8.5px; font-weight: 600;
   letter-spacing: 0.1em; text-transform: uppercase; color: #14100a;
   background: var(--brass); padding: 1px 5px; border-radius: 3px;
 }
@@ -1343,7 +1348,7 @@ header.top { position: fixed; z-index: 50; }
   color: #e8cd8e;
 }
 .demo-block-inner h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 26px; line-height: 1.25; font-weight: 600;
   color: #f7f2e7; margin: 0 0 16px;
 }
@@ -1371,7 +1376,7 @@ header.top { position: fixed; z-index: 50; }
 .brand { display: flex; align-items: center; gap: 9px; flex: none; min-width: 0; }
 .brand-mark { flex: none; width: 38px; height: 28px; display: block; flex-shrink: 0; }
 .brand-name {
-  font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15px; font-weight: 600;
+  font-family: var(--font-display); font-size: 15px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass2); white-space: nowrap;
 }
 .brand-sep { flex: none; color: rgba(200,164,93,0.38); font-size: 13px; line-height: 1; }
@@ -1404,7 +1409,7 @@ header.top { position: fixed; z-index: 50; }
 .skill-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .skill-row > span:first-child { flex: 1 1 auto; min-width: 0; }
 .skill-row .sk-ab {
-  flex: none; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600;
+  flex: none; font-family: var(--font-ui); font-size: 9.5px; font-weight: 600;
   letter-spacing: 0.07em; color: #a99f88;
 }
 .skill-row .num { flex: none; white-space: nowrap; }
@@ -1507,7 +1512,7 @@ header.top { position: fixed; z-index: 50; }
   min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .skill-row .sk-ab {
-  flex: none; margin-left: auto; font-family: 'JetBrains Mono', monospace;
+  flex: none; margin-left: auto; font-family: var(--font-ui);
   font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
   color: #9b917e;
 }
@@ -2109,6 +2114,153 @@ details.more summary { margin-top: 4px; padding: 2px 0; font-size: 12px; }
   letter-spacing: 0.08em;
   color: #b89d68;
 }
+
+/* ==========================================================================
+   BOOK TYPOGRAPHY v1 · три слоя шрифтов (дисплей / чтение / интерфейс).
+   Блок идёт последним и перекрывает ранние гарнитуры, не меняя сетку,
+   отступы и высоты: кегли подобраны под x-height новых шрифтов.
+   ========================================================================== */
+
+/* 1) Акцентные заголовки — гримуарная антиква с острыми засечками. */
+.chapter-head h1,
+.chapter-head h2,
+.entry-scene h1,
+.entry-scene h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+/* .scene-arc — фактический заголовок главы в разметке ленты. Кегль 25px
+   компенсирует компактный x-height Cormorant Garamond; на мобильных остаются
+   прежние 20px, чтобы шапка главы не занимала лишнюю строку. */
+.scene-arc {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 900px) {
+  .scene-arc { font-size: 25px; }
+}
+
+/* Строка локации под заголовком главы — каллиграфический курсив. */
+.scene-location,
+.chapter-head .scene-location {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 16.5px;
+  line-height: 1.3;
+  color: #b89d68;
+}
+
+/* Имя персонажа в карточке героя. */
+.hero-head h2,
+.hero-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+/* Название текущего мира в шапке — акцентный курсив; сам бренд остаётся UI-гротеском. */
+.brand-world {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 16px;
+}
+.brand-name {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+}
+
+/* 2) Повествование — книжная Literata, спроектированная для чтения с экрана. */
+.entry-scene,
+.entry-scene > p,
+.entry-scene p {
+  font-family: var(--font-body);
+}
+.feed-col .entry.entry-scene p,
+.feed-col .entry.entry-scene > p,
+.entry-scene > p,
+.entry-scene p {
+  font-size: 17.5px;
+  line-height: 1.68;
+  color: #e6e8ec;
+}
+.entry-scene.past > p { color: #d9d1c0; }
+
+/* Врезки наблюдения: текст — книжным курсивом, служебный микро-заголовок — UI. */
+.entry-scene p.n-passive,
+.entry-scene p.n-clue,
+.entry-scene p.n-mystic,
+.entry-scene .observation {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.entry-scene p.n-passive::before,
+.entry-scene .observation::before,
+.observation-title {
+  font-family: var(--font-ui);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+/* 3) Весь функциональный UI и цифры — Inter с табличными цифрами. */
+.opt,
+.opt-text,
+.opt-tags,
+.opt-idx,
+.chance,
+.chance small,
+.tab,
+.tabs,
+.skill-row,
+.slot-row,
+.res-row,
+.vital,
+.reg,
+.reg-val,
+.stat-cell,
+.stat-val,
+.stat-mod,
+.entry-roll,
+.entry-action,
+#composer,
+#composer h3,
+.intent-tabs button,
+#free-text {
+  font-family: var(--font-ui);
+}
+.opt-idx,
+.opt-tags,
+.chance .num,
+.reg-val,
+.res-num,
+.stat-val,
+.stat-mod,
+.vital .num,
+.skill-row .num,
+.slot-row .num,
+.entry-roll .num,
+#composer,
+#free-text {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4) Нулевой модификатор характеристики: нейтральный тон, не бонус и не штраф. */
+.stat-mod.mod-zero,
+.abil em.mod-zero,
+em.mod-zero {
+  color: #8b929e;
+}
 </style>
 </head>
 <body>
@@ -2419,7 +2571,8 @@ const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const modOf = v => Math.floor((Number(v) - 10) / 2);
-const sgn = n => (n >= 0 ? '+' : '−') + Math.abs(n);
+/* Ноль не печатается со знаком: «ХАР 10» даёт модификатор 0, а не «+0». */
+const sgn = n => (Number(n) === 0 ? '0' : (n > 0 ? '+' : '−') + Math.abs(n));
 const clone = o => JSON.parse(JSON.stringify(o));
 const pad2 = n => String(n).padStart(2, '0');
 const STAT_KEYS = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
@@ -3356,6 +3509,39 @@ function applyWorldCopy() {
   const brand = document.getElementById('brand-name');
   if (brand) brand.textContent = 'Dicefolio';
   syncBrandMark();
+  applyFontTheme(w);
+}
+
+/* ================= Типографика мира =================
+   Акцентная гарнитура выбирается по метаданным мира: WORLD_META отдаёт
+   font_theme / display_font через /api/meta (world.*). Пока поле не задано —
+   работает викторианский Cormorant Garamond. Текст и UI не меняются. */
+const DISPLAY_FONTS = {
+  victorian: "'Cormorant Garamond', Georgia, serif",
+  grimdark: "'Cormorant Garamond', Georgia, serif",
+  default: "'Cormorant Garamond', Georgia, serif",
+  high_fantasy: "'Philosopher', Georgia, serif",
+  fantasy: "'Philosopher', Georgia, serif",
+  philosopher: "'Philosopher', Georgia, serif",
+  scifi: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+  modern: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+};
+function displayFontFor(w) {
+  const src = w || {};
+  // font_theme идёт из WORLD_META: web_app отдаёт его в world.* (если пакет
+  // расширен) либо плоским ключом в terms — читаем оба источника.
+  const flat = (STATE.meta && STATE.meta.terms) || {};
+  const raw = String(
+    src.font_theme || src.display_font || src.font ||
+    flat.font_theme || flat.display_font || flat.font || ''
+  ).trim().toLowerCase();
+  return DISPLAY_FONTS[raw] || DISPLAY_FONTS.default;
+}
+function applyFontTheme(w) {
+  const family = displayFontFor(w);
+  document.documentElement.style.setProperty('--font-display', family);
+  // Короткий маркер для отладки и тестов: какой мир какую гарнитуру заказал.
+  document.documentElement.setAttribute('data-font-display', family.replace(/['"]/g, '').split(',')[0].trim());
 }
 
 /* На экранах < 900px текст бренда скрыт; SVG-знак остаётся, только если
@@ -3680,7 +3866,7 @@ function renderHero(c) {
   const slots = Object.entries(c.spell_slots || {}).map(([r, v]) => `<div class="slot-row"><b>${L('rank_word')} ${ROMAN(r)}</b>${pips(v.left, v.total)}<span class="num">${v.left}/${v.total}</span></div>`).join('');
   const statCell = k => {
     const val = Number(c.stats[k]) || 0, m = modOf(val);
-    const cls = m > 0 ? 'pos' : (m < 0 ? 'neg' : 'zero');
+    const cls = m > 0 ? 'pos' : (m < 0 ? 'neg' : 'mod-zero');
     return `<div class="stat-cell" title="${esc(statFull(k))}: ${val}">
       <small>${statShort(k)}</small>
       <span class="num stat-val">${val}</span>
