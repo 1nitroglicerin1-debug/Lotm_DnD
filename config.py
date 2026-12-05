@@ -3,7 +3,8 @@ import os
 
 from dotenv import load_dotenv
 
-load_dotenv()
+_HERE = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(os.path.join(_HERE, ".env"))
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 
@@ -41,8 +42,23 @@ def is_captain(user_id: int | None) -> bool:
 # (rules.py, combat_engine.py, хендлеры, БД) менять не нужно.
 WORLD_PACK: str = os.getenv("WORLD_PACK", "lotm").strip().lower()
 
-DB_PATH = os.getenv("DB_PATH", "data/bot.db").strip()
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+
+
+def _abs(path: str) -> str:
+    """Относительный путь из .env превращаем в абсолютный от корня проекта.
+
+    Так запуск из любой рабочей директории (python C:\\...\\web_app.py из другого
+    места) не создаёт паразитную БД и не теряет static/.
+    """
+    return path if os.path.isabs(path) else os.path.join(BASE_DIR, path)
+
+
+DB_PATH = _abs(os.getenv("DB_PATH", "data/bot.db").strip() or "data/bot.db")
 FSM_DB_PATH = os.getenv("FSM_DB_PATH", "").strip()
+if FSM_DB_PATH:
+    FSM_DB_PATH = _abs(FSM_DB_PATH)
 
 
 def make_fsm_path() -> str:
@@ -99,7 +115,12 @@ WEB_ORIGINS: list[str] = [o.strip() for o in os.getenv("WEB_ORIGINS", "").split(
 
 
 def is_dev(user_id: int | None) -> bool:
-    """True только для администраторов из ADMIN_IDS или локального тестового аккаунта при DEV_MODE=1."""
+    """Доступ к чит-панели WebApp.
+
+    • ADMIN_IDS из .env  -> доступ ВСЕГДА (панель включена навсегда, DEV_MODE не нужен);
+    • локальный тестовый аккаунт 664506059 -> только при DEV_MODE=1;
+    • все остальные      -> никогда.
+    """
     if user_id is None:
         return False
     uid = int(user_id)

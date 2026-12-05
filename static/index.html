@@ -447,6 +447,16 @@ textarea.bio {
 }
 .dev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
 .dev input { width: 100%; min-height: 34px; margin-top: 8px; background: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0 8px; }
+.dev-note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--paper3); }
+/* Вход в дев-панель из шапки мастера героя: админ без персонажа не должен
+   оставаться без шестерёнки, пока открыт Ритуал Посвящения. */
+.wz-dev-btn {
+  margin-left: auto; margin-right: 8px;
+  min-width: 34px; min-height: 34px; padding: 0 9px;
+  background: transparent; border: 1px solid rgba(200,164,93,0.4); border-radius: 6px;
+  color: var(--brass2); font-size: 17px; line-height: 1; cursor: pointer;
+}
+.wz-dev-btn:hover { border-color: var(--brass); background: rgba(200,164,93,0.1); }
 .toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 90;
   padding: 12px 18px; background: var(--card2); border: 1px solid var(--line); border-radius: 6px;
@@ -2262,6 +2272,114 @@ details.more summary { margin-top: 4px; padding: 2px 0; font-size: 12px; }
 em.mod-zero {
   color: #8b929e;
 }
+
+/* ================= Эмблемы Путей: растровые медальоны WEBP =================
+   256×256 RGBA, прозрачный фон вокруг диска. В квадратный контейнер вписываем
+   через object-fit: contain; круглый кроп — border-radius: 50%. */
+.sigil { position: relative; overflow: hidden; }
+.sigil .sigil-art {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; border-radius: 50%; display: block;
+}
+.sigil .sigil-letter { position: relative; }
+/* Пока медальон загружен — буква-заглушка не нужна; при 404 остаётся она. */
+.sigil.has-art { background: none; box-shadow: none; }
+.sigil.has-art .sigil-letter { display: none; }
+
+.wz-card.with-icon {
+  display: grid; grid-template-columns: 46px minmax(0, 1fr);
+  grid-template-rows: auto auto; column-gap: 12px; row-gap: 4px;
+  align-items: center; align-content: center;
+  min-height: 88px; padding: 10px 12px; overflow: hidden;
+}
+.wz-card.with-icon .p-icon {
+  grid-column: 1; grid-row: 1 / -1; width: 46px; height: 46px;
+  display: grid; place-items: center; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 50% 46%, rgba(200,164,93,0.16) 0%, rgba(0,0,0,0) 72%);
+}
+.wz-card.with-icon .p-icon img {
+  width: 100%; height: 100%; object-fit: contain; border-radius: 50%; display: block;
+}
+.wz-card.with-icon h4 {
+  grid-column: 2; margin: 0 0 2px; min-width: 0;
+  font-size: 15px; line-height: 1.28;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.wz-card.with-icon p {
+  grid-column: 2; margin: 0; min-width: 0;
+  font-size: 12.5px; line-height: 1.35; color: #d8d2c3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+@media (max-width: 420px) {
+  .wz-card.with-icon { grid-template-columns: 38px minmax(0, 1fr); column-gap: 10px; min-height: 82px; padding: 9px 10px; }
+  .wz-card.with-icon .p-icon { width: 38px; height: 38px; }
+  .wz-card.with-icon h4 { font-size: 14px; }
+  .wz-card.with-icon p { font-size: 12px; }
+}
+
+/* ================= Герб бренда Dicefolio =================
+   static/icons/dicefolio_emblem.webp — 512×512 RGBA, прозрачный фон вокруг
+   диска. Компактный инлайн-SVG в шапке (navbar) остаётся без изменений;
+   крупный растровый герб живёт на экране входа и в карточке мир-пака. */
+.brand-emblem {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain; border-radius: 50%;
+}
+
+/* Экран входа: Ритуал Посвящения открывается гербом мира. */
+.wz-brand {
+  display: flex; align-items: center; gap: 18px;
+  margin: 2px 0 20px; padding: 16px 18px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background:
+    radial-gradient(circle at 14% 50%, rgba(201, 168, 106, 0.14) 0%, rgba(0, 0, 0, 0) 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(0, 0, 0, 0) 100%);
+}
+.wz-brand-frame {
+  width: 84px; height: 84px; flex: 0 0 84px;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(201, 168, 106, 0.34);
+  background: #0a0d11; overflow: hidden;
+}
+.wz-brand-text { min-width: 0; }
+.wz-brand-text .wz-brand-name {
+  margin: 0; font-family: var(--font-display); font-size: 23px; font-weight: 600;
+  line-height: 1.2; color: #ffffff;
+}
+.wz-brand-text .wz-brand-note {
+  margin: 6px 0 0; font-family: var(--font-ui); font-size: 13px;
+  line-height: 1.5; color: #a9a294;
+}
+
+/* Карточка мир-пака в правой колонке мастера. */
+.wz-pack {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; margin-bottom: 14px;
+  border: 1px solid rgba(201, 168, 106, 0.28); border-radius: 8px;
+  background: rgba(201, 168, 106, 0.06);
+}.wz-pack-frame {
+  width: 44px; height: 44px; flex: 0 0 44px;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(201, 168, 106, 0.32);
+  background: #0a0d11; overflow: hidden;
+}
+.wz-pack-text { min-width: 0; }
+.wz-pack-text small {
+  display: block; font-family: var(--font-ui); font-size: 10.5px;
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--brass);
+}
+.wz-pack-text span {
+  display: block; margin-top: 3px; font-family: var(--font-display);
+  font-size: 15px; line-height: 1.25; color: #ffffff;
+  white-space: normal; overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .wz-brand { gap: 14px; padding: 13px 14px; }
+  .wz-brand-frame { width: 64px; height: 64px; flex-basis: 64px; }
+  .wz-brand-text .wz-brand-name { font-size: 19px; }
+  .wz-brand-text .wz-brand-note { font-size: 12.5px; }
+}
 </style>
 </head>
 <body>
@@ -2463,7 +2581,14 @@ em.mod-zero {
 
 <div class="modal" id="wizard">
 <div class="modal-body wz-body">
-<div class="modal-head"><h2 data-i18n="wz_title">Ритуал Посвящения</h2><button aria-label="Закрыть" data-i18n-aria="close">×</button></div>
+<div class="modal-head"><h2 data-i18n="wz_title">Ритуал Посвящения</h2><button class="wz-dev-btn hidden" id="wz-dev" type="button" aria-label="Панель разработчика" title="Панель разработчика">⚙</button><button id="wz-close" aria-label="Закрыть" data-i18n-aria="close">×</button></div>
+<div class="wz-brand">
+  <div class="wz-brand-frame"><img class="brand-emblem" src="static/icons/dicefolio_emblem.webp" width="512" height="512" alt="Dicefolio" decoding="async"></div>
+  <div class="wz-brand-text">
+    <p class="wz-brand-name">Dicefolio</p>
+    <p class="wz-brand-note" id="wz-brand-note">Архив дел, кубик и голос Хранителя Тайн.</p>
+  </div>
+</div>
 <div class="wz-progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="wz-layout"><div class="wz-main">
 <div class="wz-step active" data-step="1">
@@ -2513,7 +2638,16 @@ em.mod-zero {
 </div>
 </div>
 </div>
-<aside class="wz-side" id="wz-side"></aside>
+<aside class="wz-side">
+<div class="wz-pack">
+  <div class="wz-pack-frame"><img class="brand-emblem" src="static/icons/dicefolio_emblem.webp" width="512" height="512" alt="" decoding="async"></div>
+  <div class="wz-pack-text">
+    <small data-i18n="wz_pack_label">Мир-пак</small>
+    <span id="wz-pack-name">Повелитель Тайн</span>
+  </div>
+</div>
+<div id="wz-side"></div>
+</aside>
 </div>
 <div class="wz-footer">
 <button class="btn btn-ghost" id="wz-back" data-i18n="wz_back">Назад</button>
@@ -2547,6 +2681,7 @@ em.mod-zero {
 <div class="dev hidden" id="dev">
 <div style="display:flex;justify-content:space-between;align-items:center"><b data-i18n="dev_panel">Панель разработчика</b><button id="dev-close" class="muted" aria-label="Закрыть">×</button></div>
 <input id="dev-value" placeholder="value: Посл., ключ пути, золото">
+<p class="dev-note">Кнопки правок героя работают только при созданном персонаже.</p>
 <div class="dev-grid">
 <button class="btn btn-ghost btn-sm" data-cheat="inf_resources" data-i18n="dev_inf">Ресурсы ∞</button>
 <button class="btn btn-ghost btn-sm" data-cheat="max_digestion" data-i18n="dev_dig">Усвоение 100</button>
@@ -3024,6 +3159,7 @@ const DICT = {
   wz_s5: ['Выберите навыки', 'Choose your skills'],
   wz_s5_hint: ['Отметьте один навык звёздой — он получит Компетенцию (×2 к мастерству).', 'Mark one skill with a star — it gains Expertise (×2 proficiency).'],
   wz_s6: ['Имя и квента', 'Name and backstory'],
+  wz_pack_label: ['Мир-пак', 'World pack'],
   wz_contract: ['Контракт готов', 'Contract ready'],
   /* --- лента: броски и опции --- */
   die: ['Кость', 'Die'],
@@ -3204,7 +3340,7 @@ const RU2EN = {
   'Путь Эталона / Эрудита': 'Pathway of the Paragon', 'Путь Колеса Фортуны': 'Pathway of the Wheel of Fortune',
   /* --- ступени 9 --- */
   'Аптекарь': 'Apothecary', 'Пахарь': 'Planter', 'Преступник': 'Criminal', 'Узник': 'Prisoner',
-  'Арбитр': 'Arbiter', 'Юрист': 'Lawyer', 'Подмастерье': 'Apprentice', 'Провидец': 'Seer',
+  'Арбитр': 'Arbiter', 'Юрист': 'Lawyer', 'Ученик': 'Apprentice', 'Провидец': 'Seer',
   'Мародёр': 'Marauder', 'Охотник': 'Hunter', 'Ассасин': 'Assassin', 'Бард': 'Bard',
   'Зритель': 'Spectator', 'Моряк': 'Sailor', 'Хранитель Тайн': 'Secrets Suppliant',
   'Чтец': 'Reader', 'Воин': 'Warrior', 'Полуночный Поэт': 'Midnight Poet',
@@ -3427,6 +3563,17 @@ const PATH_EN = {
   death: 'Pathway of Death', hermit: 'Pathway of the Hermit', paragon: 'Pathway of the Paragon',
   wheel_of_fortune: 'Pathway of the Wheel of Fortune'
 };
+
+/* Эмблемы Путей: 22 медальона static/icons/pathways/<slug>.webp (256×256, RGBA).
+   Алиасы старых сохранений ведут на эмблему базового пути. */
+const PATH_ICON_ALIAS = { chained: 'prisoner', justiciar: 'arbiter', seer: 'fool' };
+/* Версия ассетов: fool.webp перерисован (Шут) — сбрасываем кеш браузера. */
+const ICON_ASSET_V = '3';
+const pathIcon = key => {
+  const k = String(key || '').trim();
+  if (!k || !PATH_EN[k]) return '';
+  return `static/icons/pathways/${PATH_ICON_ALIAS[k] || k}.webp?v=${ICON_ASSET_V}`;
+};
 const BG_EN = {
   detective: 'Private Detective', noble: 'Impoverished Noble', scholar: 'Scholar of Antiquity',
   smuggler: 'Dock Smuggler', veteran: 'Colonial War Veteran', surgeon: 'Underground Surgeon',
@@ -3509,6 +3656,9 @@ function applyWorldCopy() {
   if (world) world.textContent = worldTitle || '';
   const brand = document.getElementById('brand-name');
   if (brand) brand.textContent = 'Dicefolio';
+  /* Карточка мир-пака в мастере: название активного мира (WORLD_META). */
+  const packName = document.getElementById('wz-pack-name');
+  if (packName) packName.textContent = worldTitle || 'Повелитель Тайн';
   syncBrandMark();
   applyFontTheme(w);
 }
@@ -3642,8 +3792,31 @@ const Journal = {
 
 /* ================= Регистры шапки ================= */
 function setBar(id, val, max) { const el = $(id); if (el) el.style.width = Math.max(0, Math.min(100, max ? (val / max) * 100 : 0)) + '%'; }
+
+/* Кнопки шапки (Лавка, шестерёнка дев-панели, лавка в нижнем доке).
+   Живут отдельно от renderTop(): их видимость зависит только от прав игрока,
+   а не от наличия персонажа. Иначе админ без героя остаётся без ⚙, пока
+   открыт Ритуал Посвящения, и чит-панель «пропадает». */
+function syncHeaderButtons() {
+  // Демо-сессия не имеет доступа ни к чит-панели, ни к платной витрине.
+  const demoSession = !!DEMO_TOKEN || !!(STATE.data && STATE.data.is_demo);
+  const devOk = !!(STATE.data && STATE.data.is_dev) && !demoSession;
+  const devBtn = $('#dev-btn');
+  if (devBtn) devBtn.classList.toggle('hidden', !devOk);
+  const shopBtn = $('#shop-btn');
+  if (shopBtn) shopBtn.classList.toggle('hidden', demoSession);
+  const shopNavBtn = document.querySelector('#bottom-nav [data-nav="shop"]');
+  if (shopNavBtn) shopNavBtn.classList.toggle('hidden', demoSession);
+  // Дубль входа в мастер героя: у админа без персонажа шестерёнка в шапке скрыта
+  // модалкой, поэтому внутри Ритуала Посвящения живёт своя кнопка.
+  const wzDev = $('#wz-dev');
+  if (wzDev) wzDev.classList.toggle('hidden', !devOk);
+}
 function renderTop() {
   const c = CH(), s = SS();
+  /* Кнопки шапки независимы от персонажа: у админа без героя шестерёнка тоже
+     должна быть на месте, иначе чит-панель «пропадает». */
+  syncHeaderButtons();
   if (!c) return;
   $('#r-hp').innerHTML = `<span class="num">${c.hp}/${c.max_hp}</span>${c.temp_hp ? ` <span class="muted num">+${c.temp_hp}</span>` : ''}`;
   setBar('#b-hp', c.hp, c.max_hp);
@@ -3654,12 +3827,6 @@ function renderTop() {
   setBar('#hero-b-dig', c.digestion, 100);
   $('#r-turns').textContent = (s.turns_left ?? '—');
   $('#r-fate').textContent = s.fate_tokens ?? 0;
-  // Демо-сессия не имеет доступа ни к чит-панели, ни к платной витрине.
-  const demoSession = !!DEMO_TOKEN || !!(STATE.data && STATE.data.is_demo);
-  $('#dev-btn').classList.toggle('hidden', !STATE.data.is_dev || demoSession);
-  $('#shop-btn').classList.toggle('hidden', demoSession);
-  const shopNavBtn = document.querySelector('#bottom-nav [data-nav="shop"]');
-  if (shopNavBtn) shopNavBtn.classList.toggle('hidden', demoSession);
   const ch = s.chapter;
   const chNum = (typeof ch === 'number' || /^\d+$/.test(String(ch))) ? Number(ch) : 0;
   const chLabel = chNum ? (isEN() ? 'Chapter ' + ROMAN(chNum) : 'Глава ' + ROMAN(chNum)) : (isEN() ? 'Prologue' : 'Пролог');
@@ -3874,8 +4041,9 @@ function renderHero(c) {
       <em class="num stat-mod ${cls}">${sgn(m)}</em>
     </div>`;
   };
+  const ico = pathIcon(c.pathway);
   return `<div class="hero-head">
-    <div class="sigil">${esc((c.name || '?')[0])}</div>
+    <div class="sigil${ico ? ' has-art' : ''}">${ico ? `<img class="sigil-art" src="${ico}" width="256" height="256" alt="" decoding="async" onerror="this.parentNode.classList.remove('has-art')">` : ''}<span class="sigil-letter">${esc((c.name || '?')[0])}</span></div>
     <div class="hero-id">
       <h2>${esc(tr(c.name))}</h2>
       <p class="hero-path">${esc(pathName(c.pathway, c.pathway_name))}</p>
@@ -4043,6 +4211,9 @@ function renderAll(force) { renderTop(); renderFeed(force); renderCombat(); rend
 function applyState(st, force) {
   if (!st) return;
   STATE.data = st;
+  // Кнопки шапки обновляем ДО ветки «нет персонажа»: права админа не должны
+  // зависеть от того, создан ли герой.
+  syncHeaderButtons();
   if (!st.has_character) { Wizard.open(); return; }
   renderAll(force);
 }
@@ -5024,8 +5195,12 @@ const Wizard = (() => {
   function paths() {
     const f = S.filter.trim().toLowerCase();
     const list = (M().pathways || []).filter(p => !f || (p.name + ' ' + p.seq9_title).toLowerCase().includes(f));
-    $('#wz-paths').innerHTML = list.map(p => `<button type="button" class="wz-card ${p.key === S.path ? 'sel' : ''}" data-wz-path="${esc(p.key)}">
-      <h4>${esc(p.name)}</h4><p>${esc(p.seq9_title)} · ${esc(STAT_SH[String(p.stat || '').toLowerCase().slice(0, 3)] || p.stat)} · кость&nbsp;<span class="num">${esc(p.bone)}</span></p></button>`).join('')
+    $('#wz-paths').innerHTML = list.map(p => {
+      const ic = pathIcon(p.key);
+      return `<button type="button" class="wz-card${ic ? ' with-icon' : ''} ${p.key === S.path ? 'sel' : ''}" data-wz-path="${esc(p.key)}">
+      ${ic ? `<span class="p-icon"><img src="${ic}" width="256" height="256" alt="" loading="lazy" decoding="async"></span>` : ''}
+      <h4>${esc(p.name)}</h4><p>${esc(p.seq9_title)} · ${esc(STAT_SH[String(p.stat || '').toLowerCase().slice(0, 3)] || p.stat)} · кость&nbsp;<span class="num">${esc(p.bone)}</span></p></button>`;
+    }).join('')
       || '<p class="empty">Путь с таким названием не найден</p>';
     const p = P(), det = $('#wz-path-detail');
     det.classList.toggle('hidden', !p);
@@ -5105,7 +5280,7 @@ const Wizard = (() => {
     $('#wz-back').disabled = S.step === 1 || busy;
     const nx = $('#wz-next'); nx.disabled = busy;
     nx.textContent = busy ? L('ink_drying') : S.step === 6 ? L('wz_sign') : L('wz_next');
-    const m = $('#wizard .modal-head button'); if (m) m.classList.toggle('hidden', !CH());
+    const m = $('#wz-close'); if (m) m.classList.toggle('hidden', !CH());
   }
   function preset() {
     const p = P(), order = [p ? p.stat : 'int', ...PRESET_ORDER].filter((k, i, a) => a.indexOf(k) === i);
@@ -5228,6 +5403,7 @@ document.addEventListener('click', e => {
   if (t.closest('#shop-btn')) return openShop();
   if ((el = t.closest('[data-pack]'))) return buyPack(el.dataset.pack, el);
   if (t.closest('#dev-btn')) return $('#dev').classList.toggle('hidden');
+  if (t.closest('#wz-dev')) { $('#dev').classList.toggle('hidden'); return; }
   if (t.closest('#dev-close')) return $('#dev').classList.add('hidden');
   if (t.closest('#dev-wizard')) { $('#dev').classList.add('hidden'); return Wizard.open(true); }
   if ((el = t.closest('[data-cheat]'))) return runCheat(el.dataset.cheat);
